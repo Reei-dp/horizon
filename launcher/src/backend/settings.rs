@@ -126,13 +126,6 @@ pub struct Settings {
     /// one now (the owner gate's screen).
     #[serde(default)]
     pub owner_notice_seen: bool,
-    /// Seconds a partner banner (the sidebar's card or the Servers page's banner) has been on
-    /// screen, over every start, up to `partner::SEEN_BEFORE_HIDE`: only then can the player hide it.
-    #[serde(default)]
-    pub partner_seen_secs: u64,
-    /// The player hid a partner banner: the sidebar's card and the Servers page's banner are both gone for good.
-    #[serde(default)]
-    pub partner_hidden: bool,
     /// What the window does while the game runs. Stays by default.
     #[serde(default)]
     pub while_playing: WhilePlaying,
@@ -147,10 +140,6 @@ pub struct Settings {
     /// the mockup's 24.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub blur: Option<f32>,
-    /// The launcher theme (`themes::theme`): its sky behind the light appearance. Unset is
-    /// Horizon's own.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub theme: Option<String>,
     /// The cheaper scene for older computers (a lower-resolution sky, a box blur, the scene
     /// following the mouse less often and resizes baked in the background). Unset is off.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -183,11 +172,6 @@ pub struct Settings {
     /// Managed cache limit in GiB (unset: 25; zero: no automatic cleanup). Player data isn't cache.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub cache_limit_gib: Option<u64>,
-    /// The accent picked under each launcher theme, by its id (`themes::HORIZON` for Horizon's
-    /// own), so going back to a theme brings back its colour. A launcher older than this map
-    /// drops it when it saves: the themes then only start from their own accents again.
-    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
-    pub theme_accents: std::collections::BTreeMap<String, crate::themes::Accent>,
     /// Reduced motion: unset follows the system's, true keeps the launcher still, false lets it
     /// move even when the system asks for less.
     #[serde(default, skip_serializing_if = "Option::is_none")]

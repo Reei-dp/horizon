@@ -4,7 +4,7 @@
 //! Open Font License). Screens not rebuilt yet draw the Blocks parts in the night's colours.
 use gpui::{rgb, Hsla, WindowAppearance};
 use horizon_launcher::backend::{Appearance, Settings};
-use horizon_launcher::themes::{self, Accent};
+use horizon_launcher::themes::Accent;
 use horizon_theme as tokens;
 use std::time::Duration;
 
@@ -73,8 +73,6 @@ pub struct Theme {
     pub on_face: Hsla,
     /// The night look's own tokens (the sky, plates with their opacity), for rebuilt screens.
     pub night: Night,
-    /// The accent this look was built from, before the glass look's mixes.
-    pub accent_choice: Accent,
     pub dark: bool,
     /// Whether the pages draw the redesign's glass look: both appearances do (light with ink
     /// for white and light plates, `glass_ui::light`).
@@ -149,9 +147,6 @@ pub fn pinned_dark(choice: Appearance) -> Option<bool> {
 /// settings were read).
 pub fn from_settings(settings: &Settings, system: WindowAppearance) -> Theme {
     let mut theme = Theme::for_appearance(Appearance::Dark, settings.accent, system);
-    if let Some(picked) = themes::theme(settings.theme.as_deref()) {
-        theme = theme.with_launcher_theme(picked);
-    }
     // Performance mode keeps a painted sky's colours and drops what drifts over it.
     // Its plates go solid too: no blurred copy of the sky to sample.
     if settings.performance() {
@@ -162,44 +157,6 @@ pub fn from_settings(settings: &Settings, system: WindowAppearance) -> Theme {
 }
 
 impl Theme {
-    /// The pinned look (`pinned_dark`: dark unless the player picked another), the system's when
-    /// they asked to follow it, in the player's accent.
-    /// A launcher theme from Settings: its sky, or its whole palette when it brings one (dark,
-    /// whatever the look it was asked on), keeping the player's Glass and
-    /// Blur.
-    pub fn with_launcher_theme(mut self, picked: &themes::Theme) -> Self {
-        let Some(night) = picked.palette else {
-            self.night.sky = picked.sky;
-            return self;
-        };
-        let night = *night;
-        let accent = self.accent_choice;
-        if picked.look != themes::Look::Solid {
-            // The same glass pages as Horizon's own: only the skies, the plates and the accent
-            // change, so a theme never changes how a page is laid out or works.
-            let mut themed = Self::from(accent.apply(night.blocks()), night, accent).glass(accent);
-            if themed.dark && picked.look == themes::Look::Oled {
-                themed.scene = false;
-                themed.edge = Some(night::over(night.stroke, night.stroke_alpha, night.card));
-            }
-            // The painted skies (and an OLED night's, with its edge) replace the sunset too; the
-            // plates frost them as they would it, so Glass and Blur apply.
-            if matches!(picked.look, themes::Look::Painted | themes::Look::Oled) {
-                themed.scene = false;
-                themed.look.own_sky = true;
-            }
-            return themed;
-        }
-        // A theme with its own palette draws the square, solid Blocks look: no glass plates, no
-        // rounded corners. The glass look's own colours stay the mockup's violet ones.
-        let mut themed = Self::from(accent.apply(night.blocks()), night, accent);
-        themed.look = tokens::glass::Glass::new(accent.rgb(), self.look.tint, self.look.blur);
-        if !themed.dark {
-            themed.look = light_look(themed.look);
-        }
-        themed
-    }
-
     /// The glass look with the player's Glass (how much white the plates take, 0 to 1) and Blur
     /// (px).
     pub fn with_glass(mut self, tint: f32, blur: f32) -> Self {
@@ -226,6 +183,8 @@ impl Theme {
         self
     }
 
+    /// The pinned look (`pinned_dark`: dark unless the player picked another), the system's when
+    /// they asked to follow it, in the player's accent.
     pub fn for_appearance(choice: Appearance, accent: Accent, system: WindowAppearance) -> Self {
         let system_dark = !matches!(
             system,
@@ -233,7 +192,7 @@ impl Theme {
         );
         let dark = pinned_dark(choice).unwrap_or(system_dark);
         let night = if dark { night::NIGHT } else { night::DAWN };
-        Self::from(accent.apply(night.blocks()), night, accent).glass(accent)
+        Self::from(accent.apply(night.blocks()), night).glass(accent)
     }
 
     /// The dark appearance draws the glass look ("Glass" in `docs/design-system.md`): what the
@@ -279,13 +238,12 @@ impl Theme {
             face_lip: none,
             on_face: c(look.on_accent),
             look,
-            accent_choice: accent,
             glass: true,
             ..self
         }
     }
 
-    fn from(p: tokens::Blocks, night: Night, accent: Accent) -> Self {
+    fn from(p: tokens::Blocks, night: Night) -> Self {
         Self {
             look: tokens::glass::Glass::default_look(),
             page: c(p.page),
@@ -315,7 +273,6 @@ impl Theme {
             face_lip: c(p.face_lip),
             on_face: c(p.on_face),
             night,
-            accent_choice: accent,
             dark: p.dark,
             glass: false,
             scene: true,
@@ -331,74 +288,7 @@ pub const SELECTION: f32 = 0.22;
 mod tests {
     use super::{from_settings, tokens, SELECTION};
     use gpui::WindowAppearance;
-    use horizon_launcher::backend::{Appearance, Settings};
-    use horizon_launcher::themes::Accent;
-
-    /// Nord asks for the solid, square Blocks look: no glass, and its own polar-night palette
-    /// with the frost accent rather than Horizon's violet glass colours.
-    #[test]
-    fn a_palette_theme_is_solid_and_square() {
-        let settings = Settings {
-            appearance: Appearance::Dark,
-            accent: Accent::from_rgb(0x88c0d0),
-            theme: Some("nord".into()),
-            ..Settings::default()
-        };
-        let theme = from_settings(&settings, WindowAppearance::Dark);
-        assert!(!theme.glass, "Nord draws the blocks look");
-        assert!(theme.dark);
-        assert_eq!(theme.night.page, 0x2e3440);
-        assert_eq!(theme.night.accent, 0x88c0d0);
-        assert_eq!(theme.accent_choice.rgb(), 0x88c0d0);
-    }
-
-    /// Every theme keeps Horizon's glass pages (so no page changes how it works) in its one
-    /// look: Hypr's plates frost its black night with an edge, the painted ones their own sky,
-    /// Taiga a snowy blue hour.
-    #[test]
-    fn the_new_families_keep_the_glass_pages() {
-        for (id, oled, dark) in [
-            ("sunrise", false, true),
-            ("hypr_neon", true, true),
-            ("overworld", false, true),
-            ("taiga", false, true),
-        ] {
-            let settings = Settings {
-                accent: horizon_launcher::themes::starting_accent(Some(id), &Default::default()),
-                theme: Some(id.into()),
-                ..Settings::default()
-            };
-            let theme = from_settings(&settings, WindowAppearance::Light);
-            assert!(theme.glass, "{id}: glass pages");
-            assert_eq!(theme.dark, dark, "{id}: one look");
-            assert_eq!(theme.edge.is_some(), oled);
-            let painted = matches!(id, "overworld" | "taiga");
-            assert_eq!(
-                theme.look.own_sky,
-                painted || oled,
-                "{id}: frosts its own sky"
-            );
-            assert_eq!(theme.scene, !oled && !painted, "{id}: scene");
-            if oled {
-                assert_eq!(theme.night.page, 0x000000);
-            }
-            // Text on the main action, and the light look's accent on white.
-            let label = tokens::contrast(theme.look.on_accent, theme.look.accent);
-            assert!(label >= 4.5, "{id}: label {label:.2}");
-            if !dark {
-                let soft = tokens::contrast(theme.look.accent_soft, 0xffffff);
-                assert!(soft >= 4.5, "{id}: accent on white {soft:.2}");
-                // Dark text on a frosted plate over the sky's brightest band.
-                let worst = tokens::night::over(
-                    theme.look.plate,
-                    theme.look.plate_alpha,
-                    theme.night.sky[5],
-                );
-                let ratio = tokens::contrast(theme.night.ink, worst);
-                assert!(ratio >= 4.5, "{id}: ink on a plate {ratio:.2}");
-            }
-        }
-    }
+    use horizon_launcher::backend::Settings;
 
     /// Dark content plates over the sunset are mostly opaque, darker than the text they hold.
     #[test]

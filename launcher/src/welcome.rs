@@ -26,7 +26,7 @@ impl Launcher {
     pub(crate) fn welcome_screen(&mut self, cx: &mut Context<Self>) -> Stateful<Div> {
         let t = self.theme;
         let (rows, ping) = ui::flat_rows(|| {
-            let mut rows = vec![self.launcher_theme_row(cx), self.glass_accent_row(cx)];
+            let mut rows = vec![self.glass_accent_row(cx)];
             rows.push(self.motion_row(cx));
             rows.extend(self.effects_rows(cx));
             // Not in the scrolling list: it stays in view above Continue.

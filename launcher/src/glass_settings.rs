@@ -643,9 +643,7 @@ impl Launcher {
                 Some(b.prune.into_any_element()),
                 &t,
             ));
-        // No light or dark to pick: each theme is one look.
         let appearance = section(1)
-            .child(self.launcher_theme_row(cx))
             .child(self.glass_accent_row(cx))
             .child(self.look_slider_row(themes_page::LookKnob::Glass, cx))
             .child(self.look_slider_row(themes_page::LookKnob::Blur, cx))

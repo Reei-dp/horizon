@@ -6878,45 +6878,26 @@ pub fn {f}("
     }
 
     #[test]
-    fn an_old_appearance_moves_to_a_theme_and_an_unknown_one_keeps_the_rest() {
+    fn an_old_appearance_moves_to_dark_and_an_unknown_one_keeps_the_rest() {
         assert_eq!(Settings::parse("{}").appearance, Appearance::Dark);
-        assert_eq!(Settings::parse("{}").theme, None);
-        // Light, alone or under a theme, opens on Taiga and keeps the rest.
+        // One look now: light, dark or the system's all open dark and keep the rest.
         for text in [
             r#"{"appearance": "light", "game_args": "--x"}"#,
-            r#"{"appearance": "light", "theme": "deep_ocean", "game_args": "--x"}"#,
+            r#"{"appearance": "system", "game_args": "--x"}"#,
         ] {
-            let light = Settings::parse(text);
+            let parsed = Settings::parse(text);
             assert_eq!(
-                (
-                    light.appearance,
-                    light.theme.as_deref(),
-                    light.game_args.as_str()
-                ),
-                (Appearance::Dark, Some("taiga"), "--x"),
+                (parsed.appearance, parsed.game_args.as_str()),
+                (Appearance::Dark, "--x"),
                 "{text}"
             );
         }
-        // Dark and the system's keep the saved theme's look.
-        for appearance in ["dark", "system"] {
-            let text = format!(r#"{{"appearance": "{appearance}", "theme": "nord"}}"#);
-            let kept = Settings::parse(&text);
-            assert_eq!(
-                (kept.appearance, kept.theme.as_deref()),
-                (Appearance::Dark, Some("nord"))
-            );
-        }
-        let future =
-            Settings::parse(r#"{"appearance": "sepia", "theme": "nord", "game_args": "--x"}"#);
+        let future = Settings::parse(r#"{"appearance": "sepia", "game_args": "--x"}"#);
         assert_eq!(
-            (
-                future.appearance,
-                future.theme.as_deref(),
-                future.game_args.as_str()
-            ),
-            (Appearance::Dark, Some("nord"), "--x")
+            (future.appearance, future.game_args.as_str()),
+            (Appearance::Dark, "--x")
         );
-        // Saved back as dark, so a migrated light stays on Taiga only until the player picks.
+        // Saved back as dark, so a migrated light stays migrated.
         let text = serde_json::to_string(&Settings::parse(r#"{"appearance": "light"}"#)).unwrap();
         assert!(text.contains(r#""appearance":"dark""#), "{text}");
     }

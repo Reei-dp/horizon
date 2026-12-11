@@ -2,7 +2,6 @@
 use super::*;
 use crate::glass_ui as ui;
 use crate::servers_page::Field;
-use crate::theme::Night;
 use gpui::{
     canvas, fill, point, size, Bounds, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent,
     Pixels, Point,
@@ -84,140 +83,6 @@ impl Launcher {
     /// under the launcher theme's sky if they picked one.
     pub(super) fn settings_theme(&self, window: &Window) -> Theme {
         crate::theme::from_settings(&self.settings, window.appearance())
-    }
-
-    /// Picks a launcher theme: the accent picked under the theme left is kept for it, and the
-    /// new one brings back its own (`themes::starting_accent`). The page and its scroll stay.
-    fn pick_theme(&mut self, id: Option<&'static str>) {
-        let left = themes::accent_key(self.settings.theme.as_deref()).to_string();
-        self.settings
-            .theme_accents
-            .insert(left, self.settings.accent);
-        self.settings.theme = id.map(str::to_owned);
-        self.settings.accent = themes::starting_accent(id, &self.settings.theme_accents);
-        self.save_settings();
-        self.restyle = true;
-    }
-
-    /// Settings' launcher theme: a card for each, drawn in its own colours (a text sample, a
-    /// field and its main button) under the appearance on screen.
-    pub(super) fn launcher_theme_row(&mut self, cx: &mut Context<Self>) -> Div {
-        let t = self.theme;
-        let current = themes::theme(self.settings.theme.as_deref()).map(|th| th.id);
-        let mut options: Vec<(Option<&'static str>, &'static str, &'static str, Night)> = vec![(
-            None,
-            "Horizon",
-            themes::HORIZON_DESCRIPTION,
-            theme::night::NIGHT,
-        )];
-        options.extend(themes::THEMES.iter().map(|th| {
-            let night = th.palette.copied().unwrap_or(Night {
-                sky: th.sky,
-                ..theme::night::NIGHT
-            });
-            (Some(th.id), th.name, th.description, night)
-        }));
-        let mut cards = div().flex().flex_wrap().gap(px(10.));
-        for (id, name, about, p) in options {
-            let accent = themes::starting_accent(id, &self.settings.theme_accents).rgb();
-            let label = horizon_theme::glass::Glass::new(accent, 0., 0.).on_accent;
-            let chosen = current == id;
-            let preview = div()
-                .flex()
-                .flex_col()
-                .gap(px(8.))
-                .p(px(10.))
-                .h(px(92.))
-                .rounded(px(10.))
-                .bg(gpui::rgb(p.page))
-                .border_1()
-                .border_color(gpui::rgb(theme::night::over(p.stroke, 0.3, p.page)))
-                .child(
-                    div()
-                        .text_size(px(13.))
-                        .text_color(gpui::rgb(p.ink))
-                        .child(tr("Aa Text")),
-                )
-                .child(
-                    div()
-                        .h(px(14.))
-                        .w_full()
-                        .rounded(px(4.))
-                        .bg(gpui::rgb(theme::night::over(p.card, p.card_alpha, p.page)))
-                        .border_1()
-                        .border_color(gpui::rgb(theme::night::over(p.stroke, 0.4, p.page))),
-                )
-                .child(
-                    div()
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .h(px(22.))
-                        .w(px(64.))
-                        .rounded(px(6.))
-                        .bg(gpui::rgb(accent))
-                        .text_size(px(12.))
-                        .text_color(gpui::rgb(label))
-                        .child(tr("Play")),
-                );
-            cards = cards.child(
-                keyboard(
-                    div().id(SharedString::from(format!(
-                        "theme-{}",
-                        id.unwrap_or(themes::HORIZON)
-                    ))),
-                    &t,
-                )
-                .flex()
-                .flex_col()
-                .gap(px(6.))
-                .w(px(136.))
-                .p(px(4.))
-                .rounded(px(14.))
-                .cursor_pointer()
-                .border_2()
-                .border_color(if chosen {
-                    t.accent
-                } else {
-                    gpui::transparent_black()
-                })
-                .when(!chosen, |d| d.hover(|s| s.bg(ui::white(0.06))))
-                .child(preview)
-                .child(
-                    div()
-                        .flex()
-                        .items_center()
-                        .gap(px(6.))
-                        .px(px(4.))
-                        .pb(px(2.))
-                        .text_size(px(13.))
-                        .text_color(t.ink)
-                        .child(tr(name))
-                        .when(chosen, |d| d.child(ui::icon("tick-02", 14., t.accent))),
-                )
-                .child(
-                    div()
-                        .px(px(4.))
-                        .pb(px(2.))
-                        .text_size(px(11.))
-                        .line_height(px(14.))
-                        .text_color(t.muted)
-                        .child(tr(about)),
-                )
-                .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                    if themes::theme(this.settings.theme.as_deref()).map(|th| th.id) != id {
-                        this.pick_theme(id);
-                        cx.notify();
-                    }
-                })),
-            );
-        }
-        let note = Some(
-            div()
-                .child(tr("Each theme remembers the accent you pick under it."))
-                .into_any_element(),
-        );
-        ui::setting_row_stacked(tr("Theme"), note, cards.into_any_element())
     }
 
     /// Reduced motion: follow the system's, hold everything still, or keep it moving.
@@ -924,11 +789,9 @@ impl Launcher {
 fn reset_look(s: &mut Settings) {
     s.appearance = Default::default();
     s.accent = Accent::VIOLET;
-    s.theme = None;
     s.glass = None;
     s.blur = None;
     s.background = None;
-    s.theme_accents.clear();
 }
 
 #[cfg(test)]
@@ -952,45 +815,29 @@ mod tests {
         assert_eq!(fraction_at(5., THUMB), 0.);
     }
 
-    /// The sliders are live wherever the plates are glass (the sunset's, a painted sky's and
-    /// Hypr Neon's night), and off in performance mode.
+    /// The sliders are live wherever the plates are glass (the sunset's), and off in
+    /// performance mode.
     #[test]
     fn sliders_are_live_only_over_glass() {
-        let unused = |theme: &str, performance: bool| {
+        let unused = |performance: bool| {
             let settings = Settings {
-                theme: Some(theme.into()),
                 performance: Some(performance),
                 ..Default::default()
             };
             let t = crate::theme::from_settings(&settings, gpui::WindowAppearance::Dark);
             look_unused(&t, performance).is_some()
         };
-        for painted in [
-            "deep_ocean",
-            "autumn_forest",
-            "cherry_blossom",
-            "midnight_aurora",
-            "overworld",
-            "taiga",
-            "first_light",
-        ] {
-            assert!(!unused(painted, false), "{painted}");
-            assert!(unused(painted, true), "{painted} performance");
-        }
-        assert!(!unused("sunrise", false));
-        assert!(!unused("hypr_neon", false));
-        assert!(unused("hypr_neon", true));
+        assert!(!unused(false));
+        assert!(unused(true));
     }
 
     #[test]
     fn reset_look_keeps_what_is_not_the_look() {
         let mut s = Settings {
             accent: Accent::custom(120.),
-            theme: Some("nord".into()),
             glass: Some(3.),
             blur: Some(9.),
             background: Some("mine.png".into()),
-            theme_accents: [("sunrise".to_string(), Accent::TEAL)].into(),
             reduce_motion: Some(true),
             language: Some(i18n::Language::French),
             skip_opening: true,
@@ -1000,11 +847,7 @@ mod tests {
         };
         reset_look(&mut s);
         assert_eq!(s.accent, Accent::VIOLET);
-        assert!(s.theme_accents.is_empty());
-        assert_eq!(
-            (s.theme, s.glass, s.blur, s.background),
-            (None, None, None, None)
-        );
+        assert_eq!((s.glass, s.blur, s.background), (None, None, None));
         assert_eq!(s.language, Some(i18n::Language::French));
         assert!(s.skip_opening);
         assert_eq!(s.game_args, "-Xmx4G");
