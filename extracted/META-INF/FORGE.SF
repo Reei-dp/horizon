@@ -1,0 +1,2818 @@
+Signature-Version: 1.0
+SHA-256-Digest-Manifest-Main-Attributes: Web+4w3sU/gcthhsHTS9nv8Jdx/ay
+ Wq9Bs4ZfEDEWXI=
+SHA-256-Digest-Manifest: iEg/9J3MtBPTFTfB67BR928B+6p71qBgYegmRn1B5dU=
+Created-By: 1.7.0_91 (Oracle Corporation)
+
+Name: cpw/mods/fml/common/versioning/DefaultArtifactVersion.class
+SHA-256-Digest: 1hIUUIq7cCt5diETiytQl3uMaqWdhP3YEXOonLDKxP8=
+
+Name: cpw/mods/fml/common/asm/FMLSanityChecker.class
+SHA-256-Digest: GjA8dw8LuvlDKx7wX6VP1HCTTqCRkd2VxGLPEeX20dc=
+
+Name: cpw/mods/fml/client/config/GuiSelectStringEntries$EntryComparato
+ r.class
+SHA-256-Digest: qg/OsciCjbdTfclwtA4Gp+JQ0HjQtSyuOk5TdHQuhIY=
+
+Name: cpw/mods/fml/common/eventhandler/IEventListener.class
+SHA-256-Digest: s6BoegssUy5NxEtrU2PdY5io9cfuvNiyq3E0VUxyTso=
+
+Name: cpw/mods/fml/common/EnhancedRuntimeException$2.class
+SHA-256-Digest: X/m6JL4hUSGtjHRjK6JDNpwoWV3HfyBP2qf8Slp5swQ=
+
+Name: cpw/mods/fml/common/FMLContainerHolder.class
+SHA-256-Digest: wdJp/H/PIzkd1Aqv52ak2kHTxtpJH79jL2BkcFRFmI8=
+
+Name: net/minecraftforge/client/event/RenderWorldEvent$Post.class
+SHA-256-Digest: WcKK2zbMhWpj3t8z5V/MCJ0OlvF6Lt7ig2ni4hwFjWQ=
+
+Name: net/minecraftforge/fluids/FluidContainerRegistry$ContainerKey.cl
+ ass
+SHA-256-Digest: m0AWZoDuy0HFCUKrQF2MSuRc63qz/+v7F6dizDXW41w=
+
+Name: cpw/mods/fml/client/event/ConfigChangedEvent.class
+SHA-256-Digest: arVRymluPShD8/G7IjDqFAPX0GXko35C/2evaUYjuGs=
+
+Name: cpw/mods/fml/common/network/handshake/NetworkDispatcher$1.class
+SHA-256-Digest: j3u6pLMxeoIG8aeIq7KkSdMEG/g49S5cavtgZCFaeqM=
+
+Name: assets/forge/lang/tr_TR.lang
+SHA-256-Digest: 93KcgRLLVKZqsu5OPd27hDAKp0CwIQz7wHSG7doGZjU=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$ServerCustomPacketEv
+ ent.class
+SHA-256-Digest: J4L4mSVmdpFQ7ANSIDP8AhPdd26tbPiEdHdCSYg3bEQ=
+
+Name: cpw/mods/fml/common/functions/ModNameFunction.class
+SHA-256-Digest: 9zHgCVWN4g3cIeh68tpBpby3WUN84h6A4M8Pqn+fwQY=
+
+Name: net/minecraftforge/event/world/ExplosionEvent$Detonate.class
+SHA-256-Digest: DmLUn3MVJHxqb04aCNwul1m9FOJfZhBGWkzSR9NoVus=
+
+Name: cpw/mods/fml/common/asm/transformers/ModAccessTransformer.class
+SHA-256-Digest: 773oVuv71zJvB7n1gsSyVs5xSCaP3DYSc9Ox7cTqrIA=
+
+Name: cpw/mods/fml/common/network/internal/FMLNetworkHandler.class
+SHA-256-Digest: HBVH4qLMSBZc8NRKEij5d0R9c1Hu2JZ5eGJjOmFOcxE=
+
+Name: assets/forge/lang/sr_SP.lang
+SHA-256-Digest: SNshe43cwsGaOoy8BBRU/DWkmTxnFMlangWqvhNawqg=
+
+Name: net/minecraftforge/event/entity/EntityEvent$CanUpdate.class
+SHA-256-Digest: i/FUAXoIHd96fP/foRurdni5wUeSEOccjP0kSJGdAR8=
+
+Name: cpw/mods/fml/common/eventhandler/Event$Result.class
+SHA-256-Digest: rupvu+HWtTFHnDIhRDOHiP2ix34om7hwDMvdEHmpBJs=
+
+Name: net/minecraftforge/server/ForgeTimeTracker.class
+SHA-256-Digest: RxifNp4szXCCgdf6wyeRXO0xMX4abHX5ovDptRoK2kM=
+
+Name: net/minecraftforge/client/model/ModelFormatException.class
+SHA-256-Digest: TzQdyVmWMnyyoJkV6WYgZh0XDvvlm/0qYESwWX2/M0o=
+
+Name: net/minecraftforge/event/world/WorldEvent$CreateSpawnPosition.cl
+ ass
+SHA-256-Digest: QnZqG1+AaF7QmiClmiLeVaESqdeRmh/3tbFy1vvSoho=
+
+Name: net/minecraftforge/event/entity/living/ZombieEvent.class
+SHA-256-Digest: gIDdGpuAG0u79cBS2bMexEVm7SI8EFC4scPgYArrkss=
+
+Name: net/minecraftforge/event/entity/player/ArrowLooseEvent.class
+SHA-256-Digest: RLGYBg8kHQ8jQT5Xvgadpduy9EwhLMcgyPgTw/Wokpw=
+
+Name: net/minecraftforge/event/terraingen/ChunkProviderEvent$ReplaceBi
+ omeBlocks.class
+SHA-256-Digest: ipRK+nefnZkeSyFU1t+U5CfSwDl4ISs56wqjisXdACk=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeMessage$Client
+ Hello.class
+SHA-256-Digest: y7y4T05/e++/u/J7weDr+VYPU948o31BNzHbuVBKaiQ=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$Clone.class
+SHA-256-Digest: /Njfm69RO8HlC5SdBUw6Ug59de4PNLSAJNugczDkwgk=
+
+Name: net/minecraftforge/common/BiomeManager$BiomeEntry.class
+SHA-256-Digest: bhkKod/b19gb26O6NCU8jAbAE5C5QTBU9gFF0L4zVfo=
+
+Name: cpw/mods/fml/common/asm/transformers/DeobfuscationTransformer.cl
+ ass
+SHA-256-Digest: K4i9U0B42W8DL17m1D1VXegXx6TkAcrIFX8d1HNpgR8=
+
+Name: net/minecraftforge/client/event/sound/PlaySoundEvent17.class
+SHA-256-Digest: GyQFWqwDje39ocb+fItssbP36h8h6pvrrpipOpa7NgA=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeServerState$3.
+ class
+SHA-256-Digest: S7HicK5VfHxRjqxvHb5qmlYtRVYB9eM0nCuec1x8060=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeMessage$Server
+ Hello.class
+SHA-256-Digest: poHLMyRwWYmtMOCXrkS+15Zq4m01Q3CnCN0ZoLpUmCo=
+
+Name: net/minecraftforge/client/ClientCommandHandler.class
+SHA-256-Digest: 2EINLFBFbtdfqjLhkRMhwPNi3I7PQ2VNNPCMdFwQbdI=
+
+Name: cpw/mods/fml/common/eventhandler/EventPriority.class
+SHA-256-Digest: M8bk0FJZaNKl362bwZA1RqcEnQkFFSBJSLwe5NpwsxE=
+
+Name: cpw/mods/fml/common/asm/transformers/deobf/LZMAInputSupplier.cla
+ ss
+SHA-256-Digest: fxp/nyifOf+B7Qe2sngps/Al/YdKRnG4okgtwOwODi4=
+
+Name: net/minecraftforge/client/event/sound/SoundLoadEvent.class
+SHA-256-Digest: jWMxaXwssnoItc1/EiyMq/I4c1Gtevbdk621QPRvLqI=
+
+Name: net/minecraftforge/event/CommandEvent.class
+SHA-256-Digest: FdZrUKWZp/oeYU3BcAnGBVSKuWLZxra9hcKVBrqae8A=
+
+Name: assets/forge/lang/no_NO.lang
+SHA-256-Digest: yhmaLNSnjGHbvaq/ztK7/1JqmvYFEmOrl1+l8xL7I3I=
+
+Name: cpw/mods/fml/common/MinecraftDummyContainer.class
+SHA-256-Digest: 4gDSwK5Md8lwuYFm3vnMeHNYzq2jtu6VNLBghlc+YDI=
+
+Name: cpw/mods/fml/common/event/FMLLoadEvent.class
+SHA-256-Digest: 3Quco/UbqOQDclb0Jrt+cQUahvM9FkDg8ww/MYa41yU=
+
+Name: cpw/mods/fml/common/launcher/FMLInjectionAndSortingTweaker.class
+SHA-256-Digest: UdGL8A69ZjnNjB5BmgA4QtZN5w+8t2khIuHarTfOeNI=
+
+Name: cpw/mods/fml/common/registry/VillagerRegistry$IVillageCreationHa
+ ndler.class
+SHA-256-Digest: 0RhAB5aMlMfPbv2WJJHKvNJOc4Z04KJWdleUlRA8iDE=
+
+Name: cpw/mods/fml/relauncher/FMLInjectionData.class
+SHA-256-Digest: V7toV/kCFzDdvtn7fYKXHTZIm8NrCnPAZgH3Dzf54xk=
+
+Name: ibxm/ProTracker.class
+SHA-256-Digest: 74mWK7uUtxUachX3kTpx7TrT81g5ysuoB62uJL+sbDU=
+
+Name: net/minecraftforge/client/event/RenderGameOverlayEvent$1.class
+SHA-256-Digest: 7JxreKjgi/XcQaE3Wgo9FoL9mtU40iyI1NB4v77l+8I=
+
+Name: cpw/mods/fml/common/discovery/asm/ModAnnotation.class
+SHA-256-Digest: xSw1VbAC/LM8c9TgCn9q2LL8iGgufdW1242kK539jec=
+
+Name: cpw/mods/fml/common/event/FMLModIdMappingEvent$RemapTarget.class
+SHA-256-Digest: /7MWAXBD1+KA0I2sBHl/BMIkoaGIj1wnozB2VJ/sMe4=
+
+Name: net/minecraftforge/client/model/obj/WavefrontObject.class
+SHA-256-Digest: D6/HS89Zrklk3NL/BPhwexpkY+xHtYcVEw7x1nyko8M=
+
+Name: cpw/mods/fml/common/event/FMLServerStartingEvent.class
+SHA-256-Digest: Rf8ZJtF6fjdNuBoViaTlZC1nvudtnbQ4FPYS8gVlvS8=
+
+Name: cpw/mods/fml/client/GuiModList.class
+SHA-256-Digest: fUzhtY6MAOLUWnExH4BYQbbintZT1TqxZG8Ws+tTg3A=
+
+Name: cpw/mods/fml/common/event/FMLServerStoppedEvent.class
+SHA-256-Digest: 9KyGS5gzBdNf8CA71w16QjuCaDMQ8oLvPI/B6Omoafo=
+
+Name: net/minecraftforge/fluids/ItemFluidContainer.class
+SHA-256-Digest: FrkRTSUmSVJbR+mv+9FsP3SM1D28SZBereTbMo2M0X4=
+
+Name: assets/forge/lang/es_ES.lang
+SHA-256-Digest: OES8GrL1hXP0EqMBr80167brXmsag5/mlUqErdxdKsM=
+
+Name: cpw/mods/fml/common/IFuelHandler.class
+SHA-256-Digest: 2TGNkNKcyuI5sf3NkuEtNEzoM9StLBmCtxl+8wbJnlg=
+
+Name: net/minecraftforge/client/model/obj/ObjModelLoader.class
+SHA-256-Digest: s8eeUunhlRsiBGYPnhZU+aTHSulzAVRJnjKJjUc6e50=
+
+Name: net/minecraftforge/event/terraingen/DecorateBiomeEvent.class
+SHA-256-Digest: 1FROD6pQBH9G/k8WLigYieSgAjGVmlEPtCf/8sN5rP0=
+
+Name: cpw/mods/fml/common/asm/transformers/TerminalTransformer$ExitVis
+ itor$1.class
+SHA-256-Digest: JaUnKCHYYuaKNV+XTAvhQoGTXbarndS3Wn13VT2AjZE=
+
+Name: net/minecraftforge/common/network/FluidIdRegistryMessageHandler.
+ class
+SHA-256-Digest: fXcs6bebcT/Skx6LebzDNd4+Fd1S3Kr2rRIj52ZUKHI=
+
+Name: cpw/mods/fml/common/FMLModContainer$2.class
+SHA-256-Digest: YqlQdciCMBcp3ZwfT0BAyCiFqWLKeUljHX7zZis93HY=
+
+Name: cpw/mods/fml/common/event/FMLModIdMappingEvent$1.class
+SHA-256-Digest: sYg2yUBtb6fKn3hHNKMVevlcJA/fCUHE14adaqlQujs=
+
+Name: net/minecraftforge/event/terraingen/WorldTypeEvent$InitBiomeGens
+ .class
+SHA-256-Digest: mceVBvTsK0R8TuqVoW7WZMbpfGiQ46ggwuxX1XSSzvw=
+
+Name: cpw/mods/fml/common/ModMetadata.class
+SHA-256-Digest: f8iRFBLTIS7rCKvkux5AxrbkPgB/f75mjS7Xng1kvrY=
+
+Name: net/minecraftforge/event/world/ChunkDataEvent$Save.class
+SHA-256-Digest: TRUwQ3Fr2LWDyc2ywTpFJ9KxP7qP6VvL9CLNa0TqsHo=
+
+Name: cpw/mods/fml/common/launcher/FMLDeobfTweaker.class
+SHA-256-Digest: D2GifCFK/Skqsmg1KegY/IjvUjEganPbWmkkF53koKw=
+
+Name: cpw/mods/fml/common/asm/transformers/MarkerTransformer.class
+SHA-256-Digest: Ko9lis5ozFIMGcWZmhnW48jOakA8wvz3fe+sx8uj9w4=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeServerState$5.
+ class
+SHA-256-Digest: lG3YuZ90EEZZofLEIhcVbQOVovPKW733yeDZ8khRZmQ=
+
+Name: net/minecraftforge/event/terraingen/ChunkProviderEvent.class
+SHA-256-Digest: Q5MEO3kgDwBDk4scqFld5dcDpuOiKl3vKP9tqZh45lk=
+
+Name: cpw/mods/fml/client/event/ConfigChangedEvent$OnConfigChangedEven
+ t.class
+SHA-256-Digest: w0n0UkgcUj7eJzWGjJnt9A+LvFmF4Azsai9ZB3yopYE=
+
+Name: net/minecraftforge/event/world/WorldEvent.class
+SHA-256-Digest: higQMYAoDS7Jft8ND63LFzuuX9AEItUsUf+PqmqIBns=
+
+Name: net/minecraftforge/common/ForgeVersion$Status.class
+SHA-256-Digest: NmplQw+fWNfZ/YrbwkzKpPeK3ToBGDX6RVYdDOHw4So=
+
+Name: net/minecraftforge/event/entity/EntityJoinWorldEvent.class
+SHA-256-Digest: OiQU3ckTfpotemXm4lA6jSboJBozyTP9do9ir60Rlu0=
+
+Name: cpw/mods/fml/common/MCPDummyContainer.class
+SHA-256-Digest: RzTMRygmqXDaUgTVh0LmOx2Wc1xdjAhvy0QFrahfqLc=
+
+Name: cpw/mods/fml/common/registry/IncompatibleSubstitutionException.c
+ lass
+SHA-256-Digest: DIOGIaVq9fL1N4QBVw5QiztRov8s+u9+79j7d858UrQ=
+
+Name: net/minecraftforge/event/world/NoteBlockEvent$Change.class
+SHA-256-Digest: DbjmZ9puwkwUL5k00k1eeWsHL49dtAcrLDaMphnn2FM=
+
+Name: cpw/mods/fml/common/registry/GameRegistry$Type$2.class
+SHA-256-Digest: Oi+GrjtBLGCJyRFjqcfy1dTSxHH5OHIDO0ZhnoC95Xc=
+
+Name: net/minecraftforge/event/world/BlockEvent$BreakEvent.class
+SHA-256-Digest: lp7a/SY3Iz4XSja8Do0fFzGrD5ZPxnxYcyuVz7xGJrs=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$ItemPickupEvent.class
+SHA-256-Digest: i1jywPvOoqo4yZ4YhgLpT3sdTSIFtImTog2YyGZ1yvI=
+
+Name: net/minecraftforge/client/gui/ForgeGuiFactory$ForgeConfigGui$Chu
+ nkLoaderEntry.class
+SHA-256-Digest: Byi2VcgZoZi+T1L+gaS8M44kWusIMWCcXrMWDzWN630=
+
+Name: cpw/mods/fml/relauncher/ReflectionHelper.class
+SHA-256-Digest: BvnObunE9GNEMYXM61fKkOTt14iGeZK3wJN+LED6mFE=
+
+Name: cpw/mods/fml/common/MissingModsException.class
+SHA-256-Digest: z6TeQuBf6PBT5A3uRvxWORZcxw1MDOX9rh5RqsVgQvk=
+
+Name: cpw/mods/fml/common/registry/EntityRegistry$EntityRegistration.c
+ lass
+SHA-256-Digest: 7xGMew2g3yHqQXm0UNXb0i7na1Z42+uN7Dkc25vqGWQ=
+
+Name: cpw/mods/fml/common/Optional$Method.class
+SHA-256-Digest: 3zMIKrkqe4T+5deYFy2ZsygI9dG4TMslnylpsuHJxp8=
+
+Name: cpw/mods/fml/common/ModContainer$Disableable.class
+SHA-256-Digest: OXOFe4UZm6lltk9shSnwrrMTL0btqH7ElXmWN5P0/IY=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent$GetVillageBlockMe
+ ta.class
+SHA-256-Digest: HXfQBKYSUDE4USGjZhGjHe4E1lyGopuZ3VZ3xbQaTo4=
+
+Name: net/minecraftforge/client/event/RenderBlockOverlayEvent.class
+SHA-256-Digest: i95fvfCcuDC7UMGMJGm+f7Op1sJsBtK7LdvVrDbQV+Y=
+
+Name: cpw/mods/fml/common/discovery/asm/ASMModParser.class
+SHA-256-Digest: ecQpxV16edhP1qJhmGY77Wnr+dkeFIlqUosvstXrbrk=
+
+Name: net/minecraftforge/client/gui/ForgeGuiFactory$ForgeConfigGui$Mod
+ IDEntry.class
+SHA-256-Digest: 27yiT8XJKAoVXynKw8DA79VxukUUhmmoacvkparOm1U=
+
+Name: cpw/mods/fml/common/functions/GenericIterableFactory.class
+SHA-256-Digest: +OAl7oVPPxRR/9vP3p5MZpedAvat+crzUBwHvQgjDAA=
+
+Name: cpw/mods/fml/common/network/internal/NetworkModHolder$MethodNetw
+ orkChecker.class
+SHA-256-Digest: JILtAullMfESOzGDVdeDbao+JbR/LaOiRZkVyRph1yI=
+
+Name: cpw/mods/fml/common/ProxyInjector.class
+SHA-256-Digest: kdmqA4SJaK170/RTQrpMM4sFYl0oXZJ2BCAs6OWZdZ0=
+
+Name: assets/forge/lang/pl_PL.lang
+SHA-256-Digest: YvWnhsX0R+/rqltNFFkI5Gi4i9N0nFLXw3bwPgpOENs=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$4.
+ class
+SHA-256-Digest: Zjm/iFMF3Tyo4mliJkY2FBTJy/WYXn4SU56j2NavWac=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$ItemSmeltedEvent.class
+SHA-256-Digest: XhopxgiWwIGH0TJ0uiaRJuFadzVLtrQO7gLvlZWAQPk=
+
+Name: net/minecraftforge/event/entity/living/LivingDropsEvent.class
+SHA-256-Digest: +D/07azcfO+vLMXGrF3TBpbVt0DySvbsHyYovLH78qc=
+
+Name: cpw/mods/fml/common/versioning/ComparableVersion.class
+SHA-256-Digest: 8zzCcNclfHeIBD1jJY4ZtsyeRk+FzIiN12sqOpVjm60=
+
+Name: net/minecraftforge/oredict/RecipeSorter.class
+SHA-256-Digest: 3xPGzBKvcvAp61DplpQ0jV4BXIi5t3vIrkS3tHPoEnc=
+
+Name: net/minecraftforge/common/config/ConfigElement$1.class
+SHA-256-Digest: geWTKSxuzar6MwpF0Nz9ZDnxXz01aJTrw1ZDlyi1zVA=
+
+Name: net/minecraftforge/event/entity/player/PlayerSleepInBedEvent.cla
+ ss
+SHA-256-Digest: kExrzac1T2Flk6Fol+JFRNX97p+Xy2XMDUjiWanUTg4=
+
+Name: cpw/mods/fml/common/network/NetworkRegistry$TargetPoint.class
+SHA-256-Digest: yizH3OxDsnLa4SN7k75xQqqM30b+2hxQTpssoUgwwL0=
+
+Name: net/minecraftforge/client/event/RenderGameOverlayEvent.class
+SHA-256-Digest: 77P5a2vHpyOJnBtxb74mc1oR7TgJRUIpkEEcjEOjZcU=
+
+Name: cpw/mods/fml/common/network/handshake/NetworkDispatcher$Connecti
+ onState.class
+SHA-256-Digest: WA8KS8BrRDtL/IQXuJqM9krtw00YrZlyOI4eDVSegM8=
+
+Name: net/minecraftforge/common/config/Property.class
+SHA-256-Digest: fF1UjVJDIYzx66p3jxfopkshM7JqM1w6IPxHdfHlY98=
+
+Name: assets/forge/lang/zh_CN.lang
+SHA-256-Digest: AtuvRgCMhLFRU/0MGtW+xYangcUyqlxkE5YR6emg5Cs=
+
+Name: cpw/mods/fml/client/GuiModsMissingForServer.class
+SHA-256-Digest: 2CE5kCXFTEJmHMW6wIILiAW2Bgx0nxlSLNuncq5ks10=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/SeekableSource.class
+SHA-256-Digest: DOb1lIEPOvKqOxrhlYNKDopQ69pF54lOI4U1fbxDQ7g=
+
+Name: cpw/mods/fml/common/toposort/TopologicalSort$DirectedGraph.class
+SHA-256-Digest: 6g5wNgcfGB+DWvxfqgVK+fOpsPuPF3b5JguUn8zDWUM=
+
+Name: cpw/mods/fml/common/network/NetworkRegistry.class
+SHA-256-Digest: 4TmFl/tXcYOo2mw8ZspG7rWz8dE0hVl79P0fFOuh72c=
+
+Name: net/minecraftforge/client/event/ClientChatReceivedEvent.class
+SHA-256-Digest: 8UoYy3t0ag9ZCIQmaPH6QrS6vZ/kzUc26BZE86HSpgI=
+
+Name: assets/forge/lang/lt_LT.lang
+SHA-256-Digest: Ko5+BnmXWsnQiJjG4bns90ESnBh+iQoykjbqF1jwvzE=
+
+Name: cpw/mods/fml/common/event/FMLServerStoppingEvent.class
+SHA-256-Digest: LB5otF732jBPlSxDtHcMkk7aP3P9tYRBehWjQ4I8/A4=
+
+Name: cpw/mods/fml/common/network/internal/FMLMessage$CompleteHandshak
+ e.class
+SHA-256-Digest: jolFK9IoGmWPPUYiw+Ag1NYPNH69toFQwaVfpz2rzVw=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$CategoryEntry.class
+SHA-256-Digest: +B47qY89ji89IRfkmqJlsansV6lYKKxqYfA+Qc25TAQ=
+
+Name: net/minecraftforge/common/network/ForgeNetworkHandler.class
+SHA-256-Digest: x9tLynya3i0+UUm2Z5/RTzH3NBwMQKbLev050P4lw5w=
+
+Name: cpw/mods/fml/common/eventhandler/Event.class
+SHA-256-Digest: Z9KOq8zXkxZg+cdyVunoKQOYcuzaLNltpDi75Chj4Wo=
+
+Name: cpw/mods/fml/common/Mod$InstanceFactory.class
+SHA-256-Digest: dO8UkSka/2F07r+REIojvzipBHanNU9LBFqEeISRsN4=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$CycleValueEntry.clas
+ s
+SHA-256-Digest: yo56L8gS3I242QPKs0uybG4pCGdk/clRPUEz+3gBjeo=
+
+Name: net/minecraftforge/event/brewing/PotionBrewEvent$Post.class
+SHA-256-Digest: q2e5Yao0Z6V2BwpTn0y8+C5YnKoV5/JM+Wfww9X4F5s=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler.class
+SHA-256-Digest: PQ93ap/1ozSnkMPeoe1W4MJyyqGvQopQXOezqqfdl44=
+
+Name: cpw/mods/fml/client/SplashProgress$4.class
+SHA-256-Digest: IoaSShAD2AUvqET6OpEexOudSc9nORd8eaSkPwAAY9Y=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent$ClientTickEvent.class
+SHA-256-Digest: GYw1PYK123b1vbh5ufpSGktevP2NDLX196xTWnxr5UA=
+
+Name: net/minecraftforge/event/entity/minecart/MinecartUpdateEvent.cla
+ ss
+SHA-256-Digest: xWibmS3ElHLFqjjTpQMijSr1/Z/8ss8gPMG7aNqv0BY=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/DiffWriter.class
+SHA-256-Digest: gU9d1PvWKLaGt8E/Qp7GITl6uUGUwNq43ofY/Ezlwic=
+
+Name: net/minecraftforge/common/config/ConfigCategory.class
+SHA-256-Digest: X7r1+2YwMvTTC5T/jdpk0YCrZLYK1Ai/FG94mBYLMkM=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent$GetWaterColor.cla
+ ss
+SHA-256-Digest: 1ssqMcOTndNo69PoRAhUNJ9fMmH1/db3jUnkaA4a928=
+
+Name: cpw/mods/fml/common/event/FMLInterModComms$IMCEvent.class
+SHA-256-Digest: e1dLtcX1yz7/tSpxJMJGEiGQxsp5yB+tKE8hOtR0s1k=
+
+Name: net/minecraftforge/event/entity/player/PlayerFlyableFallEvent.cl
+ ass
+SHA-256-Digest: WrTAx7AXHu0VbkdOEDtEL8lx2p7OWSvoRmz1gQ61cGM=
+
+Name: cpw/mods/fml/common/network/internal/FMLMessage.class
+SHA-256-Digest: dYS4in9Xs2tujZqROR6xZJoKHJVJw0b/1eLwKAKQFKg=
+
+Name: cpw/mods/fml/common/discovery/ModCandidate.class
+SHA-256-Digest: KrxykqYLbtT6dgIxl0+9ugVbgCZf+8PsnlC/zG8gi9Q=
+
+Name: net/minecraftforge/event/entity/living/ZombieEvent$SummonAidEven
+ t.class
+SHA-256-Digest: CpCGu8xZjM+25ZP/cAsAIBctycCy5ElQHXXfLaBijXU=
+
+Name: net/minecraftforge/event/world/BlockEvent$MultiPlaceEvent.class
+SHA-256-Digest: HDs8X9RM+pqITEU9vGj+cNGR41t44Z217Iu6w0z1bD8=
+
+Name: cpw/mods/fml/relauncher/FileListHelper.class
+SHA-256-Digest: Wt72s5WsHath41AS4UC50ncUOFMBBLrIyFgc+1V0JNU=
+
+Name: net/minecraftforge/event/terraingen/TerrainGen.class
+SHA-256-Digest: Xzw1g1hsnsq1HZY2HYAHFwqfsnGhBRrd5bArslF1PjA=
+
+Name: net/minecraftforge/event/entity/player/PlayerOpenContainerEvent.
+ class
+SHA-256-Digest: nzq+lCrm9Zl1N8Yi+pdjY97E244TsdVhow71PcYWxpM=
+
+Name: cpw/mods/fml/common/event/FMLModIdMappingEvent.class
+SHA-256-Digest: M6KmhisGcDzl3c54UJFs1FsSDomUr62GMpCz1IJOrHk=
+
+Name: cpw/mods/fml/common/functions/GenericIterableFactory$1.class
+SHA-256-Digest: coDZgCT2e0R2wzuDve5ntk/AkskNgAs/J7874fjE/Ew=
+
+Name: cpw/mods/fml/common/versioning/ComparableVersion$ListItem.class
+SHA-256-Digest: FDp0vchcIkUfbPRaBwoWCuPwuyA0dshuPm9AXnBGPsQ=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$NumberSliderEntry.cl
+ ass
+SHA-256-Digest: m0KYgVLSb1v85oHCmDYv9ISzEI43mfZjcN5+AFt3FZU=
+
+Name: net/minecraftforge/fluids/BlockFluidFinite.class
+SHA-256-Digest: SGLlh2eNYmDPCSidnKtyy5bMLBevLALrabHzmiKIWN4=
+
+Name: cpw/mods/fml/common/toposort/ModSortingException$SortingExceptio
+ nData.class
+SHA-256-Digest: vKl+hPMXHKTXvV5Rz/8W1VeNd4pzJE9QhNCfWFcCMn0=
+
+Name: cpw/mods/fml/common/SaveInspectionHandler.class
+SHA-256-Digest: TfJ/IazerY0YDJtA73LbkygXZWqFHZz5a0Z6N0E0gp8=
+
+Name: cpw/mods/fml/common/registry/GameRegistry$ObjectHolder.class
+SHA-256-Digest: 7fI5Hws1X12GgAYtFtwfc6j+jJ/PMrKTtMZEL0XaitM=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$NameFormat.cl
+ ass
+SHA-256-Digest: PRX5wLsoun0YeiAuefytwk7XipTSgKaANa8ruhbPlbs=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$ClientCustomPacketEv
+ ent.class
+SHA-256-Digest: KNMoAwIDMXPNBvQ6xOCM9zv9iU3jhVy2YH9Q1J6VCWk=
+
+Name: net/minecraftforge/common/ForgeChunkManager$Type.class
+SHA-256-Digest: RmvSN4NG1TErtSulEI3iQfHpucG95ISOr7M2+TkJmD8=
+
+Name: cpw/mods/fml/common/network/internal/NetworkModHolder$DefaultNet
+ workChecker.class
+SHA-256-Digest: rq0ojk1rBx+BoOGPJL/JndyrTNmXbHl9AN94J3m/OWw=
+
+Name: cpw/mods/fml/common/Mod$Metadata.class
+SHA-256-Digest: uFgkJDY9YaIQ87OZldXF/8TZ0oxHp4C1dxyunDv7yXo=
+
+Name: assets/forge/lang/it_IT.lang
+SHA-256-Digest: AENtv56FuhR0uY6MjLW0kIPIPpwIOUnCthcjb5jiKWA=
+
+Name: net/minecraftforge/fluids/FluidContainerRegistry$1.class
+SHA-256-Digest: 3YFezZ3g2A0CPfV/ZQhhc7W6e/yV7xOHL9+iGzI59bU=
+
+Name: net/minecraftforge/common/BiomeDictionary$BiomeInfo.class
+SHA-256-Digest: snEeoB5W3nmQviBLOAQzsBe2IrD3AKAzoEXdQcpI1rs=
+
+Name: net/minecraftforge/client/model/IModelCustom.class
+SHA-256-Digest: HNq6VF352I4CpNsj6q+Lp3KELPPVO1DXuAAPIqrWFKQ=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$IConfigEntry.class
+SHA-256-Digest: 6w1J31cE6sn24vj9TGhYk+xWMl06y+z2QDu9/hi3bWs=
+
+Name: cpw/mods/fml/common/patcher/GenDiffSet.class
+SHA-256-Digest: P4Dk55af9uURig7CHMaBv295TICHfnOSvdSKQcE6kpM=
+
+Name: cpw/mods/fml/common/asm/transformers/MarkerTransformer$1.class
+SHA-256-Digest: /IapRQYdYQZ3bo7FCIbMO4eD2K80pBvskIEtcEK+dek=
+
+Name: cpw/mods/fml/common/EnhancedRuntimeException$WrappedPrintStream.
+ class
+SHA-256-Digest: ouE1nOnGmjuESNRwAzx+Q1hhnA2iKUzaNnRaMYPoKXo=
+
+Name: net/minecraftforge/event/brewing/PotionBrewedEvent.class
+SHA-256-Digest: z1f2sPnms4F2aA8oJzVJx1XpA+YYyefDjCkuCSK9TWQ=
+
+Name: cpw/mods/fml/common/ZipperUtil.class
+SHA-256-Digest: NPp1L/GH5WokHdhpip2Xpjh4ZSlGW1K2s5gtlUFbK/A=
+
+Name: net/minecraftforge/client/gui/ForgeGuiFactory$ForgeConfigGui$Gen
+ eralEntry.class
+SHA-256-Digest: xFXW9CB1hjPmSSnvsGar3JzrSsVfHiSt+2wlziFYUo0=
+
+Name: cpw/mods/fml/common/network/internal/FMLProxyPacket.class
+SHA-256-Digest: EFFB7sbxRT8UuQtvz8HsJVSV6NlmzfIZxYER2sIpTys=
+
+Name: net/minecraftforge/client/event/sound/PlaySoundEffectSourceEvent
+ .class
+SHA-256-Digest: /WmgBpyeZTBQ8BhOkMoYvGtnZyOuBr8QcGPwAJZ7Pj8=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent$GetGrassColor.cla
+ ss
+SHA-256-Digest: Yo3oVH5fkhVdnHA7Fwn8hPljLBQ0MY/qDwG7hDHM4J8=
+
+Name: net/minecraftforge/event/entity/EntityEvent$EntityConstructing.c
+ lass
+SHA-256-Digest: 3+wewuDW5nOC17YnzD6xwRcmz1EQRu7YaFl+cFJq0rg=
+
+Name: net/minecraftforge/client/event/RenderPlayerEvent$Specials.class
+SHA-256-Digest: J95cqAATTGo9ixBS7V6eQsCzTWpTeQzpFwpUkhxtMZw=
+
+Name: assets/forge/lang/ru_RU.lang
+SHA-256-Digest: P6AivWyDXQMH5Sx0bBtpdI5zdXmq6Wh/X9f+TM2wRwc=
+
+Name: cpw/mods/fml/common/MetadataCollection.class
+SHA-256-Digest: Ch0lLd1SjUMj9wSGfaV6hj2q6LxmcNr2bAZPkogGHc8=
+
+Name: cpw/mods/fml/common/registry/GameRegistry$Type$1.class
+SHA-256-Digest: 01blzpBmUFcgybG/JOuo0RuMwuPgzhiXU4jkaDOj3oQ=
+
+Name: net/minecraftforge/oredict/RecipeSorter$SortEntry.class
+SHA-256-Digest: 7nC6GK1EB1auI8Ba2pEL6gurot8NIIqlwRQ0PmThtAA=
+
+Name: cpw/mods/fml/client/GuiModsMissing.class
+SHA-256-Digest: bSccTj9ajBJn5iC/frhWpnfaFc1oyLE5//gJhCS61wA=
+
+Name: net/minecraftforge/common/FishingHooks.class
+SHA-256-Digest: g0brIJYS6DTZ4491qCnwjjwuQ13YD28e3NEOE1UjE8c=
+
+Name: cpw/mods/fml/relauncher/ReflectionHelper$UnableToFindFieldExcept
+ ion.class
+SHA-256-Digest: GMIsAfbfuFssjJO+LIp9gFCcQxPuBHTyOwPwUgL78pU=
+
+Name: cpw/mods/fml/client/registry/RenderingRegistry.class
+SHA-256-Digest: m242kCGetOiEm37+N3V9tBjhMvU5rJBpAlQx0N2cH+8=
+
+Name: cpw/mods/fml/client/GuiDupesFound.class
+SHA-256-Digest: gf3wSz97N+EpL25WGZL9wHXlenWgtJQqUwfI3cewx4I=
+
+Name: cpw/mods/fml/common/TracingPrintStream.class
+SHA-256-Digest: 49jWQSGmathCf1P+qELbYXcVC1/5O+A9r94YbAWvlsQ=
+
+Name: net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable.
+ class
+SHA-256-Digest: LwzvzvmIhak7FKoHr34ni8Mza0svrC43k5eq/gUgTb4=
+
+Name: cpw/mods/fml/common/ILanguageAdapter.class
+SHA-256-Digest: OBimyP14MQuxDsktSKVA5nBkxHo5WPdRHjDg6VgfJzs=
+
+Name: cpw/mods/fml/common/BukkitPluginRef.class
+SHA-256-Digest: /LL59Ee2LrHBS5o/Sg+b/VdIxWMrF/dmPZFicmDdD3Q=
+
+Name: net/minecraftforge/client/event/TextureStitchEvent$Pre.class
+SHA-256-Digest: wu3ghWmQSd3fU8GLsqAj/s1WHVHM6wFveWDLUCO2N7Y=
+
+Name: cpw/mods/fml/common/network/internal/EntitySpawnHandler.class
+SHA-256-Digest: GPu5GGjrNZafcQ7aJzlvznZZK+tJ6QIebvg+WzJYoxc=
+
+Name: net/minecraftforge/fluids/RenderBlockFluid.class
+SHA-256-Digest: eS4+gx2kOdVN5Nn4B8SEEFgWqFcTTQcS8JvwG6iyc+A=
+
+Name: net/minecraftforge/event/entity/EntityEvent.class
+SHA-256-Digest: XdylJKT7A6eBZU0cmNYkHU55Vn3aSS7Eif3DDrR1HK0=
+
+Name: net/minecraftforge/common/EnumPlantType.class
+SHA-256-Digest: VIOEjBBAhhQ+bKo8NsKvgCNrl4NopPVtWb7h0gWbXHI=
+
+Name: net/minecraftforge/common/config/Configuration$UnicodeInputStrea
+ mReader.class
+SHA-256-Digest: i6IXLF8aWB/XjFuRwdbWofj7UFl3hOJKY8ePVl2b1Bc=
+
+Name: cpw/mods/fml/common/network/simpleimpl/IMessageHandler.class
+SHA-256-Digest: gByvvMiQFe3oQ0ex9869MEaFiEn+zKbVbX0tYmC5DAI=
+
+Name: cpw/mods/fml/common/asm/transformers/deobf/FMLRemappingAdapter$S
+ taticFixingMethodVisitor.class
+SHA-256-Digest: Wd3hcWC9AxkYUTQI0cHxH/hi1nIWlqRtcjIb9o7BkDs=
+
+Name: net/minecraftforge/client/event/RenderLivingEvent$Specials$Pre.c
+ lass
+SHA-256-Digest: OdtNFA03Kfqvuw5cj6wzrH6PSRlrbH4w1T88YgKaYQ0=
+
+Name: net/minecraftforge/client/event/RenderWorldLastEvent.class
+SHA-256-Digest: QJ6Ns3uitJOEPV4Hf10l1etSmHY1zckVSol3HdpMzP4=
+
+Name: net/minecraftforge/common/chunkio/ChunkIOExecutor.class
+SHA-256-Digest: Oud+zF9VHzMB87NMBkwgQJASyEu0RxvGv2A1CGEt40k=
+
+Name: cpw/mods/fml/client/GuiWrongMinecraft.class
+SHA-256-Digest: 5qwCC61+cdPV0J97jXo4TXAQcv/3l/RTo1vZW2jhEuE=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent.class
+SHA-256-Digest: ixDyMKDtaOez6lQHEIxRtMijduIIvbdInemoruWlQq8=
+
+Name: cpw/mods/fml/client/config/GuiSlider$ISlider.class
+SHA-256-Digest: nvQHWCYyuT58uh/N9Oc/Uvn/mgh+vtPpLbV/3Y0N/Bo=
+
+Name: net/minecraftforge/client/event/TextureStitchEvent.class
+SHA-256-Digest: UrE5P1/YDUuX7dQZA6O9Gx/nAaK+rpcHo0pFG95JfDs=
+
+Name: cpw/mods/fml/relauncher/FMLRelaunchLog.class
+SHA-256-Digest: 4I2W88kSdfpSqY7aGPAvJweMjvHGTyCtDo4NIgt5Nf8=
+
+Name: net/minecraftforge/event/entity/player/FillBucketEvent.class
+SHA-256-Digest: 45EdTYGPLfWGZmA4j0olbyR2P4+tkcU4MLSs0zkKiKk=
+
+Name: net/minecraftforge/client/MinecraftForgeClient.class
+SHA-256-Digest: oAm2ySuU/iz5NW6970hf0NROQCGyX/0p4yOdYtCfJi4=
+
+Name: assets/forge/lang/da_DK.lang
+SHA-256-Digest: It6MLWqBpTHVYwJdx84dxD0tWpW6J6mxMR5L/my+EFQ=
+
+Name: cpw/mods/fml/common/network/ByteBufUtils.class
+SHA-256-Digest: CHwCiSj2hotm8p9JfbA3r9LxNn66gsNSeEWvj4RCJmk=
+
+Name: net/minecraftforge/client/event/RenderGameOverlayEvent$Text.clas
+ s
+SHA-256-Digest: STSMeyQD/7bZlzEdQ6GT+HqZmcfmQCralIoYyYIa/Yo=
+
+Name: cpw/mods/fml/common/versioning/InvalidVersionSpecificationExcept
+ ion.class
+SHA-256-Digest: K4xwkkPyiWOX/P8byIgp2Ipv6Vr2ebwcs4BUkohhgBI=
+
+Name: net/minecraftforge/oredict/OreDictionary$UnmodifiableArrayList.c
+ lass
+SHA-256-Digest: M+ZkN/U41Vts/EqWmohBv4w+8HAX8U+xbPJazpSmgBM=
+
+Name: cpw/mods/fml/relauncher/CoreModManager$2.class
+SHA-256-Digest: 4QQnSx15v+okGMhubpnCDqfZZ9G89+wi/ZtaDVEUJMA=
+
+Name: net/minecraftforge/client/event/sound/PlayStreamingSourceEvent.c
+ lass
+SHA-256-Digest: QX+he/UTxHNRTtN64gKi36CIkcWQ4Tc3/J+KNFpxE7M=
+
+Name: net/minecraftforge/oredict/OreDictionary$OreRegisterEvent.class
+SHA-256-Digest: o2zgS1SKSqxE+NH1sZkuFYXjYE4hKZ94Bi/flKeZ0iY=
+
+Name: net/minecraftforge/fluids/FluidStack.class
+SHA-256-Digest: 1ODg+bHqDV+JuEv42Ls82h3jdr9/OLgxhsOEzNsxgdg=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent.c
+ lass
+SHA-256-Digest: F0p+Y+U7Jk/WimIjFm14D3cNuvML8fdt8DlgnwaVqSk=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent$PlayerTickEvent.class
+SHA-256-Digest: LP4Wzn/lJnc9kA6H1dtHzrmArufEq2J6uuxTSRy00S8=
+
+Name: net/minecraftforge/client/event/sound/SoundResultEvent.class
+SHA-256-Digest: EdO9SYxq/ap9JO/klrT1kmOBd2KBhKv1CGFoX3rpFbQ=
+
+Name: net/minecraftforge/event/entity/player/PlayerInteractEvent.class
+SHA-256-Digest: aH6gYbtYyLtHknprHgahFxd5ZwN0ZqgILQ6b3Tb3W9Q=
+
+Name: cpw/mods/fml/common/network/internal/FMLMessage$EntitySpawnMessa
+ ge.class
+SHA-256-Digest: zTVgje4cIvXbsNGT/4RzNlI/TtDTJvfQrqE8ACmK4XY=
+
+Name: net/minecraftforge/event/entity/living/EnderTeleportEvent.class
+SHA-256-Digest: KCQf0Nrh9tJ91GuVRmyC7mehnz4i4rM6S2nOxCxOqVc=
+
+Name: cpw/mods/fml/common/network/internal/FMLRuntimeCodec.class
+SHA-256-Digest: c0eZnTEOG9zdtaL/Rw0ejS5vvscctZAXRnSBmgifKV8=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/DebugDiffWriter.class
+SHA-256-Digest: oIYPuWTWzhEa+UPPAhRPMwCSu+w1Hi844NEgu2feN04=
+
+Name: cpw/mods/fml/client/config/GuiSlider.class
+SHA-256-Digest: kMsh6qIgwrU3XUtAiDOGq+Z3fH31+MpsBMYDtzZVu1w=
+
+Name: cpw/mods/fml/common/network/NetworkCheckHandler.class
+SHA-256-Digest: EQZxoBITcB6Bl6FFhksCkwo9kXV6QHW/khxEJtPliAg=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent.class
+SHA-256-Digest: taHNy+VRojQrBi21qvw2ziBy0uyzijExSCC5OkP+74Q=
+
+Name: net/minecraftforge/fluids/FluidEvent$FluidMotionEvent.class
+SHA-256-Digest: HevcV/360/pKTBU/MwgKoE20TLhgjsLwwFN/Sja3i80=
+
+Name: cpw/mods/fml/relauncher/ModListHelper$JsonModList.class
+SHA-256-Digest: A4I72NvI3ObGf2evBVw28vzyks1k2kVbyx7VDnA3xUE=
+
+Name: cpw/mods/fml/client/IModGuiFactory$RuntimeOptionCategoryElement.
+ class
+SHA-256-Digest: 0Qip46jCwisk9PIMNiUehbq0EeTqsafkCIcYLDFpnhg=
+
+Name: cpw/mods/fml/common/registry/EntityRegistry.class
+SHA-256-Digest: bKce8S1FI9etYRlM2rpsTqUiSohbs5gEZvDMYrsthoo=
+
+Name: net/minecraftforge/common/util/FakePlayer.class
+SHA-256-Digest: CBMPmrAq7elACIUbOw7J6uvwn3WbrUq6VS7KCvYtuzk=
+
+Name: cpw/mods/fml/client/GuiNotification.class
+SHA-256-Digest: 5/+5vQQ3XEmE6rQPIGmxD4zQMhirE+tGxvEH20lIqps=
+
+Name: cpw/mods/fml/common/event/FMLMissingMappingsEvent$Action.class
+SHA-256-Digest: zRt47Dz84+SdBUi8kf8Yif6mpnzoZubMoSkISp/N9Sg=
+
+Name: net/minecraftforge/client/model/obj/Face.class
+SHA-256-Digest: 0Q6Bin711qJ+PAkph69YYXOp0DTaQ8dyIjvYASXwYvc=
+
+Name: cpw/mods/fml/common/asm/transformers/EventSubscriptionTransforme
+ r.class
+SHA-256-Digest: YOZVrY8+EVrXm2rSjMyQjN0NjkDDqoMVBzk6PNMjWfY=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$CustomNetworkEvent.c
+ lass
+SHA-256-Digest: bXsbOkA7BJlG/NX/ZN3X7L667OOf2cwRwfVpS19Nv5M=
+
+Name: cpw/mods/fml/common/discovery/ASMDataTable.class
+SHA-256-Digest: m8qrkY1/xTaHxWwNurtYq93geZYP3D58msaBOpgrJAM=
+
+Name: assets/forge/lang/hu_HU.lang
+SHA-256-Digest: nX4KSwHnzyziRF7Bx+W+o0zXOhyDL1uJq87cxUVIg9c=
+
+Name: net/minecraftforge/event/world/ChunkWatchEvent$UnWatch.class
+SHA-256-Digest: Z57h6EheXTHkbjuRLfMsW5BAjsCjnetv4rVlps2IpwQ=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$ActionPerformedEv
+ ent.class
+SHA-256-Digest: iss3A8fAdZO/IVJmgVP/zy+DLRFanFGjqEoAR88jelU=
+
+Name: cpw/mods/fml/client/ExtendedServerListData.class
+SHA-256-Digest: 4BluEYln/vxt3KQ5T3IUEjrmTNwi4IcB2fx5cP9UHos=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries.class
+SHA-256-Digest: pxLVCU5vk+ZRH61fDQ12f/SNJwgkloaL48qc1H/kbpQ=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$ClientDisconnectionF
+ romServerEvent.class
+SHA-256-Digest: 1ADwATgVMv2hd1bAkCfsFkvNtvodw/om9FOgK46Iag0=
+
+Name: net/minecraftforge/common/util/EnumHelper.class
+SHA-256-Digest: apn5Vl+ttjlvL1501kRmhaaoOfo1y5VxrGhHuxmrbFw=
+
+Name: cpw/mods/fml/client/config/GuiMessageDialog.class
+SHA-256-Digest: G7HtHcHi8X61geXQYGby7ZGUxFg4AQeP2jCHAP6ImWM=
+
+Name: cpw/mods/fml/common/EnhancedRuntimeException$3.class
+SHA-256-Digest: R4Yg4hvZZlDQgRG7KO7VWttQtB9f0TWSOrNzA4YUloM=
+
+Name: net/minecraftforge/client/event/TextureStitchEvent$Post.class
+SHA-256-Digest: bNa9hfYhIgFwU0A/YXyiC5cPF5ifB8cVmwnY4L8DDeY=
+
+Name: net/minecraftforge/event/terraingen/ChunkProviderEvent$InitNoise
+ Field.class
+SHA-256-Digest: Y0MnHj4NigNHCyKiDqJedNOfVYGlf82k5AIHOB+znoI=
+
+Name: net/minecraftforge/event/entity/player/AttackEntityEvent.class
+SHA-256-Digest: oPY0tP25N/ldSxRgut6guuK9YcPcdg9PlvyCPQbO8ng=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$PlayerChangedDimension
+ Event.class
+SHA-256-Digest: 7AmHj4DZ5NnmgQ0rkEmLRjF4rG8r8FDHO/goKrl9Kdo=
+
+Name: net/minecraftforge/common/util/Constants$NBT.class
+SHA-256-Digest: FujZws+tfP5Sihddo7vkxkheYB5hJhkz+HBHG2oMCFQ=
+
+Name: cpw/mods/fml/common/ILanguageAdapter$ScalaAdapter.class
+SHA-256-Digest: QT/IxpR8+Q0Z2NRu9MaDw2ZKmnsRoRkXGAK0IXK8JvQ=
+
+Name: cpw/mods/fml/common/functions/ModIdFunction.class
+SHA-256-Digest: y3jUJgXNZVMQ5HKDdJGTxPCKEb+Su2gi9y6knoV6iIs=
+
+Name: cpw/mods/fml/common/discovery/JarDiscoverer.class
+SHA-256-Digest: h+HYDa0vH0F24Kh/Iazda1BwP/av80GcA0zevYN2+aE=
+
+Name: cpw/mods/fml/common/ICrashCallable.class
+SHA-256-Digest: kJwcANocsAEPh/PreV+eFqB9N7NecV2Or5miLPfA/lA=
+
+Name: net/minecraftforge/event/world/ChunkWatchEvent.class
+SHA-256-Digest: q1vtA0Xq2HbizrpH+PArr0VSBi29UCtgGgh2+LlZwpg=
+
+Name: net/minecraftforge/event/ServerChatEvent.class
+SHA-256-Digest: BxJafHwbT3VI5LIR6G9FfNnoV+ZDmyTQ1gjqe8Eou5k=
+
+Name: cpw/mods/fml/common/Optional$Interface.class
+SHA-256-Digest: adFNnJnvhBc0KNrcb9HhGq8YT0Fzn6vxc++nv9Uym+k=
+
+Name: net/minecraftforge/common/ForgeVersion.class
+SHA-256-Digest: FX2dVMLrdadyQP7NlMd0LC8SgD4T9GBKbsmc1h/jRpA=
+
+Name: net/minecraftforge/client/model/IModelCustomLoader.class
+SHA-256-Digest: TASx1OC2iYYZozK4LFQar7sbPUJI6AEGOOzb6VGo9Rk=
+
+Name: net/minecraftforge/client/gui/ForgeGuiFactory$ForgeConfigGui$Add
+ ModOverrideEntry.class
+SHA-256-Digest: XVMHfOQNgcKjZHYNkoacejzu4cnUSlZAv1EPcGmOh4Y=
+
+Name: net/minecraftforge/common/UsernameCache$SaveThread.class
+SHA-256-Digest: Vz0vtdOeANGPDTkf98ss38VriDE+y7pahg6j/2iK7J8=
+
+Name: cpw/mods/fml/common/event/FMLLoadCompleteEvent.class
+SHA-256-Digest: ehzmOjVoQGAIRva5MOBB9GD48kr10N5ByKNhLOKQAN0=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$ArrayEntry.class
+SHA-256-Digest: EOzCOjtbk76jf2Mi8vry4Zu5G2b6mrrYSWKojLxdb3A=
+
+Name: cpw/mods/fml/common/toposort/TopologicalSort.class
+SHA-256-Digest: WsaWj00SKdm/zxXFafyPt10Ko9lLokLrJpf2OxDpov0=
+
+Name: cpw/mods/fml/common/functions/ArtifactVersionNameFunction.class
+SHA-256-Digest: Y0eal36zGu4qENyX/xYtg0z3NhHMnOMRNEDfU1pL/b8=
+
+Name: cpw/mods/fml/relauncher/CoreModManager$3.class
+SHA-256-Digest: S9G2Vt8VZMZ9qoEK+k1Fc+w0u3rmbVlUcCtaiYK63B4=
+
+Name: cpw/mods/fml/client/GuiConfirmation.class
+SHA-256-Digest: Te+GG/xJbt0v6l5TFYDyQMtfa9s9yL+Nq+SAvrLmYF0=
+
+Name: cpw/mods/fml/common/StartupQuery$AbortedException.class
+SHA-256-Digest: kf5vBJIBlYdkZm1cSLfXnJQ2Ke+XPvge73DRP9dAaRc=
+
+Name: net/minecraftforge/common/config/ConfigElement.class
+SHA-256-Digest: kPfPiBtoWxyvfdQcBsIr/5j3/LggUc48a7yk/Ijy5ko=
+
+Name: net/minecraftforge/client/model/techne/TechneModelLoader.class
+SHA-256-Digest: JF0qH7CE8QtXTmX42AqgtECEcmNWmohzR2V6IzNGNsc=
+
+Name: net/minecraftforge/event/terraingen/PopulateChunkEvent$Post.clas
+ s
+SHA-256-Digest: B/5jgnwk3uJn88PyzpHjuKp+zy+Jiyhs0fvHyzcMLKQ=
+
+Name: cpw/mods/fml/client/SplashProgress$6.class
+SHA-256-Digest: 3KaORdv/mJ397ybJTJHDoIK5LDd5t/fXv0NRNJaASPw=
+
+Name: cpw/mods/fml/common/ModContainer.class
+SHA-256-Digest: 7MrUgenz1tRx2R+8X2mGLO/mBk34bUigaYHHuepwj6U=
+
+Name: cpw/mods/fml/common/LoaderException.class
+SHA-256-Digest: b1kGbsY76jN2zn2Q9/DXNj0oTLINJ2SNBUIQktdvqno=
+
+Name: net/minecraftforge/fluids/FluidRegistry$FluidRegisterEvent.class
+SHA-256-Digest: pgoar1JUpCuelc/S3ij918SZNy/rGo0ZiQljT7PpThU=
+
+Name: cpw/mods/fml/common/registry/GameRegistry$ItemStackHolder.class
+SHA-256-Digest: GY7WBMgckr66ETaJux5naNHOnd6RJuoElwoMmbcirqA=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$BooleanEntry.class
+SHA-256-Digest: e2nsljOrF4fyiGnDE/jEDV91/YRXrbffxusWWlsZ7Hk=
+
+Name: cpw/mods/fml/client/config/GuiEditArrayEntries$IArrayEntry.class
+SHA-256-Digest: RyF18oE+jIijzZgaBzr9x+92BG1wGtSJMfG2ReCKO+k=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$3.
+ class
+SHA-256-Digest: X00nfWqxYcJRFEi5fSktdVNZMMF5kS/yMbLfR0MoXAs=
+
+Name: cpw/mods/fml/common/Mod$Instance.class
+SHA-256-Digest: joohBOUNH/O75bVJwoI7nKGZk5xOJjJcAyWCnuTTjuQ=
+
+Name: net/minecraftforge/common/util/RotationHelper$BlockType.class
+SHA-256-Digest: 41jy/0ImG6Ikd1482klNXSkNuFYHTxsVC8ZIrRYsGTw=
+
+Name: net/minecraftforge/common/network/ForgeRuntimeCodec.class
+SHA-256-Digest: KkCqtqo+wzEMlEwSfEXY7JdHVIXuZfHKFEiilPDC4Ao=
+
+Name: net/minecraftforge/event/terraingen/DecorateBiomeEvent$Decorate$
+ EventType.class
+SHA-256-Digest: pGMLI6CGPoYeEWsYGoRnQ3rf+ioUUhNY5qIEYPe47GE=
+
+Name: cpw/mods/fml/relauncher/IFMLLoadingPlugin$SortingIndex.class
+SHA-256-Digest: QNn5W4ykkCYFvJjr4uaveo2EbDTeaMYnyLJMr99Ubxk=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$6.
+ class
+SHA-256-Digest: U9iGBK8psozxI32fK/uK0VX1HSMuNG9E52c1F7QsqSU=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent$BiomeColor.class
+SHA-256-Digest: +r0ADOldatKmHPswYbfdIaRnBtC6uUyDWNtFWt+FTQA=
+
+Name: ibxm/Channel.class
+SHA-256-Digest: AxiHTQVsIHMoMkbBTc3Ez1iK21hVHMvgVSaCKnlXzws=
+
+Name: cpw/mods/fml/server/FMLServerHandler.class
+SHA-256-Digest: nzyeqpgr+RkFXcqIJ9GLir3UNbiO/Tc7jSRH2erLdFM=
+
+Name: cpw/mods/fml/common/asm/transformers/PatchingTransformer.class
+SHA-256-Digest: 24W9kNYZ5pEQay/mVIIFfA/61Miquog838PVilGzW/I=
+
+Name: net/minecraftforge/event/world/NoteBlockEvent$Note.class
+SHA-256-Digest: LkMWqN6aF13OWslgwYOFTTqR7ccRjtZGuyVuH/U+lNs=
+
+Name: cpw/mods/fml/relauncher/CoreModManager$4.class
+SHA-256-Digest: JN4Us35sxuRzxNaFpWT6BJoY5awkJel88NOfa3kYiXw=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeCodec.class
+SHA-256-Digest: yKnybmN9cqMUiXA6qJP2AauPH0jSenv1zx09xnXLgdc=
+
+Name: cpw/mods/fml/common/registry/VillagerRegistry.class
+SHA-256-Digest: d5xYwA/xsiwwOoXxj2Yk2Wy02ps0M4VhytvOn5K3SAA=
+
+Name: net/minecraftforge/client/GuiIngameForge.class
+SHA-256-Digest: 2U16c3XPfqE1Yv7vgV8vHVapB7N5OWEyMTu/d66lWlk=
+
+Name: net/minecraftforge/event/entity/player/PlayerUseItemEvent.class
+SHA-256-Digest: XenjECCWmsQw1ORNS8OsugHxQtauaMIMIRPYA7iuWbY=
+
+Name: cpw/mods/fml/common/registry/GameData.class
+SHA-256-Digest: f46hXPyfj1XvjNCQgj323bM0Qkws+LEGUC1OcweMHwE=
+
+Name: net/minecraftforge/event/entity/living/LivingEvent$LivingUpdateE
+ vent.class
+SHA-256-Digest: 4WNWb8i4OFehNd/bod9pN+SyM2srhOzq25ikGNp0ORA=
+
+Name: cpw/mods/fml/client/SplashProgress$SplashFontRenderer.class
+SHA-256-Digest: czDHFvc2cJVm/tMvrQu/k2NFYvDXCKIZZzCoPqJJ308=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$PlayerRespawnEvent.cla
+ ss
+SHA-256-Digest: 19a0M+pNWxhzG2c8a3g5doRNUypVTfmKDHHHlacr11I=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeServerState.cl
+ ass
+SHA-256-Digest: tuHqRraWkNFREtCOWPibbUPu/YSeGLkyLskjfytDHH4=
+
+Name: net/minecraftforge/client/event/RenderLivingEvent$Pre.class
+SHA-256-Digest: pnL6iTJLXUwJ6h4e1Zo0AkD6t2oNMwkX9iLzXv6hvL8=
+
+Name: cpw/mods/fml/common/LoaderState.class
+SHA-256-Digest: DRiTcuPQiEtew1frwmefvCX6DlzuosOGw/pDa21LAmg=
+
+Name: net/minecraftforge/event/entity/player/PlayerUseItemEvent$Stop.c
+ lass
+SHA-256-Digest: 315ZWYLJQmU7hV4QPpKncEaouSitgR5IbsBuBkc1wp4=
+
+Name: cpw/mods/fml/common/network/simpleimpl/MessageContext.class
+SHA-256-Digest: nK/fm0q4TtS1sPeZhL2HteMRclakZVGDdJlnubdt22g=
+
+Name: cpw/mods/fml/common/ObfuscationReflectionHelper.class
+SHA-256-Digest: VdA5qo+YELeie7wu2osDXxAuE1Y6AdGbdlSedh3yMTQ=
+
+Name: cpw/mods/fml/client/config/HoverChecker.class
+SHA-256-Digest: iuTxuphldzDBH5WGidc0RZHqTRCnqXgS4Z9SSZOXCHw=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent.class
+SHA-256-Digest: +ggNVBICD27NsFhDRxGOZEmoU+cGauBltfo3auY0gxA=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$CustomPacketRegistra
+ tionEvent.class
+SHA-256-Digest: Vj2svk+Kd+tiSMHnBFaz8iNCAzLmsCU9NAprv7/hrSE=
+
+Name: assets/forge/lang/zh_TW.lang
+SHA-256-Digest: SAhINz68379FPB/sqm+k64FOfPtEqNpluVB/BtJ0Kig=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$1.
+ class
+SHA-256-Digest: fkQNEkv/RKLUOp5wuP1s0tMohHQMFKUL65YqyCybVAM=
+
+Name: assets/forge/lang/el_GR.lang
+SHA-256-Digest: UrYY01UVfwGJmQfWmeZVSrjiSt+kFyPRfLrF3zDgOqk=
+
+Name: net/minecraftforge/classloading/FMLForgePlugin.class
+SHA-256-Digest: SQxHuVyoKqHN4ApTugUXtkd1UBrLFfvk4XADfmBFlP8=
+
+Name: net/minecraftforge/event/entity/living/LivingEvent$LivingJumpEve
+ nt.class
+SHA-256-Digest: AhYH05QkjFJlEO4tBJvr7fvt9RbGcsLlgTgVRyuou+g=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeServerState$6.
+ class
+SHA-256-Digest: Qk/O3jJxEguMXHkwgSizVOBgv6vZxJRASMamsx6fuRM=
+
+Name: ibxm/FastTracker2.class
+SHA-256-Digest: 8g7uD2o3qhwosgtihXfOw16y3Di5HfBAZS0UIOscC6M=
+
+Name: cpw/mods/fml/common/gameevent/InputEvent$KeyInputEvent.class
+SHA-256-Digest: aZXAM/32rxQ3WATBBEuj0X5FAwR8b3ra00DPXQIm/GM=
+
+Name: ibxm/LogTable.class
+SHA-256-Digest: IGqJoBkHeWxKsOUF+6TjuEUGScy3izi3+CzN5L6bFxU=
+
+Name: net/minecraftforge/event/world/WorldEvent$PotentialSpawns.class
+SHA-256-Digest: LT/Vl2jGy+Owj0AsAQ0Mkw8iQWxnWgJqX1yNAtfB/M8=
+
+Name: net/minecraftforge/oredict/ShapelessOreRecipe.class
+SHA-256-Digest: QFjK26R3BwVQxuQIsDKh5+6ZYEKMjTQQd5hSRf3wk4A=
+
+Name: cpw/mods/fml/client/GuiScrollingList.class
+SHA-256-Digest: BqbG/Rj6OdL+mznSbWYoRp8cb00ZuZVN5q/WHt5LGFc=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/GDiffPatcher.class
+SHA-256-Digest: ZdT4RGZAssJGTLdHywtPIACQmPjYfPISWmc7dGpHXPk=
+
+Name: cpw/mods/fml/common/EnhancedRuntimeException.class
+SHA-256-Digest: JabKP4QYbGn7M/wm63fCe+vRxZz7Ln9U99NXaIwXZow=
+
+Name: net/minecraftforge/client/IItemRenderer.class
+SHA-256-Digest: NmVnIakTlP6ZOBBhlgC1qrCXKLn5mRUO7YbhEoiuLu0=
+
+Name: cpw/mods/fml/client/GuiModOptionList.class
+SHA-256-Digest: Znzv4XFfnSjZEH1/MxXB7J+4flVXU2qLsADq6645XNY=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent$Phase.class
+SHA-256-Digest: vR5bUXtpp2Lzo8MpjvY77uD1mWPx3dHIN9V7UKgyPQc=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent$GetVillageBlockID
+ .class
+SHA-256-Digest: jXYHaH7rhjrmcf8LobWvPsh9Epv+PZIXAdp9y+odJko=
+
+Name: cpw/mods/fml/relauncher/CoreModManager.class
+SHA-256-Digest: zXNBD6IwbE78GLYi68MP86N6IwmbY9J6xnFVzQiH7DE=
+
+Name: cpw/mods/fml/client/CustomModLoadingErrorDisplayException.class
+SHA-256-Digest: LiUmyDMJw12dQIkdRxp8NoLshzN89/jWctya+Y7S26s=
+
+Name: assets/forge/lang/nn_NO.lang
+SHA-256-Digest: sfKjJolzhdGe05xC7haJuTiC2uK9Ltf8TAgqAYLQR4M=
+
+Name: cpw/mods/fml/common/registry/ObjectHolderRef.class
+SHA-256-Digest: LtCBVEikCcOSQi/UUXIq24IqdXrBoL0E4RJPY7e8CFk=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$7.
+ class
+SHA-256-Digest: GDId6qhOIHN09DMP0VvgjN6qfWu7aScL1N2NAxEnWKc=
+
+Name: cpw/mods/fml/common/registry/LanguageRegistry.class
+SHA-256-Digest: piplQGXnfNkeAARG2S1cdR6Xt7driySOVKlV8+OFne4=
+
+Name: net/minecraftforge/common/IPlantable.class
+SHA-256-Digest: SoWqVO0wT9rVk40vPUMTd6zZPvUZjFSh+Hn6UgpsubE=
+
+Name: net/minecraftforge/common/ForgeChunkManager$UnforceChunkEvent.cl
+ ass
+SHA-256-Digest: nhU1QeqsW9ZtKXxsIUZfW3GWS7Ssp+pkqxHxniBK0ng=
+
+Name: net/minecraftforge/event/world/WorldEvent$Load.class
+SHA-256-Digest: 0dggr5xHvOEiAQwcfX3CYBhqdwWy8LfzlotPr9uFyPE=
+
+Name: net/minecraftforge/common/BiomeManager$BiomeType.class
+SHA-256-Digest: NRdeYd8QyfgdkPycQzd9zWafDys2GVdZO8N8pDH8VxM=
+
+Name: net/minecraftforge/client/event/sound/SoundEvent.class
+SHA-256-Digest: zRR0U3xlk2u6nxHLprH8xdgIeW9dJ1GUENqxnNVB4a8=
+
+Name: net/minecraftforge/client/event/RenderGameOverlayEvent$ElementTy
+ pe.class
+SHA-256-Digest: 6IaZD7uQ0Z4FWf2iJv4I7YBNC4gG5f8bwUKFnUhPp7g=
+
+Name: assets/forge/lang/fi_FI.lang
+SHA-256-Digest: 5HVmiMGKgoQEry028/JXLNAkHoWnm2CvLitLV4x3Bf4=
+
+Name: net/minecraftforge/event/entity/living/LivingHealEvent.class
+SHA-256-Digest: iK5N8tC1V/BLE8iJi0emGssDcVWyxcDHt8ORRM+bZTQ=
+
+Name: cpw/mods/fml/common/ProgressManager.class
+SHA-256-Digest: S/AIAan6RWaauGottBT6VbDqQK1meeB380UErzdHl6Q=
+
+Name: cpw/mods/fml/common/discovery/ASMDataTable$ASMData.class
+SHA-256-Digest: n9yruAGjevajW9a3B3cbSFsn6uaNCR9KhlBQb4CTaos=
+
+Name: net/minecraftforge/oredict/OreDictionary$UnmodifiableArrayList$1
+ .class
+SHA-256-Digest: xnCBv2o41uYCvM8IMeUAyIo6C2ZP2wQFMFA/UwDRRt0=
+
+Name: net/minecraftforge/event/entity/minecart/MinecartEvent.class
+SHA-256-Digest: feAG9HT6WYJjDzr4iIdD6YFlRcDQiyxF7XAByb5k1Ro=
+
+Name: assets/forge/lang/fr_FR.lang
+SHA-256-Digest: zvVW3G0QEAZ7H1sVU8E0l4DEqpcwDwy0iSDTDBVxyqE=
+
+Name: assets/forge/lang/br_FR.lang
+SHA-256-Digest: ym2cfNowbVHGw7CK3MYFJtHHYBF4Mq1oww6TlDU40+E=
+
+Name: cpw/mods/fml/common/network/internal/NetworkModHolder$IgnoredChe
+ cker.class
+SHA-256-Digest: myYN/CvTsVZJlAFD12O70T7U+DegyOuBD0pYi3PiDRk=
+
+Name: net/minecraftforge/event/FuelBurnTimeEvent.class
+SHA-256-Digest: dIBYDg9U4dMP6ykTfwPrul3FmFYeNINzrT0aJRvaVDw=
+
+Name: net/minecraftforge/event/world/BlockEvent.class
+SHA-256-Digest: 2wesK8PtF/ahDTYF8LfnNQl0/S4Tcuu6JWAbLWT7gzc=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeMessage$ModLis
+ t.class
+SHA-256-Digest: q6DARLlw4SoMbBl+5hQ4Q0KU26zMrHwT0dgNSLrXxRU=
+
+Name: cpw/mods/fml/common/ModAPIManager.class
+SHA-256-Digest: WiReTiMo18eDN1RVWa0UB/whXZUZJNhGZl4coV+xnrw=
+
+Name: cpw/mods/fml/common/IASMHook.class
+SHA-256-Digest: o4TLNwAt1A+ACUfHi4FyaMVWzf9jFbRcHGvzCQrHStY=
+
+Name: cpw/mods/fml/common/asm/transformers/TerminalTransformer$1.class
+SHA-256-Digest: eUminJUWl4XLQmIObpI/Og2AXybFc5uVowz+C3q+IeI=
+
+Name: net/minecraftforge/oredict/OreDictionary$UnmodifiableArrayList$2
+ .class
+SHA-256-Digest: jF3bOqKCoFSLIfE5mDFqbS5GNN+Xe0NmQNBsUIA0HIc=
+
+Name: cpw/mods/fml/client/config/GuiButtonExt.class
+SHA-256-Digest: pQ9s27M0Wg75eUg+zoBDLX95cIrzztazG4RK/nOFIVE=
+
+Name: cpw/mods/fml/relauncher/SideOnly.class
+SHA-256-Digest: 58vRV13qJ14tMbGKySgVNy3N8OqhR4zK8DbFUQfX7jM=
+
+Name: cpw/mods/fml/common/ProgressManager$ProgressBar.class
+SHA-256-Digest: /zluNx58rb7AOAdQMFqIkzcnYejDLwtDun7kxTNC32g=
+
+Name: net/minecraftforge/event/terraingen/InitNoiseGensEvent.class
+SHA-256-Digest: EUJ620yX7Zh0Vel7NxhmE7Rw87JcYc+eyjZnjcjEM+8=
+
+Name: cpw/mods/fml/client/FMLConfigGuiFactory$1.class
+SHA-256-Digest: HZBiSsy0esJzWK3ziJ+uk+W2cYcd3StNUicydNJVvLI=
+
+Name: cpw/mods/fml/common/FMLLog.class
+SHA-256-Digest: 6qvO27KkVVZe92RPXzhpFjjZ+6wt9qqOpsF4EuKe9Pg=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$7.
+ class
+SHA-256-Digest: lotRZYprs2EtCkrz7+iWxp79pdCO5/L5n3Je8rsjKBE=
+
+Name: assets/forge/lang/nl_NL.lang
+SHA-256-Digest: MqFfCaSy/mZpuJ4bbVwBQQH9Ln8oLt/1RxZJpToOMtM=
+
+Name: cpw/mods/fml/client/GuiCustomModLoadingErrorScreen.class
+SHA-256-Digest: LCbCdETVKN7HCsX1IySpZD6IunUw4ZG6++cRlwJfgoY=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeMessage$Handsh
+ akeReset.class
+SHA-256-Digest: bPLDdGubPNdmP9JBn0HGyOIm7LmBQb/vn4tQTJzwShU=
+
+Name: net/minecraftforge/common/MinecraftForge.class
+SHA-256-Digest: 4lu5wTdUrTIktnUc50uOg0Jn3DvBIKbdQcgY2tXo96c=
+
+Name: cpw/mods/fml/common/versioning/ArtifactVersion.class
+SHA-256-Digest: +D7jIgpABa7Ap4JQi0uoNEymVGQcYJoyq+SC6dK874s=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$PlayerLoggedOutEvent.c
+ lass
+SHA-256-Digest: ozIOLXK8VQ9NaQoUzfo2yNB4UennJTMnmfJ06duR2Lk=
+
+Name: net/minecraftforge/client/event/EntityViewRenderEvent$RenderFogE
+ vent.class
+SHA-256-Digest: 0E0sdoVAPTAoFKEb4xEVujlW7IfaKNqmuSUEGLQSYoY=
+
+Name: net/minecraftforge/client/event/RenderPlayerEvent$Specials$Post.
+ class
+SHA-256-Digest: WBtB86480O8FDgsCchmG9vpZtVXPMVvdHOhjd71f0lo=
+
+Name: cpw/mods/fml/client/registry/ISimpleBlockRenderingHandler.class
+SHA-256-Digest: YLxwpIc1C3xAYLx4eOjpOl3Ib35cX6jPO99/PX5qMxU=
+
+Name: cpw/mods/fml/relauncher/CoreModManager$1.class
+SHA-256-Digest: wX/1h1vvlO94w87CoI2Lx/By42PLOn812GVuiXJuxhM=
+
+Name: cpw/mods/fml/common/network/FMLEventChannel$EventFactory.class
+SHA-256-Digest: cEz3ucMTdrMZjDlBp6BVC1cAlDmR7dWWUXZGC20k3s8=
+
+Name: cpw/mods/fml/common/network/IGuiHandler.class
+SHA-256-Digest: iWeseXoScqaF0B2JMonPMNbhzTe/FWIn+QoczAylj6g=
+
+Name: cpw/mods/fml/common/network/NetworkEventFiringHandler.class
+SHA-256-Digest: 0E12UxYa+iL/rQ61V7RKb/9IotnThJzsWZ+u4q6KWzI=
+
+Name: cpw/mods/fml/common/event/FMLInterModComms$1.class
+SHA-256-Digest: tantai5mE5l5bSud4G4FWQ7bDBF1d5BZLQse2yuKnsQ=
+
+Name: cpw/mods/fml/client/FMLFileResourcePack.class
+SHA-256-Digest: ssdpMLcoTNxVm5Ml20nIYFzfokcSyQH/Je7ve8VaI4Y=
+
+Name: cpw/mods/fml/relauncher/ReflectionHelper$UnableToFindMethodExcep
+ tion.class
+SHA-256-Digest: HcarDfAHSm7Q+aUTFVYD9y+nZqqoDbp1xAraX02pXrw=
+
+Name: net/minecraftforge/fluids/TileFluidHandler.class
+SHA-256-Digest: 7C/sx4ni+rpK4FJkZpIRER2a2BV4/HMY2ES6GYBQGv0=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent$CreateDecorator.c
+ lass
+SHA-256-Digest: tlYVodh+u7KcjVmeHAJzFL4vG6vu/KCBnoyD1U1AUIg=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$SelectValueEntry.cla
+ ss
+SHA-256-Digest: UerbhzGE7w+1k8ZLlpU6Ag9HfMsdZjSBtxf+pZibjOY=
+
+Name: net/minecraftforge/client/event/RenderPlayerEvent$Pre.class
+SHA-256-Digest: dkRoL6niYT/6MxgvqCBCusr9877jKiBsjoR8+tWNCGM=
+
+Name: cpw/mods/fml/common/StartupQuery.class
+SHA-256-Digest: YD0k1x5teQfdAKznyICcXGHqIMMZmWubMNWWxulZ7Og=
+
+Name: cpw/mods/fml/common/launcher/TerminalTweaker.class
+SHA-256-Digest: 9NfOwueGqVSJ+/2rSN+oWDcqnCWUOYAo2o3kd5lGtR8=
+
+Name: cpw/mods/fml/common/registry/RegistryDelegate$Delegate.class
+SHA-256-Digest: iDbLLWdv8NZIuyiSCE6erpX9WDnG5ZJJPnDXXRipDrI=
+
+Name: assets/forge/lang/vi_VN.lang
+SHA-256-Digest: /vp+hlgxi4E7VF7b+2XgSoeSXCtc2rz1VAZjvJ5JDiE=
+
+Name: net/minecraftforge/common/util/AsynchronousExecutor.class
+SHA-256-Digest: kN/epTvKaU4zQdv7HlTA7UTjVI0GF6PlEFmc9pWVo3Q=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$8.
+ class
+SHA-256-Digest: OixqF2iX8+vBdMQQAlxJvwBHB2hIJPCer6fi5fBxttc=
+
+Name: net/minecraftforge/fluids/FluidRegistry$2.class
+SHA-256-Digest: Tfy1aAhgjlrC6OQCtsp2g+0rux7FeWqEx7L7hqFRtCU=
+
+Name: net/minecraftforge/event/terraingen/WorldTypeEvent.class
+SHA-256-Digest: t7L8hIDCtCrA7zBWIArup12mdkR6chIasz4bygBWHgk=
+
+Name: net/minecraftforge/client/event/RenderPlayerEvent$Post.class
+SHA-256-Digest: rhxOiZfnMNP6YCMSeiaSraBn4VQs7b6LNTDpGttt5vk=
+
+Name: net/minecraftforge/client/IRenderContextHandler.class
+SHA-256-Digest: Pra4bA8IESiI4arF9B4a/t5sqMgqhGT4pGghHC7g4sk=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent$Type.class
+SHA-256-Digest: oraC3tPDoR9QR0Onniu8F6N4nX93Il2jHNNuyBV9wJM=
+
+Name: net/minecraftforge/client/ForgeHooksClient.class
+SHA-256-Digest: rLBY3iNcsCo6+Ce2aXFg805wcMp1KaJpNi3YkfEw2Hg=
+
+Name: cpw/mods/fml/common/event/FMLMissingMappingsEvent.class
+SHA-256-Digest: EhQxs7wA+s68vOKXIel3SByBT9l3SwVuJhOLQdNmAM4=
+
+Name: cpw/mods/fml/client/GuiAccessDenied.class
+SHA-256-Digest: 0vyjLmZEVtsZfO6lB+/TMqTf/uaAJv9J9vHL+jw2Jy0=
+
+Name: cpw/mods/fml/common/network/FMLEventChannel.class
+SHA-256-Digest: eIWOGMHSiRlB+T+t4BKUdWBhjC+GhjzLuQqcnKbibMU=
+
+Name: cpw/mods/fml/common/eventhandler/ListenerList.class
+SHA-256-Digest: 68vpwSfOmFzLlCbO5kOexyvWg1GJge+oAs57m48H9II=
+
+Name: net/minecraftforge/client/event/RenderWorldEvent.class
+SHA-256-Digest: TiIA8D5AZ7LDC6c1CsphaPj1as/tb2a2h46N6dmI4b0=
+
+Name: cpw/mods/fml/client/SplashProgress$3.class
+SHA-256-Digest: 1yBKlLQKyWetYnwKUDIDIkhTgGwOmVHvC5+cWxrwYpk=
+
+Name: cpw/mods/fml/common/FMLCommonHandler.class
+SHA-256-Digest: 3WziMyTBP0SQN6s235G/YQBMj7hVZ/JAotOn7ChkMEQ=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$HarvestCheck.
+ class
+SHA-256-Digest: CMBvZH6dc4bV4t7+SKqOdYykG1HtvqteSFQm+1XWaHI=
+
+Name: cpw/mods/fml/common/network/internal/FMLMessage$EntityMessage.cl
+ ass
+SHA-256-Digest: 8Ntq0qVyRTlMTee+XeINbTrkRP6m5PrQFB4iAJaxfnc=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$ServerDisconnectionF
+ romClientEvent.class
+SHA-256-Digest: G9MEETRtXGo/9E5v6UXn19VzSkAy/yVjaO9v07rfxb4=
+
+Name: cpw/mods/fml/common/event/FMLMissingMappingsEvent$MissingMapping
+ .class
+SHA-256-Digest: ype6rOZ4kEq2fL2Hnv03Fwv/6GuiTuoMH+JbsFkQyxs=
+
+Name: net/minecraftforge/common/util/Constants.class
+SHA-256-Digest: fYZ2EVdz3Lg3NbSQLUCbfRAWjDs2oQgt+OsMSUsIgyA=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$6.
+ class
+SHA-256-Digest: pMqyMNMunzAkJ7TeKrLL263Az8NqBxmukSkuRWZUJyA=
+
+Name: cpw/mods/fml/common/discovery/DirectoryDiscoverer.class
+SHA-256-Digest: 6JxE4TWIpc+Aeu4iCUZy6B7m1FBO7a4P6S6B60pVXyY=
+
+Name: net/minecraftforge/event/entity/player/PlayerUseItemEvent$Tick.c
+ lass
+SHA-256-Digest: j9kxaqu/HSbR/H3ZkaKdOzYtyBbePKvO/YhZTK9QYj0=
+
+Name: cpw/mods/fml/common/event/FMLServerAboutToStartEvent.class
+SHA-256-Digest: dWy+6X5ULAbrDrgLsNkmOsJOjWAAD0edCjqUsrUwGjY=
+
+Name: cpw/mods/fml/common/Loader$1.class
+SHA-256-Digest: Oa6sF5/gIA7QMimMl0bwGOpz8TB7pdncLZxpeeG1Zgs=
+
+Name: cpw/mods/fml/common/Loader$3.class
+SHA-256-Digest: 9NeQnhn0T4DwYRTdVgO/GV7UwkYDPr849AdfGT33Wzk=
+
+Name: cpw/mods/fml/common/Mod$EventHandler.class
+SHA-256-Digest: ObSyjpWf+QGv5Ks14wO+IEYvdvW2D7Uy9bYVgNk+x8k=
+
+Name: cpw/mods/fml/client/GuiOldSaveLoadConfirm.class
+SHA-256-Digest: 1TGehuUcYvXE0U7mTLOX2guk1GkmB3FFowFDx1kDUag=
+
+Name: net/minecraftforge/client/model/obj/Vertex.class
+SHA-256-Digest: gGQh+fM6sMPnZZQIlaGs65oeN0wZwTwWkffo0Lq9QoI=
+
+Name: cpw/mods/fml/client/FMLFolderResourcePack.class
+SHA-256-Digest: kRroRNyH6SkeYkBzsckmrLpY9ji6bukwxyU7vBQaCVk=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/Checksum.class
+SHA-256-Digest: Wc+9Y3cylaGD0psZJKmgqSu1f0Z70n7C7UbrD1HNImI=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$5.
+ class
+SHA-256-Digest: aRidwEDRHhuuLvF+n6l70eSOkZ1I2QkaztzMUSOfKgI=
+
+Name: cpw/mods/fml/common/eventhandler/ListenerList$1.class
+SHA-256-Digest: KQYU5O9c/aYHmNdTdWAViHDF9FwwFyVQfXB1QEPaJMg=
+
+Name: net/minecraftforge/event/entity/living/LivingAttackEvent.class
+SHA-256-Digest: yFyIA5XBCwcI+R3lYQJyvJeIcJrDl4bIBOKq5hhgHeU=
+
+Name: net/minecraftforge/fluids/FluidRegistry.class
+SHA-256-Digest: szyt1QfZQKuDYyJGZroZzazQDOjxGnBkQRkOM8+pHyg=
+
+Name: cpw/mods/fml/common/network/internal/NetworkModHolder$NetworkChe
+ cker.class
+SHA-256-Digest: n+kc3AkMt6RjxF9Aij/N3jF1/BnKKsrdGlKkXyrKZ+4=
+
+Name: cpw/mods/fml/common/network/FMLNetworkException.class
+SHA-256-Digest: cFejRrgiAJ3SLXjtxsTfVSnb9JmloNGZ8KJigJk+qd8=
+
+Name: net/minecraftforge/common/chunkio/ChunkIOProvider.class
+SHA-256-Digest: 2c06tCpxzcfDkvwL7ZDRjKOqy/34FbC3WMJzTzyatnc=
+
+Name: cpw/mods/fml/relauncher/IFMLLoadingPlugin$Name.class
+SHA-256-Digest: E2JryZN6ddwbkd8dCjpVXeXEkv2LzhAxgqG1fjzxsdU=
+
+Name: cpw/mods/fml/common/event/FMLServerStartedEvent.class
+SHA-256-Digest: coAGid4tDkQ3e0fY1uIVY0Z0RqxAYheaJZYNUPzR6Vo=
+
+Name: assets/forge/lang/de_DE.lang
+SHA-256-Digest: 4wwN03AnhxzJEGs6CPklMeZda1sVpi50UY3hsoQTuXs=
+
+Name: net/minecraftforge/event/world/WorldEvent$Save.class
+SHA-256-Digest: 4HQvZrecVu5LkJhByLRqZRLRiHTUVlMl7FsnEZY5K7Y=
+
+Name: cpw/mods/fml/relauncher/FMLCorePlugin.class
+SHA-256-Digest: p5vVJQDGb8iu8/cEcWdHggu4s2tr+KEgPGuJxtocbNk=
+
+Name: cpw/mods/fml/common/network/handshake/HandshakeInjector.class
+SHA-256-Digest: ivE/ExPWNQbxsAP8vHD9i14E4Hnjm8C6gU1WMTYo1E0=
+
+Name: net/minecraftforge/client/event/sound/PlaySoundEffectEvent.class
+SHA-256-Digest: 23QlTUofRdxmSxjNn58QFuzszCAqfvKnuknkdshugUM=
+
+Name: cpw/mods/fml/common/registry/IThrowableEntity.class
+SHA-256-Digest: xHtOvbGZAFVx3gElSFWx/Ytb2JTYyUQPez2tEPkYozQ=
+
+Name: net/minecraftforge/common/DimensionManager.class
+SHA-256-Digest: PvJQfWbDZEnncC3XWxWNEw9RVcM2ETQsPb8uMn9l0LI=
+
+Name: net/minecraftforge/event/world/ChunkEvent$Unload.class
+SHA-256-Digest: vc83rlYyc55f/e4jOYfEcb/ytbFNHds9rfxsOZQnB7o=
+
+Name: cpw/mods/fml/common/event/FMLStateEvent.class
+SHA-256-Digest: mMxRD8BPYRhwrVkVY//zkKvOCq2jT9Y2W2uVzS8WBFQ=
+
+Name: net/minecraftforge/common/chunkio/QueuedChunk.class
+SHA-256-Digest: bxnauCO31SclTGqBKIShwCGk02BwsFvk0L7Dlqz3OwI=
+
+Name: cpw/mods/fml/client/config/DummyConfigElement$DummyCategoryEleme
+ nt.class
+SHA-256-Digest: 0dWFAYrgb4WFRF0Q39fHyHERXKO427/LiKYP4qpn0NQ=
+
+Name: net/minecraftforge/common/util/AsynchronousExecutor$Task.class
+SHA-256-Digest: VPUgIWaQEQie/ZOCvvbuly0DLvTpULSDEXFH2Qq3sqw=
+
+Name: cpw/mods/fml/common/ILanguageAdapter$JavaAdapter.class
+SHA-256-Digest: AuytlNz+XyCSphL7E2tjMtC9OChnkI4SouIt1hgxNa0=
+
+Name: cpw/mods/fml/common/registry/FMLControlledNamespacedRegistry.cla
+ ss
+SHA-256-Digest: JDu83BX1k0yFuwLI4jq1vYlOB78ZJ95y+8HPcwGxBpQ=
+
+Name: ibxm/Envelope.class
+SHA-256-Digest: Ok2SDyn/84jaExLe7uLSAt8LL4a/aPbJqy3WgDmsv1Y=
+
+Name: net/minecraftforge/event/entity/item/ItemTossEvent.class
+SHA-256-Digest: 2BLXhnWj1/fNXzwBoyi7QLarby4ob6lCflEdOhWiyUw=
+
+Name: cpw/mods/fml/common/event/FMLInterModComms.class
+SHA-256-Digest: ngeqbGFEnX6roprSKuFL8BqpX6vItr+BX7XjjWBIOTY=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$ListEntryBase.class
+SHA-256-Digest: q5oG61NUA0Me0G7uJFUVmYL2szTWG0VEtHdevyHJZ/o=
+
+Name: net/minecraftforge/client/event/DrawBlockHighlightEvent.class
+SHA-256-Digest: MzbrBp8bsv3kbI6Wmi9VCIeHOHuUKKl8LUuyuc9H2Bg=
+
+Name: cpw/mods/fml/common/versioning/ComparableVersion$StringItem.clas
+ s
+SHA-256-Digest: H1tupYd/k7hPEF6X7qoZpmPTLDDr8J/szP0t+5KTjlQ=
+
+Name: cpw/mods/fml/client/config/GuiEditArrayEntries.class
+SHA-256-Digest: TBs9i9cO+I/ffsOdkGf6sxVrSpZpFMLaaLt8d3Kd3gU=
+
+Name: net/minecraftforge/event/entity/player/PlayerInteractEvent$Actio
+ n.class
+SHA-256-Digest: /ssH7iXGHu8xYArzDzqlxBXgxj8Q60LK18S6qVrfYoE=
+
+Name: cpw/mods/fml/common/network/FMLEventChannel$EventFactory$1.class
+SHA-256-Digest: R9BrE9MptBY213JKEwE3DmyVgg3jvzgPYPZq6nEe24I=
+
+Name: cpw/mods/fml/common/gameevent/InputEvent.class
+SHA-256-Digest: RKvgKehvYkzUyNqhMQu1nulsgdCqGoFc1jVP4X5Gv/Q=
+
+Name: net/minecraftforge/common/FishingHooks$FishableCategory.class
+SHA-256-Digest: JeSKfQ9S3jQVvMzb/Q0nTPm4PiEMN7yGEvA42H49zNY=
+
+Name: net/minecraftforge/event/entity/player/BonemealEvent.class
+SHA-256-Digest: LBgzeYxJCzgoAOd+kgS7Aki+0OgSxey3F61NDZZBDDI=
+
+Name: net/minecraftforge/fluids/FluidTank.class
+SHA-256-Digest: 3hDVU9I25Hm/3GdSnZz5gxRDUC16RCbnYrOF33ytF0w=
+
+Name: cpw/mods/fml/common/network/FMLEventChannel$1.class
+SHA-256-Digest: 3R9saKBoABrAaY6mWtq49gJPdIVM+SeHNinseJQXN6o=
+
+Name: net/minecraftforge/event/terraingen/SaplingGrowTreeEvent.class
+SHA-256-Digest: OB4obTm7DKOJcZLQ1iq0uGOlJv9PmNkaU9AexFecXOg=
+
+Name: net/minecraftforge/client/event/RenderHandEvent.class
+SHA-256-Digest: Vle4/trzfYIGAIIgHs2r/tcqk47ahMNTnSGC1iEe6Us=
+
+Name: net/minecraftforge/common/ChestGenHooks.class
+SHA-256-Digest: z3dPaNwO+g8o640zkBF8ogV+lD2PcKgkx4HNVbyAy6Q=
+
+Name: cpw/mods/fml/common/network/handshake/IHandshakeState.class
+SHA-256-Digest: cUeE48Vh9m/u27SuWpRxTrBvLbnzBRdhNQkEBnH9aKE=
+
+Name: cpw/mods/fml/common/registry/RegistryDelegate.class
+SHA-256-Digest: zYaPB66bRbGbN7nbOmt4xI9Gbzs/mPU58qZRimoJuE0=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$4.
+ class
+SHA-256-Digest: 9dEaNSO4OZ9RinRdWmlgIB8JToiRaFp7txNuNPCJs1k=
+
+Name: cpw/mods/fml/common/eventhandler/ASMEventHandler.class
+SHA-256-Digest: SHUaDIp7sKu4GgBRJBgEgMOCKsfm0tkhrWUfG3aFmIY=
+
+Name: assets/forge/lang/nb_NO.lang
+SHA-256-Digest: PhY2+h+b2Sz75yxId2f6kz83vCMHsfpAlmpOUX0T/PU=
+
+Name: net/minecraftforge/fluids/FluidEvent$FluidSpilledEvent.class
+SHA-256-Digest: wtbLx2ou3MXBbxXyX2JXnHob5GJoR4I4ZNuemDKY5V0=
+
+Name: cpw/mods/fml/common/discovery/DirectoryDiscoverer$ClassFilter.cl
+ ass
+SHA-256-Digest: zkKnigiShAbvdVFPIJLXyD0S46yttcE+6cKF6X5H8lQ=
+
+Name: net/minecraftforge/client/event/RenderLivingEvent$Post.class
+SHA-256-Digest: pTMVr4WnzmrmnXncjL5DX3Uvn407VdkcDKWJicfV+F0=
+
+Name: net/minecraftforge/event/terraingen/OreGenEvent$Post.class
+SHA-256-Digest: BZMN2SYNJAQGirPmB4kh5vdx24oc2xdgqXPeYsanIq4=
+
+Name: cpw/mods/fml/common/asm/transformers/SideTransformer.class
+SHA-256-Digest: 71J6n4vsFTQz98mFvTRIczMYG3ntro5Tw8Xsg1OS9iE=
+
+Name: cpw/mods/fml/common/LoadController.class
+SHA-256-Digest: ooyjL8ViimSQOVhapM0DrE2Sp8Rqm8R3ETsOvbwmUZk=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeServerState$4.
+ class
+SHA-256-Digest: /B0u8RTYJ3U7yqAAPrLaLGIlDqhBsvTITtG8q/lYQH4=
+
+Name: net/minecraftforge/client/IItemRenderer$ItemRenderType.class
+SHA-256-Digest: VfvCEw0HWKWeafEzzVlYzYsH4iCw8FdX4r9Li3EpGBY=
+
+Name: net/minecraftforge/event/entity/living/LivingPackSizeEvent.class
+SHA-256-Digest: x2bNUbR0n6YwAS6q6c4yqWdXgfOOEWlrecDjsHR4td4=
+
+Name: cpw/mods/fml/common/eventhandler/SubscribeEvent.class
+SHA-256-Digest: By8+dWAxKqppEqi75CE6FGs2eYmJ8hmNUl0B7qQE1aw=
+
+Name: cpw/mods/fml/client/config/GuiEditArrayEntries$BaseEntry.class
+SHA-256-Digest: hkZSCvEoMVhX2KU7vMYK54OknUrl4FEHWkFRt8U10As=
+
+Name: cpw/mods/fml/relauncher/IFMLCallHook.class
+SHA-256-Digest: m8KC86l3coCaBOgUNIqwXIy1FylyvuJ1ts7X8+KWsT0=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/Delta$TargetState.class
+SHA-256-Digest: 0jJVoye0EfMq0uKpBx68Qa/Zn4v5EGW7A0P8JT4QNXY=
+
+Name: ibxm/ScreamTracker3.class
+SHA-256-Digest: GtJIUpa/voiQGVxQ11KcyhXPEZogWmUh4xmx2+DnczU=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$ActionPerformedEv
+ ent$Post.class
+SHA-256-Digest: pmJyrbI4eqnsGHU9ZL3WN2rQ4CRr3EPyPO942dlCH3I=
+
+Name: cpw/mods/fml/client/SplashProgress$5.class
+SHA-256-Digest: btvheiIu5BR/4A0CeC9x7IAgbZmaMJe9VpynS9zyMeg=
+
+Name: cpw/mods/fml/common/registry/GameData$GameDataSnapshot.class
+SHA-256-Digest: 4+Nz/OS9MkiLhFAMqnHZw74/OyAnolkQsaIYxRXPrWM=
+
+Name: cpw/mods/fml/common/registry/GameRegistry$UniqueIdentifier.class
+SHA-256-Digest: LDP8Z6sNCfMVjKhRHrGodKojrtwssG3/Bojeiy/uM9o=
+
+Name: cpw/mods/fml/common/toposort/ModSorter.class
+SHA-256-Digest: 7uQUYLy/fimyFhb6RUdLAmM5Txbdjcr43DGDl3G38cE=
+
+Name: net/minecraftforge/client/event/RenderLivingEvent$Specials.class
+SHA-256-Digest: hl//y8SNM62hsSeHuAJReYDUktE0EErsJka+lgJcyRA=
+
+Name: net/minecraftforge/common/ForgeChunkManager$Ticket.class
+SHA-256-Digest: M+oU/DdewaJ8vTHOa/lFwXoWUb1yqbDzZlVAdu3xnAg=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$LoadFromFile.
+ class
+SHA-256-Digest: +mnR2zWBCsTa1zoPz4vyEyAw5qmlYwvk+ZUbq80zpWQ=
+
+Name: net/minecraftforge/event/entity/player/PlayerUseItemEvent$Start.
+ class
+SHA-256-Digest: YKQHegzHSNlWcIWUNlZbpVVz0yOsAQhrwJnpNwEjqpg=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeServerState$2.
+ class
+SHA-256-Digest: 0ZByeGdtB7Kfptjpa6CFacQb0IaK4wGA2mrfVJLFfB4=
+
+Name: net/minecraftforge/common/network/DimensionMessageHandler.class
+SHA-256-Digest: k+ZNepGzVsO8gh5rP8yj+wvsYKqS0b0OHtD74NjEYQQ=
+
+Name: net/minecraftforge/fluids/FluidContainerRegistry$FluidContainerR
+ egisterEvent.class
+SHA-256-Digest: y3nchkbvwJK3ftFFV7UpDJEqDMPkfXNNuSD36DFK3sI=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$StopTracking.
+ class
+SHA-256-Digest: kwU/izKue4vpfBHeygBHrO5hqt3o7fmWTj3HseMgQb4=
+
+Name: cpw/mods/fml/common/versioning/ComparableVersion$1.class
+SHA-256-Digest: pmc06MkypPNYJogZhclBlbkBXssLi1kRUVG2VmEolEM=
+
+Name: net/minecraftforge/event/terraingen/WorldTypeEvent$BiomeSize.cla
+ ss
+SHA-256-Digest: LVv8NCehPp3jmAs2XufsSFENmk9CliwIn+6CUV5USr8=
+
+Name: net/minecraftforge/client/event/RenderGameOverlayEvent$Post.clas
+ s
+SHA-256-Digest: KZ+fWTfQvv9AocqDEVVgi5Gob921ALTtSCDERprly1E=
+
+Name: net/minecraftforge/fluids/FluidContainerRegistry$FluidContainerD
+ ata.class
+SHA-256-Digest: KpvMHp6xmU+h9PbCXZAOXd6osQcTf4GcbhX8L+worbY=
+
+Name: cpw/mods/fml/common/network/internal/OpenGuiHandler.class
+SHA-256-Digest: /Kp5cV5DOVkhQbYxE36QsHYyBYU2ZWoEEo0/DJoxd6A=
+
+Name: cpw/mods/fml/common/discovery/asm/ASMModParser$AnnotationType.cl
+ ass
+SHA-256-Digest: mmY/8AeEyhtB5YINAsTVrkpioTFVLMBU0DpkWT/eNoE=
+
+Name: cpw/mods/fml/common/asm/transformers/ModAPITransformer.class
+SHA-256-Digest: 82pt/zE9nr97SCoA/4kWuo00rBxgieeTl6lzh6CFW0Y=
+
+Name: net/minecraftforge/event/terraingen/PopulateChunkEvent$Populate.
+ class
+SHA-256-Digest: 3Fisd2NtYxHTC3cGL+rfD140+oC/T9xaMsvj1a8a1SQ=
+
+Name: cpw/mods/fml/client/config/GuiSelectStringEntries$ListEntry.clas
+ s
+SHA-256-Digest: ESiw3b9+iiBmvj33sP8OytECES1jAJOJGNhKXUffqRw=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$ClientConnectedToSer
+ verEvent.class
+SHA-256-Digest: tRAHifTj3Ah1PF/+9gjJzh1rDC/M3lUgzNL215dSaKo=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/RandomAccessFileSeekabl
+ eSource.class
+SHA-256-Digest: jn3C91DnhNX8jGTs/n/mVVHymUeA4fn4qCLHel/r2GQ=
+
+Name: net/minecraftforge/event/world/BlockEvent$HarvestDropsEvent.clas
+ s
+SHA-256-Digest: XYDtPiKj2VI7KAydyFhQSQqS5DMX5fEqLMAtgJxtnI0=
+
+Name: cpw/mods/fml/client/IModGuiFactory.class
+SHA-256-Digest: 4bK59bNPKf+SvvU49an9seNOeyscfW3VltaizH/S0Nc=
+
+Name: net/minecraftforge/transformers/ForgeAccessTransformer.class
+SHA-256-Digest: 8bAraEKeXxWQQZJxr2alPIMr4JdIjigBSJcMICzz+Dk=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent$WorldTickEvent.class
+SHA-256-Digest: wGgEp1YT1pHOlM8SnqfyrHJr9QFFubepdbOulxnd0Ow=
+
+Name: ibxm/Player$1.class
+SHA-256-Digest: TTtNePJ9QHDX/VQND/LzU+Tl02Rj2adihQb2dPxNscA=
+
+Name: cpw/mods/fml/client/GuiSlotModList.class
+SHA-256-Digest: HlG0LBo6mLGc9x4ueU9TZ+CH8fc+cXdPOBzVg/VsnS4=
+
+Name: cpw/mods/fml/common/network/handshake/NetworkDispatcher$VanillaT
+ imeoutWaiter$1.class
+SHA-256-Digest: U3RuokKUR+tlt+VAN3zdWCkL2kaM0myKDVC291eFEa4=
+
+Name: net/minecraftforge/event/world/ChunkWatchEvent$Watch.class
+SHA-256-Digest: i9YbQG3KL/Yj39hx9pXuYpP6HOb0ysaHKwVRf2Kl2Ns=
+
+Name: net/minecraftforge/event/world/WorldEvent$Unload.class
+SHA-256-Digest: WTWnvWZJiZgqCVbOZ+vD9Bte3C50wXqMp9HkzxMnbio=
+
+Name: cpw/mods/fml/common/registry/ItemStackHolderRef.class
+SHA-256-Digest: BB8sGXHiaYBEfMtdnEKkN6vGgr0mykMXgPHeza3FZJc=
+
+Name: net/minecraftforge/event/terraingen/DecorateBiomeEvent$Post.clas
+ s
+SHA-256-Digest: WsWOnf9W1XWY2AiWIDyw0+nDEQainkqg1MOpYBDKJhc=
+
+Name: net/minecraftforge/event/terraingen/DecorateBiomeEvent$Decorate.
+ class
+SHA-256-Digest: 4fBzr2pN/F8qJQZLchrAA1qvcQ7hzQKL815/sEVAccQ=
+
+Name: net/minecraftforge/event/world/ChunkDataEvent.class
+SHA-256-Digest: VTiI52XuvHcDS3BaWzZ5nwoxPiNlEzPyrR2d9Cr8pYQ=
+
+Name: cpw/mods/fml/common/registry/GameRegistry$1.class
+SHA-256-Digest: n1kOJU/kQkxNNIyJxadIuhO9/gTY7jmKn7FUKSWmTKY=
+
+Name: cpw/mods/fml/common/launcher/FMLTweaker.class
+SHA-256-Digest: nypGPHn3cKcv4+Ukn3wmxMKOWzlZmhmJ/ilSOhoDDZc=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$1.class
+SHA-256-Digest: kts43TKT2drsKstO4xZ4cGeOcq+CGA8GKiD222q7riU=
+
+Name: cpw/mods/fml/common/Loader.class
+SHA-256-Digest: QcXQpaPFwEWXvHCjix7GZLmCQYV+WE01Q73Cg+fhOvQ=
+
+Name: net/minecraftforge/event/entity/player/PlayerDropsEvent.class
+SHA-256-Digest: iwdE3DeiSKZbW/57JhVgyDAF/eB3VtpL6y3bv68TMjU=
+
+Name: cpw/mods/fml/common/event/FMLInterModComms$IMCMessage.class
+SHA-256-Digest: JNKhJjMUrnE/9l3dRimKSwwmSyPh7E1e7V4ulLNp6Pc=
+
+Name: cpw/mods/fml/common/network/internal/NetworkModHolder.class
+SHA-256-Digest: ZwkGdSB/k7uEtIAfRwnhGnUhsDxEEg1hDKFVB46ByYQ=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeMessage.class
+SHA-256-Digest: sN1cNhOZQ8Zsy3l9h7PXuT8pi6FKiy2iaSy2FoG5kPc=
+
+Name: cpw/mods/fml/common/versioning/ComparableVersion$Item.class
+SHA-256-Digest: Lh1d7lXXIORQa5/jObSKly5ckvF8B+7pMuK1Bwd3wbc=
+
+Name: net/minecraftforge/event/terraingen/PopulateChunkEvent$Populate$
+ EventType.class
+SHA-256-Digest: jq6mO+fRihzJXWdzay4rT5IvUp5qtPyOB1UwEQ5VESw=
+
+Name: cpw/mods/fml/common/eventhandler/ListenerList$ListenerListInst.c
+ lass
+SHA-256-Digest: 8nMrVc67iDpJBwwiuUUk8hX5EgmF3raQAysa/SO3plo=
+
+Name: cpw/mods/fml/common/Optional.class
+SHA-256-Digest: Ii0radMXhL0cCgv+KgBNOtlTf5gXWPyxA4lrjBwpZtI=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/ByteBufferSeekableSourc
+ e.class
+SHA-256-Digest: 62Vt2kXr8kpM1o9pvaycfaPBdtlwNig8L/8mWASkEog=
+
+Name: net/minecraftforge/fluids/IFluidContainerItem.class
+SHA-256-Digest: YbIvNih5KpT+5Uc05R2Of26TmE9N2Cvd78HddJ63q0g=
+
+Name: ibxm/Pattern.class
+SHA-256-Digest: Yhljz9iqaKryirG7kTSDoj/gn521JubaXs7cwKUO6e4=
+
+Name: net/minecraftforge/common/util/ChunkCoordComparator.class
+SHA-256-Digest: 2sbDProHNYVcOJxWuyEA1yJqRVwA4GBxiuL/h5jJMJw=
+
+Name: net/minecraftforge/event/terraingen/InitMapGenEvent$EventType.cl
+ ass
+SHA-256-Digest: alYGnJbhdxygPeHd2tN05jkETThumX4t+sbvjSwEt+o=
+
+Name: net/minecraftforge/event/brewing/PotionBrewEvent$Pre.class
+SHA-256-Digest: CJfcSVe3frADpG19Sz5bgfJ9LGYEePt4PvXsBEIddQg=
+
+Name: cpw/mods/fml/common/functions/TypeCastFunction.class
+SHA-256-Digest: smXikF9mFioO6w30hShSUaXjkQ6F6AHN1EhHyQV1Hms=
+
+Name: cpw/mods/fml/common/registry/ObjectHolderRegistry.class
+SHA-256-Digest: NmD3yn9TbXrO0INCb8OBDdV7eFa8DM1kkUR0JVol6cw=
+
+Name: net/minecraftforge/client/event/EntityViewRenderEvent$FogColors.
+ class
+SHA-256-Digest: GNK+wrw5EFBS2U0BIjIvTcV/KIXMul73xXAsm5+Wx18=
+
+Name: cpw/mods/fml/client/event/ConfigChangedEvent$PostConfigChangedEv
+ ent.class
+SHA-256-Digest: KbLxoj2s9LOJf275bu8JxWJ8M8fUfS3rflyfZO3nPvw=
+
+Name: net/minecraftforge/client/gui/ForgeGuiFactory$ForgeConfigGui.cla
+ ss
+SHA-256-Digest: tJZcjrPpE9i7sfK/VUC5xLBIbEGC3/1eQY7SqQFdpdg=
+
+Name: cpw/mods/fml/client/config/DummyConfigElement$DummyListElement.c
+ lass
+SHA-256-Digest: CbYHB1C52BrKu3/Zdt0Jx2QKLjLloGwF4h6Mc9fT9Yg=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$DoubleEntry.class
+SHA-256-Digest: ms5sbOJOt4zKQt0qyWEZkrBaW4YTpKZSlrkgBAkI/b4=
+
+Name: cpw/mods/fml/common/IFMLHandledException.class
+SHA-256-Digest: qVKpO9r/6RrgYFB6aqm2najo5wfnYeUyPyVttOI3xZI=
+
+Name: net/minecraftforge/client/event/RenderPlayerEvent.class
+SHA-256-Digest: r7IjtK2NY4qA0d/Gf8W3XdvzhmC58ER+Z+hEjHqV+Vg=
+
+Name: ibxm/Sample.class
+SHA-256-Digest: xPqtCsKdSB9Sqi2GDFbRTEBuG5JWTfAw9x0Pw+KJJqM=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/Delta$SourceState.class
+SHA-256-Digest: U0xZpW9EK6QIzRc724h11la0xLnvA4kqhXsKagFtA8E=
+
+Name: cpw/mods/fml/common/discovery/ContainerType.class
+SHA-256-Digest: LP3nlKxdSAp/mdnhX5TF32CfkTZiA8E0384mjL1LvCI=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/GDiffWriter.class
+SHA-256-Digest: CCNbyY+m075CAnAY8yR3moLBbOBD+5onaoaAp0kI7Kw=
+
+Name: net/minecraftforge/event/entity/EntityEvent$EnteringChunk.class
+SHA-256-Digest: /I0CtI/ROnnkDePB2cjdZkBf8tc0oycfjD80iVkP264=
+
+Name: cpw/mods/fml/client/GuiBackupFailed.class
+SHA-256-Digest: mr0WOKgmCHNoHmljQWSdR/HUuquBwOmaX/jGhTiG5xw=
+
+Name: cpw/mods/fml/common/registry/ExistingSubstitutionException.class
+SHA-256-Digest: 5HI7Inksd4S06Xawj8fgyApvE3m2MqPAo65AZ73H0PQ=
+
+Name: net/minecraftforge/common/network/ForgeMessage$FluidIdMapMessage
+ .class
+SHA-256-Digest: 13ugUabvmQ/x8ZIgrN0ujqbHhNxwgVdd6qDd8OC2kYI=
+
+Name: net/minecraftforge/common/network/ServerToClientConnectionEstabl
+ ishedHandler.class
+SHA-256-Digest: h9ArvOJYhKSEh0iTbAwHxTmM2S7UnzRiRRV4ju8HamQ=
+
+Name: cpw/mods/fml/common/network/simpleimpl/SimpleIndexedCodec.class
+SHA-256-Digest: cjjkNe9Nj/BIipr5gAKHgpBBPhLt4hvoRriNkU6X17g=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$5.
+ class
+SHA-256-Digest: gIExV/wipQgpeqsGHtNZaqgtu8RRp3Axl2eXM0BTTfk=
+
+Name: assets/forge/lang/he_IL.lang
+SHA-256-Digest: +T/5tzrHO4KqTd7mp4eYLqSNlYW4au3l8jd+J4yRkVg=
+
+Name: cpw/mods/fml/common/asm/transformers/TerminalTransformer$ExitVis
+ itor.class
+SHA-256-Digest: fKIq6CQDPv2uUl9EC+TLzC9smc+Ho7wz+n4qcE+Y5e8=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$StartTracking
+ .class
+SHA-256-Digest: U4eooT1eCUyL8BOLqZO5CGKNcL0+cRxEedb50bdvBuA=
+
+Name: cpw/mods/fml/common/network/simpleimpl/SimpleChannelHandlerWrapp
+ er.class
+SHA-256-Digest: 0PfDmmXrtFdQOVP+WrEr6abmfJWVh2sGXxNpv0HFOzk=
+
+Name: cpw/mods/fml/common/registry/GameRegistry$Type.class
+SHA-256-Digest: 093h+tRzs9AO9cZctf/qBCe8+3ikN9bQdtlD0b/WVwQ=
+
+Name: net/minecraftforge/event/world/ChunkDataEvent$Load.class
+SHA-256-Digest: K1utxI+LeHRoGidRm1UJniRurEppRaA4Xjcrz4TuAfs=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$IntegerEntry.class
+SHA-256-Digest: KADCAKWyhuqeHR28K8wSeXCCYCFgBbY/IQS0ObsDOmY=
+
+Name: cpw/mods/fml/client/SplashProgress$1.class
+SHA-256-Digest: RTNhDRLk7ZdQGoInEk9e52EC2zW4RWCBFOwW6d6Quqw=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent$RenderTickEvent.class
+SHA-256-Digest: otvmxau8v47WmtHdRO8qFip1QtwW5582mK/q2gDESDk=
+
+Name: cpw/mods/fml/common/Loader$2.class
+SHA-256-Digest: SG85IP2D9Zja+U3hY53Xq05jyRb35kohWfQShT5Tob8=
+
+Name: net/minecraftforge/event/world/ChunkEvent$Load.class
+SHA-256-Digest: XKnIgOVLBxL+52dSdKqh17J9mgTC9MUE188twDN+wZs=
+
+Name: cpw/mods/fml/common/eventhandler/ASMEventHandler$1.class
+SHA-256-Digest: wnO7i4ihdL6YYO/vGJ3V8dxEIWjSab+AZqBfHSiYAqY=
+
+Name: net/minecraftforge/common/AchievementPage.class
+SHA-256-Digest: rlZjMtYpafgpl0zb6WlClU0BMghXNt+dZ1nA03ekKUU=
+
+Name: net/minecraftforge/common/UsernameCache$1.class
+SHA-256-Digest: Qd78M5cnq0n9RRpvsbHOna6W5/xKboDcw8iPnNa8iKo=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/Delta.class
+SHA-256-Digest: 9CG+/GkETtf4Lzdc+KuvYk5dINTp7tjikAW4E8GmRvI=
+
+Name: cpw/mods/fml/common/ModAPIManager$APIContainer.class
+SHA-256-Digest: LDa3rF1ZAbnmPsAcbj0aLZjQW81Mzh4OJZmgat66hFs=
+
+Name: net/minecraftforge/common/ForgeChunkManager$PlayerOrderedLoading
+ Callback.class
+SHA-256-Digest: YQ4jzwv9ofcrY+/19p1kMelaeQSxV5cFWSTXxy6lowY=
+
+Name: cpw/mods/fml/common/API.class
+SHA-256-Digest: SXTDkYOb66JXGUfVGU+o99VB8vLe55Y9nR12cFYso44=
+
+Name: cpw/mods/fml/relauncher/IFMLLoadingPlugin$TransformerExclusions.
+ class
+SHA-256-Digest: K8rkoDY4S82awwOnEfxO1pEfmziTa6qQ9WSdFjLloSU=
+
+Name: net/minecraftforge/event/entity/player/PlayerWakeUpEvent.class
+SHA-256-Digest: GFPGbS+ogGa2fgaw2K2dFqd7GF573lvy1+aL+pccAk8=
+
+Name: net/minecraftforge/common/ForgeHooks$SeedEntry.class
+SHA-256-Digest: n4JTpmVl5ucCNsag6L62GQpzCRekXTFoiQPR7aBzoqU=
+
+Name: cpw/mods/fml/client/FMLClientHandler.class
+SHA-256-Digest: RIyNJgEmCTGMZ3OWV0fhgtZeNHQ4Jfleo8C7U/QKIx8=
+
+Name: cpw/mods/fml/common/WrongMinecraftVersionException.class
+SHA-256-Digest: guEY5BtgfxRG9UcWLlrcktXDJUNdNeE+0XW0iGX11iE=
+
+Name: assets/forge/lang/ko_KR.lang
+SHA-256-Digest: vpA+uvqBiQr0GnbuQTd8627akV3h8h+jcNKpitu8sfY=
+
+Name: cpw/mods/fml/client/config/ConfigGuiType.class
+SHA-256-Digest: Dwr/nW+CEmjZDnl4kIgJWnMlSDyTCBo4GykI+xpFSgM=
+
+Name: cpw/mods/fml/client/config/DummyConfigElement.class
+SHA-256-Digest: pr38kdD6i0n1grqKfc1eMA4mWsYni1aFOksyo+BReu4=
+
+Name: net/minecraftforge/client/EnumHelperClient.class
+SHA-256-Digest: pafvB4P/Kmi9AgPHOigby+UrL/IWRvKXhTFdB7SnRPU=
+
+Name: cpw/mods/fml/common/network/internal/FMLMessage$OpenGui.class
+SHA-256-Digest: i6VyV7e1ENdfZuXvc/3ZM/7nBEUnhJTJ/rFj6f2FPiM=
+
+Name: assets/forge/lang/af_ZA.lang
+SHA-256-Digest: 3Ok+LVzbf6VOlHyNd1zdRruy4OaypUNwUn1TzO4UwK4=
+
+Name: cpw/mods/fml/common/FMLModContainer.class
+SHA-256-Digest: 4zt5/hGZ/HYp70X4/z+o8G0Ks8aOs5B7oDazBx5UCqE=
+
+Name: net/minecraftforge/oredict/ShapedOreRecipe.class
+SHA-256-Digest: BTGVsr+zCPNdAb8xohr9bIUhyCvf46RC7M4708GCGEE=
+
+Name: net/minecraftforge/event/world/NoteBlockEvent$Play.class
+SHA-256-Digest: a8zVc74MaOOHNywRFbJ+Sfw5n9Ei0zyYEV4IB4BRnzk=
+
+Name: net/minecraftforge/event/terraingen/InitMapGenEvent.class
+SHA-256-Digest: R7p3/ev5sZFt/TM51fZNwpOFnCeF8pLyuoq8PVYvUHE=
+
+Name: assets/fml/textures/gui/icons.png
+SHA-256-Digest: LhF3e8k0j+WDYZ+fa76g4obCyRmsl99G+t2Yffc/xJo=
+
+Name: net/minecraftforge/fluids/FluidRegistry$FluidDelegate.class
+SHA-256-Digest: WJMxAscxobGLcRjY7G4RO1g21W8r/o+ccUnMDVGjX3w=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$1.class
+SHA-256-Digest: XdP0TdGOM4NUjDiNu8F5DTWQMFz+SVKxE7I8+CzSGLk=
+
+Name: cpw/mods/fml/relauncher/IFMLLoadingPlugin.class
+SHA-256-Digest: b3KUh23cR4B41J8IQkVZhwfBZAZ+4QnGMUr5i+ezpWY=
+
+Name: cpw/mods/fml/common/ProgressManager$1.class
+SHA-256-Digest: n2+F9bXeAj18eQYkzfTZZd948iVtto7gf305WSmlErQ=
+
+Name: cpw/mods/fml/common/event/FMLPostInitializationEvent.class
+SHA-256-Digest: 8igEvAQ+4e9HlM550wc4yR77cNHiySCjr9QHnJU0+ec=
+
+Name: cpw/mods/fml/common/discovery/ModDiscoverer.class
+SHA-256-Digest: F2n2OkBhXSzrQQS7u8h4R11K3+tDu/EN97qF/fRWWWE=
+
+Name: net/minecraftforge/event/entity/player/PlayerUseItemEvent$1.clas
+ s
+SHA-256-Digest: Sx9ueYzIzIcj9Si2+2fxe/Ra5NWm+SHa3E6pGDnl7SU=
+
+Name: cpw/mods/fml/common/BukkitProxy.class
+SHA-256-Digest: F6agd0Zf9UPBXqkdQMiqUV76G0AGnfeulsS3KsDG6yc=
+
+Name: cpw/mods/fml/common/asm/transformers/deobf/FMLRemappingAdapter.c
+ lass
+SHA-256-Digest: FEG1aPazR9xv3iNz2vGBuoY5ZhFBD0cUB6Et4Li35e0=
+
+Name: assets/forge/lang/sl_SI.lang
+SHA-256-Digest: iyXZ+nw7HLWd2V2v4gLLguyi/kHfbZY9coe5a/C56yA=
+
+Name: cpw/mods/fml/common/patcher/ClassPatch.class
+SHA-256-Digest: cXeHdqrqsRLWoy27HP8apus9xBujnefbnvmEVtYT9SQ=
+
+Name: cpw/mods/fml/common/eventhandler/ASMEventHandler$ASMClassLoader.
+ class
+SHA-256-Digest: eNraPk4fVk1JvMzzgeNPjvuRIwKOHUZoPhw5IqOoFdo=
+
+Name: net/minecraftforge/client/event/EntityViewRenderEvent$FogDensity
+ .class
+SHA-256-Digest: qwAehJhXRXyYdV8HmlTZ4lt9MBNXkRYQ7kDy1qSa534=
+
+Name: net/minecraftforge/event/entity/living/LivingSetAttackTargetEven
+ t.class
+SHA-256-Digest: nwNNj0PtuwEJtd/ytKUD9nvOhP7qD9FxvrcKxJnrr7Q=
+
+Name: cpw/mods/fml/client/config/GuiEditArrayEntries$DoubleEntry.class
+SHA-256-Digest: 8P0bcgYdS/eNkifsC5wLHfHwdQI9v/iFcCMWllMcSDg=
+
+Name: net/minecraftforge/common/network/ForgeMessage.class
+SHA-256-Digest: 9keB8zo8b7bwAhACSQXrfdAmGcpO3iRaahhOwkq5nJk=
+
+Name: net/minecraftforge/client/model/techne/TechneModel.class
+SHA-256-Digest: HKWsOnfwItCIgr6HfW0kUJ89qk9e76N1hiQ6+sKmNmU=
+
+Name: cpw/mods/fml/common/InjectedModContainer.class
+SHA-256-Digest: PhiGYnDdNnT+4XI/GFIaVQRgXRHxaTAG8pffcDDvffY=
+
+Name: cpw/mods/fml/client/FMLConfigGuiFactory$FMLConfigGuiScreen.class
+SHA-256-Digest: ERosKNhIQttHIZSKZCJeeWSi2fEVV+5PakZ1zSlPXkU=
+
+Name: cpw/mods/fml/common/Mod.class
+SHA-256-Digest: ZWR2DUmwBmJ4goLrwIrsm9sj2Kq4mRhZAGEhg2Tjmb8=
+
+Name: cpw/mods/fml/client/registry/ClientRegistry.class
+SHA-256-Digest: cWWWoL+Td4MToZTcGtNEn6+8hOIt2b8LB8RAs74sVL8=
+
+Name: cpw/mods/fml/common/asm/ReobfuscationMarker.class
+SHA-256-Digest: coA2kfZqiMJ7v2dhRPEjAMOJUKqbpQGZafsvIZc4L/M=
+
+Name: net/minecraftforge/event/world/ExplosionEvent.class
+SHA-256-Digest: EpDlgIzzx8E0FDUPGT435sZnz23QF6jaeo87azr5VyU=
+
+Name: cpw/mods/fml/common/event/FMLModDisabledEvent.class
+SHA-256-Digest: Eyeryt+Z6v0b3ykTyB4NZ7WeithlmEiMk4N/zG/ELXw=
+
+Name: cpw/mods/fml/common/event/FMLPreInitializationEvent.class
+SHA-256-Digest: QUH1AwOvPtyCoDaRfFuOpcaj5vfsHVhK8OKqBzhtB0g=
+
+Name: net/minecraftforge/client/gui/ForgeGuiFactory$ForgeConfigGui$Mod
+ OverridesEntry.class
+SHA-256-Digest: vf7m2ywZe6PgcvrKcQ1xp0EV5NfUV+sepRpJ4TdYw18=
+
+Name: net/minecraftforge/event/terraingen/OreGenEvent$Pre.class
+SHA-256-Digest: y55bkX7y10EBWPCWL/10c/avErXaMX8C3or7dXQdczI=
+
+Name: net/minecraftforge/event/world/BlockEvent$PlaceEvent.class
+SHA-256-Digest: kVkY106BKeQF2OO/4Q7s+0gDP+FeRPFnzxWsBFxw1Eo=
+
+Name: net/minecraftforge/fluids/IFluidTank.class
+SHA-256-Digest: +svAIm6/6MzllNueBhjltlb6IljyXnwVVUpKFGoGmz4=
+
+Name: net/minecraftforge/common/ForgeChunkManager.class
+SHA-256-Digest: puCS99I/GOdp9nbRb5eJ94BODdPWMTl+PCOO7VEcSjY=
+
+Name: net/minecraftforge/event/terraingen/OreGenEvent$GenerateMinable$
+ EventType.class
+SHA-256-Digest: 5bb8wrHQiFOZS4aeV1TRbQSxsYgurgaXZJGtPfEps0g=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent$P
+ ost.class
+SHA-256-Digest: EhxIZm+tczou2pLu+n5LaoXwEr2MrL9gjTbTZEbfg8o=
+
+Name: cpw/mods/fml/common/versioning/VersionParser.class
+SHA-256-Digest: XenFScvZrS0I7plImnacCiDYIj1+rnwa5GE3L+1S4C8=
+
+Name: cpw/mods/fml/common/EnhancedRuntimeException$1.class
+SHA-256-Digest: xY4FZYCd6XXRX1srmL/2T/pQRqXJeg6J0hIMqT7OCMU=
+
+Name: cpw/mods/fml/client/registry/RenderingRegistry$EntityRendererInf
+ o.class
+SHA-256-Digest: QqDPkldQLfq6/Os/bIAIglakIxp/Pp6mvcXtEPkZ4s0=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$1.
+ class
+SHA-256-Digest: 9Lr8h6+TDull36VBKK/bv1QaclSWGeP6FvjFSfrNSJ8=
+
+Name: cpw/mods/fml/common/versioning/Restriction.class
+SHA-256-Digest: rKDvqqaxsEkBp8M9OjD3SeYAtgS6rMpK2DhetuCTY8Y=
+
+Name: cpw/mods/fml/common/asm/transformers/deobf/FMLDeobfuscatingRemap
+ per.class
+SHA-256-Digest: 8MIQjAeX5fahWgMs+1pNLqSCEFMli/zkRBKtnGtpqXk=
+
+Name: net/minecraftforge/event/entity/player/UseHoeEvent.class
+SHA-256-Digest: qSBzD8rHFgmG2aHd+iAeMkII7VZAOaoIN7xwkBo6iJE=
+
+Name: cpw/mods/fml/common/LoaderState$ModState.class
+SHA-256-Digest: tP2ATHPHFOdmvBZ8/8emA4H6t0S+9rvn8k4Q6KmLQcE=
+
+Name: net/minecraftforge/common/util/BlockSnapshot.class
+SHA-256-Digest: +gXHqtbC+KAd635rPyg+aNJwXWdL6ZXfU7nuL5E4dBs=
+
+Name: net/minecraftforge/fluids/Fluid.class
+SHA-256-Digest: 4faj3nsoKiS8vDeWCCJghxIQRCgi3w2R5faMoKGYQ8w=
+
+Name: net/minecraftforge/common/ForgeVersion$1.class
+SHA-256-Digest: zUxHSrKEzsZKHrs3iGiF0Z1EoIJJEY3hvd2Qu+temyE=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Pre.
+ class
+SHA-256-Digest: q8207B+qUekuRBV52Q0OH1tVbZO46kJHaDvaiXUxeZA=
+
+Name: cpw/mods/fml/relauncher/FMLSecurityManager$ExitTrappedException.
+ class
+SHA-256-Digest: 7oYpPdHj2cv7/JrRruefBfXFUfP28Oes/yeezJqdns4=
+
+Name: assets/forge/lang/fa_IR.lang
+SHA-256-Digest: Y2PdhfUt8/GmcYgA9PGSVqNVWl87tAXCeRJ5uFSTZMw=
+
+Name: cpw/mods/fml/common/registry/VillagerRegistry$IVillageTradeHandl
+ er.class
+SHA-256-Digest: Ya6yvbX0OQMBxRYdHcy1JxFTUG9Y7DEqaoZIXkA6ukE=
+
+Name: net/minecraftforge/event/entity/player/EntityInteractEvent.class
+SHA-256-Digest: x2dDNIfebk6dlmkuhojtvIhwnjw9pbmassV0olYaNZo=
+
+Name: net/minecraftforge/event/world/ChunkEvent.class
+SHA-256-Digest: oFIXHOa3EWcyL6a8zYe4CP4s8ffbvb2khyliOQECuOk=
+
+Name: cpw/mods/fml/common/event/FMLConstructionEvent.class
+SHA-256-Digest: lTWbTJoeTUPNRTwgaqENnjsRQ2QpeAREbf+qHYGPWmE=
+
+Name: cpw/mods/fml/common/discovery/ITypeDiscoverer.class
+SHA-256-Digest: MqU0UUAIUcM+a1ilrrpCP4pN2zgGBPqPw0tsdbdH5UE=
+
+Name: cpw/mods/fml/common/discovery/asm/ModAnnotationVisitor.class
+SHA-256-Digest: 4apA6g/fL4naN0uu8++Kdyvy4FszCraHqKjcwpH/VzY=
+
+Name: cpw/mods/fml/common/event/FMLEvent.class
+SHA-256-Digest: RKyyR20KgXIYWjTHRgQvaGZVEAMkR4hQz/0LC1pmurA=
+
+Name: net/minecraftforge/common/BiomeManager$TrackedList.class
+SHA-256-Digest: FSVPoeR24VDN7/LWtpxjxWAl57hJhATQGGHKWuXUIqc=
+
+Name: net/minecraftforge/event/world/NoteBlockEvent$Octave.class
+SHA-256-Digest: /ts9600P2YFBYcWRjsIqxxe961SXza2seh/+3+Frm8Q=
+
+Name: cpw/mods/fml/common/discovery/ASMDataTable$ModContainerPredicate
+ .class
+SHA-256-Digest: wdLXqHrD74xYjJyqQJDwrAyuSb49pXaI9fw/jodDAuk=
+
+Name: cpw/mods/fml/common/registry/GameRegistry.class
+SHA-256-Digest: PxPxmHYNykRIXbYWctXFtk1YEHJMO6tRRVutnSSWC4Y=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent.clas
+ s
+SHA-256-Digest: BO/LRNeSH1awo9Z1UQXhn5ZmaQ2FRrsT81JLhtU+9Eo=
+
+Name: cpw/mods/fml/relauncher/Side.class
+SHA-256-Digest: OpcBtjTJ2p4YZ066FRM5U+X4JHCArFiWd1L/olnmuFc=
+
+Name: net/minecraftforge/fluids/BlockFluidBase.class
+SHA-256-Digest: mn1WcYICvJm6oPOeoBR5f8L9u4aR1h97XphYxIcRDJU=
+
+Name: cpw/mods/fml/client/config/GuiSelectStringEntries$IGuiSelectStri
+ ngListEntry.class
+SHA-256-Digest: lsBx3cgGKyL+4Xtg8Yr5sMBEaVLfhCyKA407PF3Zm88=
+
+Name: net/minecraftforge/common/ISpecialArmor$ArmorProperties.class
+SHA-256-Digest: Tm2Cwez35trlgyeGIdzksMGCJGWHB/33lIz2cm8rbho=
+
+Name: net/minecraftforge/oredict/RecipeSorter$1.class
+SHA-256-Digest: 2COaGg+1KRrLd+QLg331tUxRSG3frLUhvHghIell/Ps=
+
+Name: cpw/mods/fml/common/asm/transformers/AccessTransformer.class
+SHA-256-Digest: fVa+X/94I/EdSiDBXrvB6xZthFBc3wIqY39bGRpbSL4=
+
+Name: net/minecraftforge/event/entity/minecart/MinecartInteractEvent.c
+ lass
+SHA-256-Digest: Fugjh6k5SdAchZHSiWwKhpgt9eI6fXJhDFr/Yn4cVcE=
+
+Name: cpw/mods/fml/common/network/handshake/NetworkDispatcher.class
+SHA-256-Digest: 0m9HVIFODPATiKIOoC7yuHYIrO+z+U0ASsuixFRU9L0=
+
+Name: net/minecraftforge/client/model/obj/TextureCoordinate.class
+SHA-256-Digest: FgJaT0b1BdEZyqbYsNs5LiOha/zOidUa+WkgVnDhu5w=
+
+Name: net/minecraftforge/event/entity/living/LivingSpawnEvent$CheckSpa
+ wn.class
+SHA-256-Digest: AUu130fNCYailtAYJB0/aeTDiQdT3FYZ1Ci/32FK76U=
+
+Name: net/minecraftforge/common/IExtendedEntityProperties.class
+SHA-256-Digest: rgSOhwi89zQV8Q9c7TsY73r7YsCWd3qdZtUkckMe8Yk=
+
+Name: net/minecraftforge/event/world/NoteBlockEvent.class
+SHA-256-Digest: gYuX1azsUReBgAmtseMBN/tIs35aUArueOK7BVMM/Ws=
+
+Name: ibxm/Instrument.class
+SHA-256-Digest: AfXlG7av42yc8OGpra2USHpiabwMts86e6cDbb5ZQPE=
+
+Name: cpw/mods/fml/common/event/FMLFingerprintViolationEvent.class
+SHA-256-Digest: WTFWvAFXyqdmHOTtJblUmDqR5E7YgwRhwzIgXarICA0=
+
+Name: net/minecraftforge/client/event/MouseEvent.class
+SHA-256-Digest: UtbWACbIlLF/QscpdqQQTb4Hg8vrRFDWKqVbbqWGasY=
+
+Name: net/minecraftforge/fluids/FluidEvent$FluidFillingEvent.class
+SHA-256-Digest: v8KpZGccAnxOGXA/rSL4CcYH3S6SRVA9TKqXpLkISgQ=
+
+Name: cpw/mods/fml/client/config/GuiSelectStringEntries.class
+SHA-256-Digest: WpHlRcBPfSgoF8U2Kb9A6VMFcr/l6iM18etCyWFB8tw=
+
+Name: net/minecraftforge/client/ForgeHooksClient$1.class
+SHA-256-Digest: SjqJtxRIIWNIIc756Gn85kqcRmwZEjunR8eDzsmtSXk=
+
+Name: net/minecraftforge/common/util/RotationHelper.class
+SHA-256-Digest: 9KY+LiYzZTEn+C2v4rWGgw1AjIq59fVOEtuykQtUHcE=
+
+Name: net/minecraftforge/common/IShearable.class
+SHA-256-Digest: czrK4k3OtEjupqQ+6B5r4YwC+pRomTKgByMqW0OWRV4=
+
+Name: net/minecraftforge/common/ForgeChunkManager$OrderedLoadingCallba
+ ck.class
+SHA-256-Digest: CbavygHL06k04E6YfvQLJzTchGydR9+cvun/hQ6VMVM=
+
+Name: net/minecraftforge/client/model/AdvancedModelLoader.class
+SHA-256-Digest: fO4LBIiP9Os19Rkc4lrcsvOmoRSEy3V6HpJPM4epsKg=
+
+Name: cpw/mods/fml/common/launcher/FMLServerTweaker.class
+SHA-256-Digest: qJdePIMjiR5+wv65pVQcvvI/mivMTEiVrFEDiMrGA1g=
+
+Name: cpw/mods/fml/common/asm/transformers/TerminalTransformer.class
+SHA-256-Digest: WG0MAaMhyR6U/THV5KPDhI7k0is2jPcr8BmT6mAgehY=
+
+Name: net/minecraftforge/common/BiomeManager.class
+SHA-256-Digest: aU6BgK9g2ijbuEd7Z+ZjLzIW8USIr9qfaa/9KdNPvik=
+
+Name: net/minecraftforge/fluids/FluidEvent.class
+SHA-256-Digest: SjHjBOmlhauRLI9FRMAeg8lIU9KnT5S1NqhGUx5KW7A=
+
+Name: net/minecraftforge/event/entity/player/ItemTooltipEvent.class
+SHA-256-Digest: b6y25DLHZ8gjPCClltMRs3DC9DWiOmnnAfnwk+i/eAY=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeServerState$1.
+ class
+SHA-256-Digest: eaJ+rYhgh4G02EsNdm4iXa6i5rFd7Cl9Vg8y8hZMyrI=
+
+Name: cpw/mods/fml/common/launcher/Yggdrasil.class
+SHA-256-Digest: ZxeVAHdNINPjvVdQyLfU2cB9EKCZ68PoV6UH/hP6i6g=
+
+Name: cpw/mods/fml/common/discovery/asm/ModClassVisitor.class
+SHA-256-Digest: Gjsy1pquCcIkow/w6yI/Fi/wCuJiNFV/vZidRlSNaw4=
+
+Name: net/minecraftforge/event/entity/player/AchievementEvent.class
+SHA-256-Digest: KPvffvjXUt0dHV17MqjSti/Era4VVk6FRYECT80mzfc=
+
+Name: cpw/mods/fml/common/Optional$InterfaceList.class
+SHA-256-Digest: MBBOi5sxcbz5yAUl5eo0YUWA500FOusinH7YkdvDaeU=
+
+Name: cpw/mods/fml/client/config/IConfigElement.class
+SHA-256-Digest: h5WQGX9S2pLKYa7bb9CUMCRI5Rmls/0wOCZEGCTnSa8=
+
+Name: assets/fml/textures/gui/forge.png
+SHA-256-Digest: vNlWUeu9uL8674eucoU3Rgc+oH9teQxcNo0maNNkjjw=
+
+Name: net/minecraftforge/event/terraingen/PopulateChunkEvent$Pre.class
+SHA-256-Digest: Y7wiaBAueqA7q+Cwxr8j6kGbPyY38w7iM7fJRjWf1ig=
+
+Name: net/minecraftforge/common/ISpecialArmor.class
+SHA-256-Digest: 0RBJ0BmDgKScgPI8plV2+LQh13cTC7xDxoY95VIgC74=
+
+Name: cpw/mods/fml/common/DuplicateModsFoundException.class
+SHA-256-Digest: OuxVi610sv7cuHvItVbFU2GFtTLf1hdh1Of5+dx3lPI=
+
+Name: net/minecraftforge/oredict/OreDictionary.class
+SHA-256-Digest: KqjHDxqb40a4TP7IULLQRIEb766l3g/5kfI1fgU3btU=
+
+Name: cpw/mods/fml/client/SplashProgress.class
+SHA-256-Digest: 65KKUDaeb5/1UTa/YIEeL4YpINnYgi0wKSwgLITOz2o=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$1.class
+SHA-256-Digest: +xIdF2VXYpdlJ05HppDvTN3a3FOsWTGt8Pk9VtdnfXk=
+
+Name: net/minecraftforge/event/AnvilUpdateEvent.class
+SHA-256-Digest: GSYs1uhjvXXuBBPHJXlUjeMe9ul3cYo9ckdgp6XvQ2k=
+
+Name: cpw/mods/fml/common/asm/transformers/ModAccessTransformer$JarByt
+ eSource.class
+SHA-256-Digest: jiygFR8f+xRh/x/H3FRm+JE5NsFETj4p2OOB+T6UIYc=
+
+Name: net/minecraftforge/fluids/IFluidBlock.class
+SHA-256-Digest: P8ogP0mh2SA3z2j63fHgxOoB4pBTrK8tFn0a566w2dc=
+
+Name: net/minecraftforge/common/ForgeChunkManager$ForceChunkEvent.clas
+ s
+SHA-256-Digest: 1GZ8kpPKTjhOMd1wlhHr7Ebwmey3S7WUdqHFwEXNB0I=
+
+Name: net/minecraftforge/event/entity/player/PlayerUseItemEvent$Finish
+ .class
+SHA-256-Digest: D9pQGD9guivZfG4xa3Kw8uIBt3LuH+/nRq9E7vQEgXA=
+
+Name: assets/forge/lang/en_US.lang
+SHA-256-Digest: gPqOIEnF3B/BAON78YiDqznAJ5jlQj157BpwGrXAp+0=
+
+Name: net/minecraftforge/event/terraingen/DeferredBiomeDecorator.class
+SHA-256-Digest: eTOa295AF11zsIfdvJT1gXPbrKGZaLFJ2KZO3VvSGx8=
+
+Name: cpw/mods/fml/relauncher/ServerLaunchWrapper.class
+SHA-256-Digest: m2Z707gU1efB8bopOGLoXT74jh78s3bZKJaY+Uc8qAU=
+
+Name: ibxm/Player$Driver.class
+SHA-256-Digest: 3Zdv0auCCAHXfpxuzCUhei7mylbbAT3cckiDZbhDgyk=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$8.
+ class
+SHA-256-Digest: 898JkbdmRs1HEVH0HmQvG5Tvm9/EklhjqQOfZVjZLDU=
+
+Name: cpw/mods/fml/common/eventhandler/Cancelable.class
+SHA-256-Digest: zt7T7oG0T7MtcHmgz5TWhruRPUxFNcLafJGuo+MBZBs=
+
+Name: net/minecraftforge/common/DungeonHooks.class
+SHA-256-Digest: kaPMjQL8MDEf05b14Jbq86STMbyt+flzX5TtBiBqfxc=
+
+Name: net/minecraftforge/common/ForgeChunkManager$LoadingCallback.clas
+ s
+SHA-256-Digest: CXtg2N58+/rlxoZ5sfOr99iUFSGku8QOB3gmJ4SpFiQ=
+
+Name: cpw/mods/fml/common/discovery/asm/ModFieldVisitor.class
+SHA-256-Digest: B+JiaIIJfCDLknLVftOQc8J7wF/KqcQHjRy0pSUUO9Q=
+
+Name: cpw/mods/fml/common/versioning/VersionRange.class
+SHA-256-Digest: 5L8+zj0vW1atDJEEsD43Oq5FSnqoMOR4udjPjV83pfo=
+
+Name: net/minecraftforge/event/entity/living/LivingDeathEvent.class
+SHA-256-Digest: g/MfpmQqBJLDHBVPCMHsBe2HoLsEpF8w4NHocf2HcwA=
+
+Name: cpw/mods/fml/common/LoadController$FMLSecurityManager.class
+SHA-256-Digest: Udzzl2shaxk7hwwxoicGdfs5atuRpxd4Sa3B9zEu4qM=
+
+Name: cpw/mods/fml/common/CertificateHelper.class
+SHA-256-Digest: 7hUoRkLC2Ejh+e2nb6IhuoCiNNwccCqT/bcrAfgt3AU=
+
+Name: net/minecraftforge/common/ForgeModContainer.class
+SHA-256-Digest: PYJ/dkmTNfEjobXgpxcnNQlbixDNOSJ5uhb6gEzGLKA=
+
+Name: cpw/mods/fml/common/discovery/asm/ModAnnotation$EnumHolder.class
+SHA-256-Digest: BFzPU0afOkX6dKHBafA7HKGAPGeG5dhpPAKqahvmB9U=
+
+Name: cpw/mods/fml/client/SplashProgress$Texture.class
+SHA-256-Digest: PNlJQwQewxa9+mSBjwS6+qcVxojiXEKMZJ3613bgAeA=
+
+Name: ibxm/IBXM.class
+SHA-256-Digest: q427SzLb4i7btW4V1GKP288VJF0B6+EFSutPKB21XMM=
+
+Name: net/minecraftforge/event/entity/player/PlayerDestroyItemEvent.cl
+ ass
+SHA-256-Digest: p3Sn4DPge9QxxrXD5vUMexhIo/zIH3wla2VIOA1h4Y4=
+
+Name: cpw/mods/fml/relauncher/ModListHelper.class
+SHA-256-Digest: h1QZohW43dK1nJ48Nx3tLmyxhFuUOy1GdCclbwqv9lA=
+
+Name: net/minecraftforge/client/event/RenderBlockOverlayEvent$OverlayT
+ ype.class
+SHA-256-Digest: SUkB2k7ZsiEe+24or7JoRQPlwoPSErX+GZ/6JtSPMzs=
+
+Name: assets/forge/lang/ro_RO.lang
+SHA-256-Digest: xZosYbQ8k4RAC8wUMYJYurDMPLQ+5q4m0z68dXbbZVE=
+
+Name: net/minecraftforge/common/IMinecartCollisionHandler.class
+SHA-256-Digest: K9Xmk+nK7cLjSrWeArd9nObQ8ql4OuvzBz1gmhp0Flo=
+
+Name: net/minecraftforge/fluids/BlockFluidClassic.class
+SHA-256-Digest: 3HpyrKifFDxxJ4FQNh0j5aUuH2612JN4Jv43FYQa6AY=
+
+Name: cpw/mods/fml/client/config/GuiUtils.class
+SHA-256-Digest: R6DLV7wZoRcLtjgy3+3CgfTtDXXkfd24ysRNUpzmn7A=
+
+Name: cpw/mods/fml/repackage/com/nothome/delta/PatchException.class
+SHA-256-Digest: oJgLu5FR227tk4kPL/sWuXnmruViOIUQs/lRFTIVr7E=
+
+Name: net/minecraftforge/fluids/FluidRegistry$1.class
+SHA-256-Digest: JUy634VyAOlnDf/kJ0aUpgmUo+AzHP7ca5HrbYM3aeo=
+
+Name: net/minecraftforge/common/config/Property$Type.class
+SHA-256-Digest: Xty0ZmHTUET+jhZkeuna0Dljz+FUoIRXavQis5S5jaE=
+
+Name: assets/forge/lang/uk_UA.lang
+SHA-256-Digest: s/9ayPqrgVgxm2HMy62d6z6CdnLEapJqQFtRpPyNmZI=
+
+Name: assets/forge/lang/ja_JP.lang
+SHA-256-Digest: qfljgM+c0c9XYIAW8rvoIQ65XG6o/RCMJ2CmYARCiDU=
+
+Name: cpw/mods/fml/common/ModClassLoader.class
+SHA-256-Digest: mfiwL9lPs45gplSt+NYIELM5gXsLEGKKxt+KrWRMmgQ=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeMessage$Handsh
+ akeAck.class
+SHA-256-Digest: pO0pdmdRxQLVOuk6E1XAfc7sUzHistSaiB/0qyAlpJg=
+
+Name: net/minecraftforge/client/event/RenderLivingEvent$Specials$Post.
+ class
+SHA-256-Digest: 2GEA5Fu3sc4i/gqbsRp6pO5mg0cB6MgYKHpj3alTEYo=
+
+Name: net/minecraftforge/common/util/AsynchronousExecutor$CallBackProv
+ ider.class
+SHA-256-Digest: WvavV+WO4CnE1kxokkMGYB6u6LPt6wmLErpTxstH0ww=
+
+Name: cpw/mods/fml/common/Mod$CustomProperty.class
+SHA-256-Digest: V4tMOtszilDoZcNa8JDoTziawiarsKxGdiA9Hfwjxf8=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$CustomPacketEvent.cl
+ ass
+SHA-256-Digest: I3xkcqcbVDbZfDqU1YJ47Q1Aw4RaMFKIb6Jf0BTCdog=
+
+Name: cpw/mods/fml/common/asm/transformers/AccessTransformer$1.class
+SHA-256-Digest: /IfN75LBXRYAogohx1MgjFUEha4OFRwyLIf2Ue5CtHw=
+
+Name: net/minecraftforge/common/config/Configuration.class
+SHA-256-Digest: OIJQMbJ3k4Dv9S+qB6CE4bkh7il6h/HA6+dx2/unz0A=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$ButtonEntry.class
+SHA-256-Digest: dVuk5bzaqWk0L1ep75FNiKtNFFeb/4Cz+V3HeW9Ig80=
+
+Name: net/minecraftforge/event/entity/living/LivingSpawnEvent$SpecialS
+ pawn.class
+SHA-256-Digest: IvayrPrxTY9vcZSOlCwWlqT5ARqoB0Xs6zWYCOAb/Ao=
+
+Name: net/minecraftforge/event/entity/living/LivingHurtEvent.class
+SHA-256-Digest: 5wMIQOFJw68SyqykCdBVsuiFBsOK5pG1KDlst3s98VY=
+
+Name: cpw/mods/fml/common/network/NetworkHandshakeEstablished.class
+SHA-256-Digest: zx5/XIs+Q5t82nCjzJuITxzU39Bh9HPT94yCkjaGusY=
+
+Name: cpw/mods/fml/common/patcher/ClassPatchManager.class
+SHA-256-Digest: 8LNv8xWmHR6oO3VuhOVT3Zfy1R9TJmeOsRXv0ZMD/M8=
+
+Name: net/minecraftforge/event/entity/living/LivingEvent.class
+SHA-256-Digest: x8RF3UifDqJAr+/TUuVkaMMh+gEGQOFKQFmBdSxsDS4=
+
+Name: cpw/mods/fml/common/network/handshake/HandshakeMessageHandler.cl
+ ass
+SHA-256-Digest: hcJXRA99MDHcteRRIdkk/Ejwsi/1zQ6LmaP8Ctq5+ag=
+
+Name: cpw/mods/fml/common/DummyModContainer.class
+SHA-256-Digest: 2Dn1xIToInO2lDjTboqfju1T5PvOjUvZ97puZU4r62Y=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$StringEntry.class
+SHA-256-Digest: JcZwkLINeaBj/ef4/yfX2LMcMsu54exYw+4OhGExIm0=
+
+Name: net/minecraftforge/common/util/ForgeDirection.class
+SHA-256-Digest: NQRmtozlVaiL3meCLo1q5rIEAxlSKCUub3IZRBZ89+E=
+
+Name: net/minecraftforge/event/entity/player/ArrowNockEvent.class
+SHA-256-Digest: J6vAI0ID769gkaP45Q51mBOOZCpsjLM2LHwGeheiHcw=
+
+Name: net/minecraftforge/event/entity/minecart/MinecartCollisionEvent.
+ class
+SHA-256-Digest: gMwuKEZg6WN5I/2kMccb1nZct4SZraSJTsYMPjZNZLY=
+
+Name: assets/forge/lang/pt_BR.lang
+SHA-256-Digest: Y4gyjMvOBcWvr30bW67inFG7C+pfHb8xE8LDWGkdKgI=
+
+Name: cpw/mods/fml/common/eventhandler/IEventExceptionHandler.class
+SHA-256-Digest: PO4JCAXg8GTWarGr6Z0qnca3MgUXRYa/O5x6tfwM6rk=
+
+Name: net/minecraftforge/client/event/RenderGameOverlayEvent$Pre.class
+SHA-256-Digest: yH2SCodp4FhtIRvHfAeWDxQZ8ViATxExU3yCHdeRvhw=
+
+Name: cpw/mods/fml/common/StartupQuery$1.class
+SHA-256-Digest: 5L7cEyNpFbFGBGrS/g8HElMNXcV9EUyebGzeJFKHhQE=
+
+Name: cpw/mods/fml/client/GuiIngameModOptions.class
+SHA-256-Digest: tVq5NC4CagOQPXTrdYkf2pD8wIDYW4yFkS9gKmW6jrY=
+
+Name: cpw/mods/fml/client/config/GuiConfig.class
+SHA-256-Digest: nLrwGuamOMCFytcemB53+Uk5WkeE9K+YKfHIdPkQ9Cw=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget.cl
+ ass
+SHA-256-Digest: VQXw9spD5uQPi/wxj1wL4VUdBIBb4MzmMXL0zWcZjDU=
+
+Name: net/minecraftforge/event/entity/living/LivingFallEvent.class
+SHA-256-Digest: ebBUYEZKeIHL1m9cxgtI+8xr04tmuNDZ1SH+h2LoN94=
+
+Name: net/minecraftforge/fluids/FluidEvent$FluidDrainingEvent.class
+SHA-256-Digest: 1BlwQjTZ3fR3hj9k44PeteODsNPl56vUgRh+KtMtYKQ=
+
+Name: net/minecraftforge/event/terraingen/OreGenEvent.class
+SHA-256-Digest: 7dYlyoeZcaFfoMXa7mRXUR8hZvtnrjk9ExwoCqknSt8=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent.class
+SHA-256-Digest: glaKTL90m+x2AIs/rf+BdlBzONaUVIMVovrzqUzV+e4=
+
+Name: net/minecraftforge/common/BiomeDictionary$Type.class
+SHA-256-Digest: s6yxGMH8budn09uKf/ESDX8ouDdFmyQWuo7xUMXyBj4=
+
+Name: cpw/mods/fml/common/asm/transformers/ItemStackTransformer.class
+SHA-256-Digest: d/DofazWPxlBCRmu6nAzj6TGuXPzN6OUHvq0kqn3iXs=
+
+Name: cpw/mods/fml/common/SidedProxy.class
+SHA-256-Digest: rdH4tdwQwqUAV1eNaZW5aysCJINNInlbQxgDMnhzAAE=
+
+Name: ibxm/Module.class
+SHA-256-Digest: l4OZmQdXDCkz37gramcS45GWhmyAdprG/EfIUEISf2k=
+
+Name: net/minecraftforge/event/ForgeEventFactory.class
+SHA-256-Digest: 3e5Svcx43KTTCtXruqOArLxUGR+5J38HYNnLZChTPcY=
+
+Name: net/minecraftforge/fluids/FluidContainerRegistry.class
+SHA-256-Digest: v8218pM/ufMcr2UPg+wlaClRssY76DjvebPuhx8H/rE=
+
+Name: cpw/mods/fml/common/registry/IEntityAdditionalSpawnData.class
+SHA-256-Digest: ZoVOyYrX4aIhWNgVBri/qmaezjKfmuMzLD+e+xzZCL4=
+
+Name: net/minecraftforge/client/IRenderHandler.class
+SHA-256-Digest: R/VBzfOPp+YFZNgv0xWw6ommpO286HRdiUSSMrthmVg=
+
+Name: cpw/mods/fml/client/config/GuiEditArrayEntries$BooleanEntry.clas
+ s
+SHA-256-Digest: aBKdDmMZ8HHm9ZNksaiHXU+PiJi59m5G5GvT3VzyXZc=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$PlayerLoggedInEvent.cl
+ ass
+SHA-256-Digest: DL1PLAejVMFR2W+CMIg/bIHaGM+zPELy7uDfiEdla8s=
+
+Name: net/minecraftforge/event/world/ExplosionEvent$Start.class
+SHA-256-Digest: NqTkMi8pvzqPlYlwJUsJN6hXhDjQVrIuCGRaVGhgq8c=
+
+Name: net/minecraftforge/common/UsernameCache.class
+SHA-256-Digest: OvcKnHnNxxtMVskQt+eqsCyqdxRjvl95R77ARSk5keA=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$SaveToFile.cl
+ ass
+SHA-256-Digest: pwAXmdZrJVoNmvDcRXnnOLQvvEOUqO1V9jFTOcmkGiI=
+
+Name: net/minecraftforge/client/event/RenderPlayerEvent$SetArmorModel.
+ class
+SHA-256-Digest: xYwQ/Al1YO52WuO4zLEwDJtrIquVwHU9XqgnFVXLF9Q=
+
+Name: net/minecraftforge/common/ForgeHooks.class
+SHA-256-Digest: W9jwh9truOe/hNPRoZPVSw9Po1i5Gim3614f6qfieRo=
+
+Name: net/minecraftforge/client/event/sound/PlayBackgroundMusicEvent.c
+ lass
+SHA-256-Digest: CwZYXiWcfkYc/IZPLPF62s0yuQl9RnMPhDCN/gYk+Ak=
+
+Name: cpw/mods/fml/common/eventhandler/Event$HasResult.class
+SHA-256-Digest: NXZ+OP/VFErnNUO+NE6N14bWUUeVSN5N+gwB1ISfKhE=
+
+Name: net/minecraftforge/event/terraingen/BiomeEvent$GetFoliageColor.c
+ lass
+SHA-256-Digest: 7EeQozt5A7XABuQyIADFCzx9+mK2Xgmfv/bww/ePm58=
+
+Name: cpw/mods/fml/common/toposort/TopologicalSort$DirectedGraph$1.cla
+ ss
+SHA-256-Digest: E2vrF3vcXiFOBO/WBBAf1lOGgLoIP83m/ZOfQNohLpQ=
+
+Name: net/minecraftforge/event/world/NoteBlockEvent$Instrument.class
+SHA-256-Digest: 8kQIPJr2khjGivZHkmHU0gVRYUSWLCW4uH5BT4Q6FuY=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$2.
+ class
+SHA-256-Digest: hMvKNcsqHLmwpw6ZeiRqaOPje62kUhFIY3gLSgI/Tyw=
+
+Name: net/minecraftforge/oredict/RecipeSorter$Category.class
+SHA-256-Digest: UCNjqd852hI1dgG08HkqBqfxSkrQzHwe6AvfjwpPIRU=
+
+Name: cpw/mods/fml/common/event/FMLInitializationEvent.class
+SHA-256-Digest: P/jpyiXrFHGDV5YWlza3aIJ/ja2OVQwdOEkioNbE668=
+
+Name: cpw/mods/fml/relauncher/ReflectionHelper$UnableToFindClassExcept
+ ion.class
+SHA-256-Digest: SfjvBLHJetLC+arSkaYYq+DtlHwn97bRRec/eArDIhU=
+
+Name: cpw/mods/fml/common/gameevent/TickEvent$ServerTickEvent.class
+SHA-256-Digest: DI6pJrEvLIkeynlDWnZo8c+xEIm5jGTi09j/1odg19E=
+
+Name: cpw/mods/fml/common/MetadataCollection$ArtifactVersionAdapter.cl
+ ass
+SHA-256-Digest: gpgDgT8m2LELlDD+NsOR1sVFfJU538l61itKGUpagOw=
+
+Name: cpw/mods/fml/common/IWorldGenerator.class
+SHA-256-Digest: aFGXp+innsp6MplaRHDdpvi+4cbeVw1xlJlPgNQDeGA=
+
+Name: net/minecraftforge/client/event/RenderItemInFrameEvent.class
+SHA-256-Digest: LeRiRlBlCWz2bm8UsaAUmDb4zIrni/SeDiSphxrUUoI=
+
+Name: cpw/mods/fml/common/network/handshake/ChannelRegistrationHandler
+ .class
+SHA-256-Digest: Zc234L0RZtRc31gKEJ0cW7MKI6K0K/CUoFvx4lSxaCc=
+
+Name: assets/forge/lang/ar_SA.lang
+SHA-256-Digest: slVwELGbag89Bg+peq/V10pfnddmbv1L6AzRGgKUYao=
+
+Name: cpw/mods/fml/common/gameevent/InputEvent$MouseInputEvent.class
+SHA-256-Digest: BeVC9Pehqca52Te6tUmZHCoRmMJmaqpne1vUvoJtLMc=
+
+Name: net/minecraftforge/client/event/sound/SoundSetupEvent.class
+SHA-256-Digest: Si2V4QwUys8rNKT/ar2afxPH5QufngAJ5SRscVdCwrc=
+
+Name: assets/forge/lang/ca_ES.lang
+SHA-256-Digest: OiYuAPEFm+cay+ZLvBcV4kR5d2M76UQ63908YUn+Tq8=
+
+Name: cpw/mods/fml/common/eventhandler/EventBus.class
+SHA-256-Digest: G3vkm0rWNMoXhQ91UUa5OE6TPEIb+Z8QdMKkl6vXb6g=
+
+Name: cpw/mods/fml/common/network/handshake/NetworkDispatcher$VanillaT
+ imeoutWaiter.class
+SHA-256-Digest: JgQ6QQUxE/+QUrSXDJ6JOTO06VtlO9kiPkM1dOBFwiY=
+
+Name: cpw/mods/fml/client/config/GuiCheckBox.class
+SHA-256-Digest: 8HBNXZiuuAvjB9NasVfj5GlocQxbtIc+zIZthPWZEVY=
+
+Name: cpw/mods/fml/common/network/FMLEventChannel$EventFactory$2.class
+SHA-256-Digest: W0EyQ4adnpAXY49COv3OtfXiSsVenSaC6uy5cshT7/4=
+
+Name: assets/fml/lang/en_US.lang
+SHA-256-Digest: rAED3OtWECm2GGO4TDTkoMWa8JJW+8P1VKCVln6Y488=
+
+Name: net/minecraftforge/client/event/sound/PlaySoundSourceEvent.class
+SHA-256-Digest: N1NGdPCybQ21Ep+lhLj3pO7w5PRdI4Dmax82Y5D3Yyg=
+
+Name: net/minecraftforge/client/event/sound/SoundEvent$SoundSourceEven
+ t.class
+SHA-256-Digest: Hd14u0w9X1BbAAOGGsAAOhhqKfDApANiCymkt9vU94A=
+
+Name: cpw/mods/fml/common/asm/transformers/AccessTransformer$Modifier.
+ class
+SHA-256-Digest: vBiyHrTF/1aNhVogfxvMys/fk3Q0qiq0HdOiCIB4MpY=
+
+Name: cpw/mods/fml/common/network/handshake/NetworkDispatcher$Connecti
+ onType.class
+SHA-256-Digest: rj+U2RnfUG3P1k9s/nK8bhZXglICM/csAP2RaYix5Ak=
+
+Name: cpw/mods/fml/common/ModContainerFactory.class
+SHA-256-Digest: WMK7xpeoWnZEbGjvKO5RnMFBbDNJnqDr+vteH+6Iv+o=
+
+Name: cpw/mods/fml/common/network/FMLNetworkEvent$ServerConnectionFrom
+ ClientEvent.class
+SHA-256-Digest: qgcptpJWoAgwq3CS/0b34wXuoC8D8ya5zgTUhOTppjw=
+
+Name: cpw/mods/fml/common/ClassNameUtils.class
+SHA-256-Digest: Y1B2/sgOYWMwaDBDbhk1LObwORG7K7221QsAG9IEIIU=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent.class
+SHA-256-Digest: xNiGgboSBd6a7BmkkSdc67QSz6f3mjPvB//7SILvkio=
+
+Name: cpw/mods/fml/common/FMLContainer.class
+SHA-256-Digest: 4Um/IDh/EswKCG0pZjkxlx56zZLNkCJHTO+fmkmWNA4=
+
+Name: cpw/mods/fml/client/SplashProgress$2.class
+SHA-256-Digest: JEe2M+myP9KxAVOee5O2idOB0WZxNbpkwHgNx6SdqPc=
+
+Name: net/minecraftforge/event/brewing/PotionBrewEvent.class
+SHA-256-Digest: 3SDKmd0cBDRsTIc6YWiCIUi/jrSvdQHbkg9nAvgKu90=
+
+Name: cpw/mods/fml/client/IModGuiFactory$RuntimeOptionGuiHandler.class
+SHA-256-Digest: NDX9RnRqnc3vK2IWHdIODuBGC8HWOl1zYOJauGOy7cg=
+
+Name: cpw/mods/fml/client/config/GuiUnicodeGlyphButton.class
+SHA-256-Digest: BycjTO0bY+4GWLO0IzTTWeRUm4VWlhc/QbgTMwxeqrw=
+
+Name: net/minecraftforge/common/ForgeInternalHandler.class
+SHA-256-Digest: KE4eCKUa/NM105qNnGatqr06aggxe2J52N7wV7NASnk=
+
+Name: net/minecraftforge/client/event/EntityViewRenderEvent.class
+SHA-256-Digest: xmC1qyy14nX19lpyAefkZIc1sFVy/7dbg0LrSEw0umk=
+
+Name: cpw/mods/fml/client/config/GuiSelectString.class
+SHA-256-Digest: BGSpqQM23x+ocgOLVNhxcT5CwJ3pVI6exOr2KPTOgEM=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent$ItemCraftedEvent.class
+SHA-256-Digest: cJiGMe6ty5XdP6cGHVOEFXv888bXtT6HJzQoo00viS0=
+
+Name: net/minecraftforge/event/entity/player/EntityItemPickupEvent.cla
+ ss
+SHA-256-Digest: JY/IEab7wH+F08IZDeSyVj3ylcUlVG1Gwqyu4Dt4MTU=
+
+Name: net/minecraftforge/client/event/GuiOpenEvent.class
+SHA-256-Digest: mtGs8bG8oGs4IECrdscsfzHE4e7CRed1B6d+BnqGIJ0=
+
+Name: ibxm/Player.class
+SHA-256-Digest: CbkhpTCnngRQQQ+ejs6S9oRX9fpF5wT18TopOLVfHIc=
+
+Name: net/minecraftforge/classloading/FluidIdTransformer.class
+SHA-256-Digest: zaHof3Pht2iGAH04OUc9w6lUS5pp1boJzP2tIrmk0Bc=
+
+Name: net/minecraftforge/fluids/IFluidHandler.class
+SHA-256-Digest: 1/UdW7fa+4pGVkUSy/2AEnjp3UAz0FewhfL2HqxJvLc=
+
+Name: cpw/mods/fml/common/network/internal/FMLMessage$EntityAdjustMess
+ age.class
+SHA-256-Digest: KmcvhL5E6dVQAwPyMAw3WjQV8GXfy3O9H74Q6HoD6BI=
+
+Name: net/minecraftforge/client/event/RenderLivingEvent.class
+SHA-256-Digest: NcwR4l7V2/SizerX8DW14lTna1A+B/klXD7GetN9XrI=
+
+Name: net/minecraftforge/event/entity/item/ItemEvent.class
+SHA-256-Digest: IaVT55/mDROqV79c7t4xZRMGVq6kmTKQ+kchwZdv5yQ=
+
+Name: assets/forge/lang/sv_SE.lang
+SHA-256-Digest: +J7GcfC03dxrPqOCOlCYfsnLnSmBfA+X2v7yg3Si4vk=
+
+Name: net/minecraftforge/fluids/FluidTankInfo.class
+SHA-256-Digest: 0CSycBVUwhLjCNMRj6LNOqaVBdv14Awfr2cXWjjWqFE=
+
+Name: cpw/mods/fml/common/discovery/asm/ModMethodVisitor.class
+SHA-256-Digest: 8txZTkF0yfCT4Iqrh/uZnAxOCS/QPB4wJzx/IxPB8rc=
+
+Name: cpw/mods/fml/common/discovery/DirectoryDiscoverer$1.class
+SHA-256-Digest: Ac+yhh9CKtXJW+uUJsGbMU96uI80nUq/9a2bbX0JAro=
+
+Name: cpw/mods/fml/common/IFMLSidedHandler.class
+SHA-256-Digest: 12JY1E2d1k/I+lS0ZjTdbAMF1CujJxCpor6jhjV9AU4=
+
+Name: cpw/mods/fml/client/GuiSortingProblem.class
+SHA-256-Digest: Q7LNZHab14n9wFFRK66peZfyCBBQ9lbeFsXofjOT30M=
+
+Name: net/minecraftforge/event/entity/living/LivingSpawnEvent$AllowDes
+ pawn.class
+SHA-256-Digest: 5hpVYt1oRPfGXZFKnx6KlhmtBndJs5sJSD54gwLOqmU=
+
+Name: net/minecraftforge/event/entity/EntityStruckByLightningEvent.cla
+ ss
+SHA-256-Digest: tUxnKQbgRaVocikz7c0yna6FM84vUQ9zXFBG0M5XSbU=
+
+Name: net/minecraftforge/server/command/ForgeCommand.class
+SHA-256-Digest: oWNlNwfOPyqN8S/FIRG9PU5WwkiEF9TQxIQM/+7pWNY=
+
+Name: net/minecraftforge/event/entity/player/AnvilRepairEvent.class
+SHA-256-Digest: Bd6vtE04oRyFPUswWct3hgOsFJ5Ihje2c3W+j6Vz6UY=
+
+Name: net/minecraftforge/client/event/RenderWorldEvent$Pre.class
+SHA-256-Digest: 0QDWaLS4XxzYYea1RJ3sEQof87vRhdDElZ2UEWt+Qa0=
+
+Name: net/minecraftforge/common/WorldSpecificSaveHandler.class
+SHA-256-Digest: ymrBk0iIPUbrZuM4k6A23LDqNnCrZ88f9N/jNf3ZJFQ=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$InitGuiEvent$Post
+ .class
+SHA-256-Digest: 6NSMXbLrHlSr0hDg56p3uudy0Hsw5tT1gNaxI9S5kmk=
+
+Name: cpw/mods/fml/client/config/GuiEditArrayEntries$StringEntry.class
+SHA-256-Digest: kARrXMADNj0WX6whrggvgUehV19L2ruZWr+UEHJNBl8=
+
+Name: net/minecraftforge/event/terraingen/PopulateChunkEvent.class
+SHA-256-Digest: zF7/6HTqJ2pwjY/t9bbxKByHAceWn/7VKKfivMkR0rM=
+
+Name: net/minecraftforge/common/util/FakePlayerFactory.class
+SHA-256-Digest: rdsENj8kYjHmvXB6Tr6dzOSut+50JoYeIzEaygWYMgM=
+
+Name: net/minecraftforge/event/entity/player/PlayerPickupXpEvent.class
+SHA-256-Digest: VULHrT6cogRtoVdvUxc2KtIy0Kc5T+SqMzRfMmy7D20=
+
+Name: net/minecraftforge/event/entity/PlaySoundAtEntityEvent.class
+SHA-256-Digest: 0hbf72JLZNfcG+oCATwrQEBSr61D8IJpg0pN5w/VQZ8=
+
+Name: net/minecraftforge/client/event/FOVUpdateEvent.class
+SHA-256-Digest: YB7YNBAqAJ7zu8Qe1yfFwN8xOSa1/VQaIammZEqJ19o=
+
+Name: net/minecraftforge/client/IItemRenderer$ItemRendererHelper.class
+SHA-256-Digest: PHB60b+gGq41eTUIxzWXJdB1laF8STiTMTBR+Gt1aXo=
+
+Name: cpw/mods/fml/common/functions/CollectionWrapperFactory.class
+SHA-256-Digest: KeOnjlHRNK9cJOUxQZWGALtvrT+x9N3ZuCPn3+yvipo=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState$3.
+ class
+SHA-256-Digest: ES9J/40D6oolQBwxh+UEAs4JcrNilDwkJbMXz31MZWY=
+
+Name: cpw/mods/fml/common/registry/ItemStackHolderInjector.class
+SHA-256-Digest: 9Rb3BfGDBCkn6Gm+K0m7ZlLz0C9qpCqZgGiumHT+vyo=
+
+Name: cpw/mods/fml/common/Loader$ModIdComparator.class
+SHA-256-Digest: zyVscN82Q48/ILNo+eoCbS6ts8nMAPc0AAXPQcLXx2k=
+
+Name: net/minecraftforge/event/entity/living/LivingSpawnEvent.class
+SHA-256-Digest: iIFOWktdfuSlom5lJrBkmRldUUiWrtFj5KI874B5Zww=
+
+Name: assets/forge/lang/pt_PT.lang
+SHA-256-Digest: pkdstJyxqhPr2TKnkULnptohhhbD/QvPZuLr+cly/D8=
+
+Name: net/minecraftforge/common/BiomeDictionary.class
+SHA-256-Digest: KqylnStMFG9OeAnbwvdNnExM7ufnvnBqdY6jItRJMHU=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeMessage$ModIdD
+ ata.class
+SHA-256-Digest: lKjqKAQ7Sg4hsCgUY+mVt2GhUJH4eImmcx90cmilAd0=
+
+Name: net/minecraftforge/client/event/sound/PlayStreamingEvent.class
+SHA-256-Digest: v78dnnNhjTWCnv0BJwtGRlckPIktCqlkC+VBxrpSxLM=
+
+Name: net/minecraftforge/event/entity/player/PlayerEvent$BreakSpeed.cl
+ ass
+SHA-256-Digest: 9NaN6G7dKyfaI2PgSsBXfy+cZ3Jke3CGR/nteL84SUA=
+
+Name: cpw/mods/fml/common/network/internal/HandshakeCompletionHandler.
+ class
+SHA-256-Digest: YU2ZzRf+e4HmVwsJFcrS28mSPcmQTZ5wZO19O+gWDyU=
+
+Name: net/minecraftforge/event/entity/item/ItemExpireEvent.class
+SHA-256-Digest: scN8bitCUe+ZtleCPp5aE1kuiP5AtW5oaOsoPVsJ0eI=
+
+Name: cpw/mods/fml/common/network/FMLEmbeddedChannel.class
+SHA-256-Digest: NOazAUEKeM69RZZSWk3zlWLVhkdUeAnauKegV0NidsE=
+
+Name: net/minecraftforge/client/event/RenderGameOverlayEvent$Chat.clas
+ s
+SHA-256-Digest: cgsnqkDhEmSrSi8A/Y+d8xm6a4bu2vEDAgqWtRIJjNs=
+
+Name: cpw/mods/fml/common/network/simpleimpl/IMessage.class
+SHA-256-Digest: Y6OzZUSBp/3fktFzNNehzphIVP/RiVS4Inz25BJcnOc=
+
+Name: cpw/mods/fml/relauncher/CoreModManager$FMLPluginWrapper.class
+SHA-256-Digest: gvurgNMPxUjmi0zxMIzzWPm0PcUM/DyZ4vuvhRRubKU=
+
+Name: cpw/mods/fml/common/network/FMLOutboundHandler$OutboundTarget$2.
+ class
+SHA-256-Digest: 1qvSSLEBQ+YqM6hpilZJtkPWTngaHTMSx1im8ZSbjBI=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$DrawScreenEvent$P
+ re.class
+SHA-256-Digest: Se9ECN20XR6PsBUKZURSUGMaH4zLFXdjdEctFcbU90k=
+
+Name: cpw/mods/fml/client/config/GuiEditArray.class
+SHA-256-Digest: C6/tpcr9jurDHVzO8xppjVDGVuUUuhBmjlSRGNXTwwg=
+
+Name: cpw/mods/fml/relauncher/IFMLLoadingPlugin$MCVersion.class
+SHA-256-Digest: FWm7maBgOWZs6Ma4kL7QXv2hdgObB7tCYq8oS7DfAV0=
+
+Name: net/minecraftforge/client/event/RenderPlayerEvent$Specials$Pre.c
+ lass
+SHA-256-Digest: 5Lv2czaEu1lxTDYGsS0kwLvG6yqmNq4NUBXOTZjmJXY=
+
+Name: cpw/mods/fml/relauncher/FMLSecurityManager.class
+SHA-256-Digest: TiKStnufWMRu95aHDe6Ya5w4Y2XmQhuv6bjDPH/7/Wc=
+
+Name: cpw/mods/fml/client/config/GuiConfigEntries$ChatColorEntry.class
+SHA-256-Digest: OEzLSa/+qF9vaGiHuEWvqD1n2+ktUKNs4i6r7pW7d1I=
+
+Name: cpw/mods/fml/relauncher/FileListHelper$CaseInsensitiveFileCompar
+ ator.class
+SHA-256-Digest: Z0a7eoaq1Ri484z6Gg9n13YJA16a12RiIwE1Gm7Fw5I=
+
+Name: cpw/mods/fml/relauncher/FMLLaunchHandler.class
+SHA-256-Digest: dJ5GqS4zxtuLzXpJ6SrEdljX0HvCMwsV4CW+hk/yHoA=
+
+Name: assets/forge/lang/cs_CZ.lang
+SHA-256-Digest: Q9KotB4um+CokGcpMqqQ9otMvttJLI8v6tu67xRk3c8=
+
+Name: cpw/mods/fml/client/FMLConfigGuiFactory.class
+SHA-256-Digest: nl2ZNJjRn+IQcmwEOBwdQMJaDRV2YoGWKNp5qpM8AcU=
+
+Name: net/minecraftforge/common/DungeonHooks$DungeonMob.class
+SHA-256-Digest: txIvuWOZrhpKygZ23K6enAwcvdPvEdMvwKogbbbQDHc=
+
+Name: cpw/mods/fml/common/versioning/ComparableVersion$IntegerItem.cla
+ ss
+SHA-256-Digest: 2PaJjBCpDXeev7VpkqdgR6rjYuRX72MQuz7ZI4aksh0=
+
+Name: net/minecraftforge/client/event/GuiScreenEvent$ActionPerformedEv
+ ent$Pre.class
+SHA-256-Digest: 1a5U6rLmCP4ORAwlIy/vQHVNRYhS8ytzLFzZHOFW6/E=
+
+Name: cpw/mods/fml/common/network/handshake/FMLHandshakeClientState.cl
+ ass
+SHA-256-Digest: njlrJx/mpLUove20J1+ir5g/OUpvbtF486ayEYWPAXA=
+
+Name: cpw/mods/fml/relauncher/IFMLLoadingPlugin$DependsOn.class
+SHA-256-Digest: /YkV9Oro9cO/3JYE4nvppPSoEn0qi2sH0BkUmGg2We0=
+
+Name: cpw/mods/fml/common/network/internal/NetworkModHolder$1.class
+SHA-256-Digest: N1Um3vuHA84PBF6ZuIj2X4vTld2Te13sq3FS8YwdP+o=
+
+Name: net/minecraftforge/event/terraingen/DecorateBiomeEvent$Pre.class
+SHA-256-Digest: p9Cuieql7gL2SwOAdwXNwMhMRAsH4txvRYECIQrG2cg=
+
+Name: cpw/mods/fml/common/WorldAccessContainer.class
+SHA-256-Digest: MLKbTHpMdxB7xefrBn9Hcem2CZTYCckfXDDW7AYwW5A=
+
+Name: cpw/mods/fml/common/gameevent/PlayerEvent.class
+SHA-256-Digest: tsuYVBL/ubNpzoDHVJXIs5PVF6F3UNg8I6F+LcgMG5w=
+
+Name: net/minecraftforge/client/gui/ForgeGuiFactory.class
+SHA-256-Digest: hbaKfx2129E+/6/1OXfINmHCUwsTHCFPdwsmZYcXCKA=
+
+Name: cpw/mods/fml/common/network/FMLIndexedMessageToMessageCodec.clas
+ s
+SHA-256-Digest: mUaeiq3B0ECFmB52a+q8tja/jp8svYAT6zp2yzSbetk=
+
+Name: cpw/mods/fml/common/event/FMLModIdMappingEvent$ModRemapping.clas
+ s
+SHA-256-Digest: QafDL9bfHD7AcO/sitIicQLOF0jIyVIdJSP8Oodp3CI=
+
+Name: cpw/mods/fml/relauncher/ReflectionHelper$UnableToAccessFieldExce
+ ption.class
+SHA-256-Digest: H62SIVE+toFJaEC4u+poBwwGOSC3U+zFX/ajyJvFr5g=
+
+Name: cpw/mods/fml/common/FMLModContainer$1.class
+SHA-256-Digest: nLi8Fowt5BalGZe2Zqmaw/D5n7X3t1ZY4QZ1CkV9Muw=
+
+Name: cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper.clas
+ s
+SHA-256-Digest: T19LSWPgl9b9fIS5ME8iZM5f2VrAJEcicnVbBZdmPd8=
+
+Name: cpw/mods/fml/common/toposort/ModSortingException.class
+SHA-256-Digest: QCEXv/888x+cdym18+1AO4V/J/J6fyRx8hqtroiX2Zc=
+
+Name: net/minecraftforge/client/model/obj/GroupObject.class
+SHA-256-Digest: lYffcUyfBIgLpSPDZEA5XJyr+JzWHi2MJtYyzOoQ8TI=
+
+Name: assets/fml/textures/gui/forge.gif
+SHA-256-Digest: l5NYknFoYM/Qfa5+7hLiN32PTigrKGdIQvIn3ABhAog=
+
+Name: net/minecraftforge/common/network/ForgeMessage$DimensionRegister
+ Message.class
+SHA-256-Digest: XAnyzsOxyoejBmmjpucW3c4EQZoISK//3SbjaNn6bv0=
+
+Name: net/minecraftforge/client/event/sound/PlaySoundEvent.class
+SHA-256-Digest: hFuLjmMti3rxzHzea1BZejFMxEuvVWVzH3pmfLQY6xw=
+
+Name: cpw/mods/fml/client/config/GuiEditArrayEntries$IntegerEntry.clas
+ s
+SHA-256-Digest: 6cVHUIO7oI4lxsf+eyZ06JxmDi9sL53RnFA+43mCjNg=
+

@@ -1,0 +1,7 @@
+builtins_platform=NATIVE
+unique_name=io.ktor\:ktor-client-core_posixMain
+compiler_version=1.9.10
+abi_version=1.8.0
+short_name=ktor-client-core_posixMain
+native_targets=
+metadata_version=1.4.1

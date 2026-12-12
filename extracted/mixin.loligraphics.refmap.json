@@ -1,0 +1,20 @@
+{
+  "mappings": {
+    "loliland/graphics/asm/mixin/MixinMinecraft": {
+      "startGame": "Lnet/minecraft/client/Minecraft;func_71384_a()V"
+    },
+    "loliland/graphics/asm/mixin/MixinOpenGlHelper": {
+      "initializeTextures": "Lnet/minecraft/client/renderer/OpenGlHelper;func_77474_a()V"
+    }
+  },
+  "data": {
+    "searge": {
+      "loliland/graphics/asm/mixin/MixinMinecraft": {
+        "startGame": "Lnet/minecraft/client/Minecraft;func_71384_a()V"
+      },
+      "loliland/graphics/asm/mixin/MixinOpenGlHelper": {
+        "initializeTextures": "Lnet/minecraft/client/renderer/OpenGlHelper;func_77474_a()V"
+      }
+    }
+  }
+}

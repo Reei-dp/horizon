@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.4.0" name="org.eclipse.m2e.core.internal.MvnProtocolHandlerService" deactivate="shutdown" init="2">
+  <property name="url.handler.protocol" type="String" value="mvn"/>
+  <service>
+    <provide interface="org.osgi.service.url.URLStreamHandlerService"/>
+  </service>
+  <reference name="$000" interface="org.eclipse.m2e.core.embedder.IMaven" parameter="0"/>
+  <implementation class="org.eclipse.m2e.core.internal.MvnProtocolHandlerService"/>
+</scr:component>

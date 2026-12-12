@@ -1,0 +1,24 @@
+//
+// This file is auto-generated. Please don't modify it!
+//
+package org.opencv.saliency;
+
+import org.opencv.saliency.Saliency;
+
+// C++: class MotionSaliency
+/**
+ * *******************************<b> Motion Saliency Base Class </b>*********************************
+ */
+public class MotionSaliency extends Saliency {
+
+    protected MotionSaliency(long addr) { super(addr); }
+
+    // internal usage only
+    public static MotionSaliency __fromPtr__(long addr) { return new MotionSaliency(addr); }
+
+
+
+    // native support for java finalize() or cleaner
+    private static native void delete(long nativeObj);
+
+}

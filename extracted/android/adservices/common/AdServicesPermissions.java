@@ -1,0 +1,52 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+
+package android.adservices.common;
+
+
+/** Permissions used by the AdServices APIs. */
+
+@SuppressWarnings({"unchecked", "deprecation", "all"})
+public class AdServicesPermissions {
+
+AdServicesPermissions() { throw new RuntimeException("Stub!"); }
+
+/** This permission needs to be declared by the caller of Advertising ID APIs. */
+
+public static final java.lang.String ACCESS_ADSERVICES_AD_ID = "android.permission.ACCESS_ADSERVICES_AD_ID";
+
+/** This permission needs to be declared by the caller of Protected Signals APIs. */
+
+public static final java.lang.String ACCESS_ADSERVICES_AD_SELECTION = "android.permission.ACCESS_ADSERVICES_AD_SELECTION";
+
+/** This permission needs to be declared by the caller of Attribution APIs. */
+
+public static final java.lang.String ACCESS_ADSERVICES_ATTRIBUTION = "android.permission.ACCESS_ADSERVICES_ATTRIBUTION";
+
+/** This permission needs to be declared by the caller of Custom Audiences APIs. */
+
+public static final java.lang.String ACCESS_ADSERVICES_CUSTOM_AUDIENCE = "android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE";
+
+/** This permission needs to be declared by the caller of Protected Signals APIs. */
+
+public static final java.lang.String ACCESS_ADSERVICES_PROTECTED_SIGNALS = "android.permission.ACCESS_ADSERVICES_PROTECTED_SIGNALS";
+
+/** This permission needs to be declared by the caller of Topics APIs. */
+
+public static final java.lang.String ACCESS_ADSERVICES_TOPICS = "android.permission.ACCESS_ADSERVICES_TOPICS";
+}
+

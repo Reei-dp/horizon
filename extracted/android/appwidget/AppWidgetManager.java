@@ -1,0 +1,136 @@
+/*
+ * Copyright (C) 2006 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+
+package android.appwidget;
+
+@SuppressWarnings({"unchecked", "deprecation", "all"})
+public class AppWidgetManager {
+
+AppWidgetManager() { throw new RuntimeException("Stub!"); }
+
+public boolean bindAppWidgetIdIfAllowed(int appWidgetId, android.content.ComponentName provider) { throw new RuntimeException("Stub!"); }
+
+public boolean bindAppWidgetIdIfAllowed(int appWidgetId, android.content.ComponentName provider, android.os.Bundle options) { throw new RuntimeException("Stub!"); }
+
+public boolean bindAppWidgetIdIfAllowed(int appWidgetId, android.os.UserHandle user, android.content.ComponentName provider, android.os.Bundle options) { throw new RuntimeException("Stub!"); }
+
+public int[] getAppWidgetIds(android.content.ComponentName provider) { throw new RuntimeException("Stub!"); }
+
+public android.appwidget.AppWidgetProviderInfo getAppWidgetInfo(int appWidgetId) { throw new RuntimeException("Stub!"); }
+
+public android.os.Bundle getAppWidgetOptions(int appWidgetId) { throw new RuntimeException("Stub!"); }
+
+public java.util.List<android.appwidget.AppWidgetProviderInfo> getInstalledProviders() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.NonNull
+public java.util.List<android.appwidget.AppWidgetProviderInfo> getInstalledProvidersForPackage(@android.annotation.NonNull java.lang.String packageName, @android.annotation.Nullable android.os.UserHandle profile) { throw new RuntimeException("Stub!"); }
+
+@android.annotation.NonNull
+public java.util.List<android.appwidget.AppWidgetProviderInfo> getInstalledProvidersForProfile(@android.annotation.Nullable android.os.UserHandle profile) { throw new RuntimeException("Stub!"); }
+
+public static android.appwidget.AppWidgetManager getInstance(android.content.Context context) { throw new RuntimeException("Stub!"); }
+
+@android.annotation.Nullable
+public android.widget.RemoteViews getWidgetPreview(@android.annotation.NonNull android.content.ComponentName provider, @android.annotation.Nullable android.os.UserHandle profile, int widgetCategory) { throw new RuntimeException("Stub!"); }
+
+public boolean isRequestPinAppWidgetSupported() { throw new RuntimeException("Stub!"); }
+
+@Deprecated
+public void notifyAppWidgetViewDataChanged(int appWidgetId, int viewId) { throw new RuntimeException("Stub!"); }
+
+@Deprecated
+public void notifyAppWidgetViewDataChanged(int[] appWidgetIds, int viewId) { throw new RuntimeException("Stub!"); }
+
+public void partiallyUpdateAppWidget(int appWidgetId, android.widget.RemoteViews views) { throw new RuntimeException("Stub!"); }
+
+public void partiallyUpdateAppWidget(int[] appWidgetIds, android.widget.RemoteViews views) { throw new RuntimeException("Stub!"); }
+
+public void removeWidgetPreview(@android.annotation.NonNull android.content.ComponentName provider, int widgetCategories) { throw new RuntimeException("Stub!"); }
+
+public boolean requestPinAppWidget(@android.annotation.NonNull android.content.ComponentName provider, @android.annotation.Nullable android.os.Bundle extras, @android.annotation.Nullable android.app.PendingIntent successCallback) { throw new RuntimeException("Stub!"); }
+
+public boolean setWidgetPreview(@android.annotation.NonNull android.content.ComponentName provider, int widgetCategories, @android.annotation.NonNull android.widget.RemoteViews preview) { throw new RuntimeException("Stub!"); }
+
+public void updateAppWidget(android.content.ComponentName provider, android.widget.RemoteViews views) { throw new RuntimeException("Stub!"); }
+
+public void updateAppWidget(int appWidgetId, android.widget.RemoteViews views) { throw new RuntimeException("Stub!"); }
+
+public void updateAppWidget(int[] appWidgetIds, android.widget.RemoteViews views) { throw new RuntimeException("Stub!"); }
+
+public void updateAppWidgetOptions(int appWidgetId, android.os.Bundle options) { throw new RuntimeException("Stub!"); }
+
+public void updateAppWidgetProviderInfo(android.content.ComponentName provider, @android.annotation.Nullable java.lang.String metaDataKey) { throw new RuntimeException("Stub!"); }
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.ACTIVITY_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_BIND = "android.appwidget.action.APPWIDGET_BIND";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.ACTIVITY_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_CONFIGURE = "android.appwidget.action.APPWIDGET_CONFIGURE";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_DELETED = "android.appwidget.action.APPWIDGET_DELETED";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_DISABLED = "android.appwidget.action.APPWIDGET_DISABLED";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_ENABLED = "android.appwidget.action.APPWIDGET_ENABLED";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_HOST_RESTORED = "android.appwidget.action.APPWIDGET_HOST_RESTORED";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_OPTIONS_CHANGED = "android.appwidget.action.APPWIDGET_UPDATE_OPTIONS";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.ACTIVITY_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_PICK = "android.appwidget.action.APPWIDGET_PICK";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_RESTORED = "android.appwidget.action.APPWIDGET_RESTORED";
+
+@android.annotation.SdkConstant(android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION) public static final java.lang.String ACTION_APPWIDGET_UPDATE = "android.appwidget.action.APPWIDGET_UPDATE";
+
+public static final java.lang.String EXTRA_APPWIDGET_ID = "appWidgetId";
+
+public static final java.lang.String EXTRA_APPWIDGET_IDS = "appWidgetIds";
+
+public static final java.lang.String EXTRA_APPWIDGET_OLD_IDS = "appWidgetOldIds";
+
+public static final java.lang.String EXTRA_APPWIDGET_OPTIONS = "appWidgetOptions";
+
+public static final java.lang.String EXTRA_APPWIDGET_PREVIEW = "appWidgetPreview";
+
+public static final java.lang.String EXTRA_APPWIDGET_PROVIDER = "appWidgetProvider";
+
+public static final java.lang.String EXTRA_APPWIDGET_PROVIDER_PROFILE = "appWidgetProviderProfile";
+
+public static final java.lang.String EXTRA_CUSTOM_EXTRAS = "customExtras";
+
+public static final java.lang.String EXTRA_CUSTOM_INFO = "customInfo";
+
+public static final java.lang.String EXTRA_HOST_ID = "hostId";
+
+public static final int INVALID_APPWIDGET_ID = 0; // 0x0
+
+public static final java.lang.String META_DATA_APPWIDGET_PROVIDER = "android.appwidget.provider";
+
+public static final java.lang.String OPTION_APPWIDGET_HOST_CATEGORY = "appWidgetCategory";
+
+public static final java.lang.String OPTION_APPWIDGET_MAX_HEIGHT = "appWidgetMaxHeight";
+
+public static final java.lang.String OPTION_APPWIDGET_MAX_WIDTH = "appWidgetMaxWidth";
+
+public static final java.lang.String OPTION_APPWIDGET_MIN_HEIGHT = "appWidgetMinHeight";
+
+public static final java.lang.String OPTION_APPWIDGET_MIN_WIDTH = "appWidgetMinWidth";
+
+public static final java.lang.String OPTION_APPWIDGET_RESTORE_COMPLETED = "appWidgetRestoreCompleted";
+
+public static final java.lang.String OPTION_APPWIDGET_SIZES = "appWidgetSizes";
+}
+

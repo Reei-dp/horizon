@@ -1,0 +1,15 @@
+{
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "target": "@env(DEFAULT)",
+  "package": "loliland.graphics.asm.mixin",
+  "refmap": "mixin.loligraphics.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "MixinMinecraft",
+    "MixinOpenGlHelper"
+  ]
+}

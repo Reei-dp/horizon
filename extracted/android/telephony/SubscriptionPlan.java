@@ -1,0 +1,115 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+
+package android.telephony;
+
+@SuppressWarnings({"unchecked", "deprecation", "all"})
+public final class SubscriptionPlan implements android.os.Parcelable {
+
+SubscriptionPlan() { throw new RuntimeException("Stub!"); }
+
+public java.util.Iterator<android.util.Range<java.time.ZonedDateTime>> cycleIterator() { throw new RuntimeException("Stub!"); }
+
+public int describeContents() { throw new RuntimeException("Stub!"); }
+
+public boolean equals(@android.annotation.Nullable java.lang.Object obj) { throw new RuntimeException("Stub!"); }
+
+public int getDataLimitBehavior() { throw new RuntimeException("Stub!"); }
+
+public long getDataLimitBytes() { throw new RuntimeException("Stub!"); }
+
+public long getDataUsageBytes() { throw new RuntimeException("Stub!"); }
+
+public long getDataUsageTime() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.NonNull
+public int[] getNetworkTypes() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.Nullable
+public java.time.ZonedDateTime getPlanEndDate() { throw new RuntimeException("Stub!"); }
+
+public int getSubscriptionStatus() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.Nullable
+public java.lang.CharSequence getSummary() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.Nullable
+public java.lang.CharSequence getTitle() { throw new RuntimeException("Stub!"); }
+
+public int hashCode() { throw new RuntimeException("Stub!"); }
+
+public java.lang.String toString() { throw new RuntimeException("Stub!"); }
+
+public void writeToParcel(android.os.Parcel dest, int flags) { throw new RuntimeException("Stub!"); }
+
+public static final long BYTES_UNKNOWN = -1L; // 0xffffffffffffffffL
+
+public static final long BYTES_UNLIMITED = 9223372036854775807L; // 0x7fffffffffffffffL
+
+@android.annotation.NonNull public static final android.os.Parcelable.Creator<android.telephony.SubscriptionPlan> CREATOR;
+static { CREATOR = null; }
+
+public static final int LIMIT_BEHAVIOR_BILLED = 1; // 0x1
+
+public static final int LIMIT_BEHAVIOR_DISABLED = 0; // 0x0
+
+public static final int LIMIT_BEHAVIOR_THROTTLED = 2; // 0x2
+
+public static final int LIMIT_BEHAVIOR_UNKNOWN = -1; // 0xffffffff
+
+public static final int SUBSCRIPTION_STATUS_ACTIVE = 1; // 0x1
+
+public static final int SUBSCRIPTION_STATUS_INACTIVE = 2; // 0x2
+
+public static final int SUBSCRIPTION_STATUS_SUSPENDED = 4; // 0x4
+
+public static final int SUBSCRIPTION_STATUS_TRIAL = 3; // 0x3
+
+public static final int SUBSCRIPTION_STATUS_UNKNOWN = 0; // 0x0
+
+public static final long TIME_UNKNOWN = -1L; // 0xffffffffffffffffL
+@SuppressWarnings({"unchecked", "deprecation", "all"})
+public static class Builder {
+
+Builder() { throw new RuntimeException("Stub!"); }
+
+public android.telephony.SubscriptionPlan build() { throw new RuntimeException("Stub!"); }
+
+public static android.telephony.SubscriptionPlan.Builder createNonrecurring(java.time.ZonedDateTime start, java.time.ZonedDateTime end) { throw new RuntimeException("Stub!"); }
+
+public static android.telephony.SubscriptionPlan.Builder createRecurring(java.time.ZonedDateTime start, java.time.Period period) { throw new RuntimeException("Stub!"); }
+
+@android.annotation.NonNull
+public android.telephony.SubscriptionPlan.Builder resetNetworkTypes() { throw new RuntimeException("Stub!"); }
+
+public android.telephony.SubscriptionPlan.Builder setDataLimit(long dataLimitBytes, int dataLimitBehavior) { throw new RuntimeException("Stub!"); }
+
+public android.telephony.SubscriptionPlan.Builder setDataUsage(long dataUsageBytes, long dataUsageTime) { throw new RuntimeException("Stub!"); }
+
+@android.annotation.NonNull
+public android.telephony.SubscriptionPlan.Builder setNetworkTypes(@android.annotation.NonNull int[] networkTypes) { throw new RuntimeException("Stub!"); }
+
+@android.annotation.NonNull
+public android.telephony.SubscriptionPlan.Builder setSubscriptionStatus(int subscriptionStatus) { throw new RuntimeException("Stub!"); }
+
+public android.telephony.SubscriptionPlan.Builder setSummary(@android.annotation.Nullable java.lang.CharSequence summary) { throw new RuntimeException("Stub!"); }
+
+public android.telephony.SubscriptionPlan.Builder setTitle(@android.annotation.Nullable java.lang.CharSequence title) { throw new RuntimeException("Stub!"); }
+}
+
+}
+

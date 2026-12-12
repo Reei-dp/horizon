@@ -1,0 +1,128 @@
+{
+  "mappings": {
+    "net/loliland/msw/asm/mixin/common/NBTBaseAccessor": {
+      "func_150284_a": "func_150284_a(B)Lnet/minecraft/nbt/NBTBase;"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinNetHandlerLoginServer": {
+      "onDisconnect": "Lnet/minecraft/server/network/NetHandlerLoginServer;func_147231_a(Lnet/minecraft/util/IChatComponent;)V",
+      "onNetworkTick": "Lnet/minecraft/server/network/NetHandlerLoginServer;func_147233_a()V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/EntityLivingBaseAccessor": {
+      "lastDamage": "field_110153_bc:F"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinServerConfigurationManager": {
+      "respawnPlayer": "Lnet/minecraft/server/management/ServerConfigurationManager;func_72368_a(Lnet/minecraft/entity/player/EntityPlayerMP;IZ)Lnet/minecraft/entity/player/EntityPlayerMP;"
+    },
+    "net/loliland/msw/asm/mixin/client/MixinMinecraft": {
+      "func_147109_W": "Lnet/minecraft/client/Minecraft;func_147109_W()Lnet/minecraft/client/audio/MusicTicker$MusicType;"
+    },
+    "net/loliland/msw/asm/mixin/server/forge/MixinServerConfigurationManager": {
+      "func_152602_a": "Lnet/minecraft/server/management/ServerConfigurationManager;func_152602_a(Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/stats/StatisticsFile;"
+    },
+    "net/loliland/msw/asm/mixin/client/MixinMusicTicker": {
+      "update": "Lnet/minecraft/client/audio/MusicTicker;func_73660_a()V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinStatisticsFile": {
+      "func_150882_a": "Lnet/minecraft/stats/StatisticsFile;func_150882_a()V",
+      "func_150883_b": "Lnet/minecraft/stats/StatisticsFile;func_150883_b()V"
+    },
+    "net/loliland/msw/asm/mixin/common/MixinWorldProvider": {
+      "registerWorld": "Lnet/minecraft/world/WorldProvider;func_76558_a(Lnet/minecraft/world/World;)V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinMinecraftServer": {
+      "stopServer": "Lnet/minecraft/server/MinecraftServer;func_71260_j()V",
+      "run": "Lnet/minecraft/server/MinecraftServer;run()V",
+      "tick": "Lnet/minecraft/server/MinecraftServer;func_71217_p()V",
+      "updateTimeLightAndEntities": "Lnet/minecraft/server/MinecraftServer;func_71190_q()V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinCommandGameRule": {
+      "processCommand": "Lnet/minecraft/command/CommandGameRule;func_71515_b(Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V",
+      "Lnet/minecraft/world/GameRules;setOrCreateGameRule(Ljava/lang/String;Ljava/lang/String;)V": "Lnet/minecraft/world/GameRules;func_82764_b(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinSaveHandler": {
+      "readPlayerData": "Lnet/minecraft/world/storage/SaveHandler;func_75752_b(Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/nbt/NBTTagCompound;",
+      "writePlayerData": "Lnet/minecraft/world/storage/SaveHandler;func_75753_a(Lnet/minecraft/entity/player/EntityPlayer;)V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinCommandTime": {
+      "addTime": "Lnet/minecraft/command/CommandTime;func_71553_b(Lnet/minecraft/command/ICommandSender;I)V",
+      "setTime": "Lnet/minecraft/command/CommandTime;func_71552_a(Lnet/minecraft/command/ICommandSender;I)V"
+    },
+    "net/loliland/msw/asm/mixin/server/forge/MixinChunkProviderServer": {
+      "unloadChunksIfNotNearSpawn": "Lnet/minecraft/world/gen/ChunkProviderServer;func_73241_b(II)V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinEntity": {
+      "travelToDimension": "Lnet/minecraft/entity/Entity;func_71027_c(I)V"
+    },
+    "net/loliland/msw/asm/mixin/server/common/MixinEntityPlayerMP": {
+      "travelToDimension": "Lnet/minecraft/entity/player/EntityPlayerMP;func_71027_c(I)V",
+      "Lnet/minecraft/entity/player/EntityPlayerMP;triggerAchievement(Lnet/minecraft/stats/StatBase;)V": "Lnet/minecraft/entity/player/EntityPlayerMP;func_71029_a(Lnet/minecraft/stats/StatBase;)V"
+    },
+    "net/loliland/msw/asm/mixin/common/WorldAccessor": {
+      "provider": "field_73011_w:Lnet/minecraft/world/WorldProvider;"
+    }
+  },
+  "data": {
+    "searge": {
+      "net/loliland/msw/asm/mixin/common/NBTBaseAccessor": {
+        "func_150284_a": "func_150284_a(B)Lnet/minecraft/nbt/NBTBase;"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinNetHandlerLoginServer": {
+        "onDisconnect": "Lnet/minecraft/server/network/NetHandlerLoginServer;func_147231_a(Lnet/minecraft/util/IChatComponent;)V",
+        "onNetworkTick": "Lnet/minecraft/server/network/NetHandlerLoginServer;func_147233_a()V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/EntityLivingBaseAccessor": {
+        "lastDamage": "field_110153_bc:F"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinServerConfigurationManager": {
+        "respawnPlayer": "Lnet/minecraft/server/management/ServerConfigurationManager;func_72368_a(Lnet/minecraft/entity/player/EntityPlayerMP;IZ)Lnet/minecraft/entity/player/EntityPlayerMP;"
+      },
+      "net/loliland/msw/asm/mixin/client/MixinMinecraft": {
+        "func_147109_W": "Lnet/minecraft/client/Minecraft;func_147109_W()Lnet/minecraft/client/audio/MusicTicker$MusicType;"
+      },
+      "net/loliland/msw/asm/mixin/server/forge/MixinServerConfigurationManager": {
+        "func_152602_a": "Lnet/minecraft/server/management/ServerConfigurationManager;func_152602_a(Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/stats/StatisticsFile;"
+      },
+      "net/loliland/msw/asm/mixin/client/MixinMusicTicker": {
+        "update": "Lnet/minecraft/client/audio/MusicTicker;func_73660_a()V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinStatisticsFile": {
+        "func_150882_a": "Lnet/minecraft/stats/StatisticsFile;func_150882_a()V",
+        "func_150883_b": "Lnet/minecraft/stats/StatisticsFile;func_150883_b()V"
+      },
+      "net/loliland/msw/asm/mixin/common/MixinWorldProvider": {
+        "registerWorld": "Lnet/minecraft/world/WorldProvider;func_76558_a(Lnet/minecraft/world/World;)V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinMinecraftServer": {
+        "stopServer": "Lnet/minecraft/server/MinecraftServer;func_71260_j()V",
+        "run": "Lnet/minecraft/server/MinecraftServer;run()V",
+        "tick": "Lnet/minecraft/server/MinecraftServer;func_71217_p()V",
+        "updateTimeLightAndEntities": "Lnet/minecraft/server/MinecraftServer;func_71190_q()V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinCommandGameRule": {
+        "processCommand": "Lnet/minecraft/command/CommandGameRule;func_71515_b(Lnet/minecraft/command/ICommandSender;[Ljava/lang/String;)V",
+        "Lnet/minecraft/world/GameRules;setOrCreateGameRule(Ljava/lang/String;Ljava/lang/String;)V": "Lnet/minecraft/world/GameRules;func_82764_b(Ljava/lang/String;Ljava/lang/String;)V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinSaveHandler": {
+        "readPlayerData": "Lnet/minecraft/world/storage/SaveHandler;func_75752_b(Lnet/minecraft/entity/player/EntityPlayer;)Lnet/minecraft/nbt/NBTTagCompound;",
+        "writePlayerData": "Lnet/minecraft/world/storage/SaveHandler;func_75753_a(Lnet/minecraft/entity/player/EntityPlayer;)V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinCommandTime": {
+        "addTime": "Lnet/minecraft/command/CommandTime;func_71553_b(Lnet/minecraft/command/ICommandSender;I)V",
+        "setTime": "Lnet/minecraft/command/CommandTime;func_71552_a(Lnet/minecraft/command/ICommandSender;I)V"
+      },
+      "net/loliland/msw/asm/mixin/server/forge/MixinChunkProviderServer": {
+        "unloadChunksIfNotNearSpawn": "Lnet/minecraft/world/gen/ChunkProviderServer;func_73241_b(II)V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinEntity": {
+        "travelToDimension": "Lnet/minecraft/entity/Entity;func_71027_c(I)V"
+      },
+      "net/loliland/msw/asm/mixin/server/common/MixinEntityPlayerMP": {
+        "travelToDimension": "Lnet/minecraft/entity/player/EntityPlayerMP;func_71027_c(I)V",
+        "Lnet/minecraft/entity/player/EntityPlayerMP;triggerAchievement(Lnet/minecraft/stats/StatBase;)V": "Lnet/minecraft/entity/player/EntityPlayerMP;func_71029_a(Lnet/minecraft/stats/StatBase;)V"
+      },
+      "net/loliland/msw/asm/mixin/common/WorldAccessor": {
+        "provider": "field_73011_w:Lnet/minecraft/world/WorldProvider;"
+      }
+    }
+  }
+}

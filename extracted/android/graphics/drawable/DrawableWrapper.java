@@ -1,0 +1,98 @@
+/*
+ * Copyright (C) 2015 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+
+package android.graphics.drawable;
+
+@SuppressWarnings({"unchecked", "deprecation", "all"})
+public abstract class DrawableWrapper extends android.graphics.drawable.Drawable implements android.graphics.drawable.Drawable.Callback {
+
+public DrawableWrapper(@android.annotation.Nullable android.graphics.drawable.Drawable dr) { throw new RuntimeException("Stub!"); }
+
+public void applyTheme(@android.annotation.NonNull android.content.res.Resources.Theme t) { throw new RuntimeException("Stub!"); }
+
+public boolean canApplyTheme() { throw new RuntimeException("Stub!"); }
+
+public void draw(@android.annotation.NonNull android.graphics.Canvas canvas) { throw new RuntimeException("Stub!"); }
+
+public int getAlpha() { throw new RuntimeException("Stub!"); }
+
+public int getChangingConfigurations() { throw new RuntimeException("Stub!"); }
+
+public android.graphics.ColorFilter getColorFilter() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.Nullable
+public android.graphics.drawable.Drawable.ConstantState getConstantState() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.Nullable
+public android.graphics.drawable.Drawable getDrawable() { throw new RuntimeException("Stub!"); }
+
+public void getHotspotBounds(@android.annotation.NonNull android.graphics.Rect outRect) { throw new RuntimeException("Stub!"); }
+
+public int getIntrinsicHeight() { throw new RuntimeException("Stub!"); }
+
+public int getIntrinsicWidth() { throw new RuntimeException("Stub!"); }
+
+public int getOpacity() { throw new RuntimeException("Stub!"); }
+
+public android.graphics.Insets getOpticalInsets() { throw new RuntimeException("Stub!"); }
+
+public void getOutline(@android.annotation.NonNull android.graphics.Outline outline) { throw new RuntimeException("Stub!"); }
+
+public boolean getPadding(@android.annotation.NonNull android.graphics.Rect padding) { throw new RuntimeException("Stub!"); }
+
+public boolean hasFocusStateSpecified() { throw new RuntimeException("Stub!"); }
+
+public void inflate(@android.annotation.NonNull android.content.res.Resources r, @android.annotation.NonNull org.xmlpull.v1.XmlPullParser parser, @android.annotation.NonNull android.util.AttributeSet attrs, @android.annotation.Nullable android.content.res.Resources.Theme theme) throws java.io.IOException, org.xmlpull.v1.XmlPullParserException { throw new RuntimeException("Stub!"); }
+
+public void invalidateDrawable(@android.annotation.NonNull android.graphics.drawable.Drawable who) { throw new RuntimeException("Stub!"); }
+
+public boolean isStateful() { throw new RuntimeException("Stub!"); }
+
+public void jumpToCurrentState() { throw new RuntimeException("Stub!"); }
+
+@android.annotation.NonNull
+public android.graphics.drawable.Drawable mutate() { throw new RuntimeException("Stub!"); }
+
+protected void onBoundsChange(@android.annotation.NonNull android.graphics.Rect bounds) { throw new RuntimeException("Stub!"); }
+
+public boolean onLayoutDirectionChanged(int layoutDirection) { throw new RuntimeException("Stub!"); }
+
+protected boolean onLevelChange(int level) { throw new RuntimeException("Stub!"); }
+
+protected boolean onStateChange(@android.annotation.NonNull int[] state) { throw new RuntimeException("Stub!"); }
+
+public void scheduleDrawable(@android.annotation.NonNull android.graphics.drawable.Drawable who, @android.annotation.NonNull java.lang.Runnable what, long when) { throw new RuntimeException("Stub!"); }
+
+public void setAlpha(int alpha) { throw new RuntimeException("Stub!"); }
+
+public void setColorFilter(@android.annotation.Nullable android.graphics.ColorFilter colorFilter) { throw new RuntimeException("Stub!"); }
+
+public void setDrawable(@android.annotation.Nullable android.graphics.drawable.Drawable dr) { throw new RuntimeException("Stub!"); }
+
+public void setHotspot(float x, float y) { throw new RuntimeException("Stub!"); }
+
+public void setHotspotBounds(int left, int top, int right, int bottom) { throw new RuntimeException("Stub!"); }
+
+public void setTintBlendMode(@android.annotation.NonNull android.graphics.BlendMode blendMode) { throw new RuntimeException("Stub!"); }
+
+public void setTintList(@android.annotation.Nullable android.content.res.ColorStateList tint) { throw new RuntimeException("Stub!"); }
+
+public boolean setVisible(boolean visible, boolean restart) { throw new RuntimeException("Stub!"); }
+
+public void unscheduleDrawable(@android.annotation.NonNull android.graphics.drawable.Drawable who, @android.annotation.NonNull java.lang.Runnable what) { throw new RuntimeException("Stub!"); }
+}
+

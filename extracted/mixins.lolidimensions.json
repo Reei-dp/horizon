@@ -1,0 +1,40 @@
+{
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "target": "@env(DEFAULT)",
+  "package": "net.loliland.lolidimensions.mixins",
+  "refmap": "mixins.lolidimensions.refmap.json",
+  "verbose": true,
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+	"common.MixinBlockPortal",
+	"common.MixinBlockPortalSize",
+	"common.MixinBlockRailBase",
+	"common.MixinBlockDynamicLiquid",
+	"common.MixinBlockIce",
+	"common.MixinItemBucket",
+	"common.AccessorWeightedRandomChestContent",
+	"common.hostility.MixinEntityCreeper",
+	"common.hostility.MixinSkeletonEntity",
+	"common.hostility.MixinEntitySpider",
+	"common.hostility.MixinEntityZombie",
+	"common.hostility.MixinEntitySlime",
+	"common.hostility.MixinEntityGhast",
+	"common.hostility.MixinEntityEnderman",
+	"common.hostility.MixinEntitySilverfish",
+	"common.hostility.MixinEntityBlaze",
+	"common.hostility.MixinEntityWitch",
+	"common.MixinBlockWorkbench",
+	"common.MixinBlockFurnace"
+  ],
+  "client": [
+    "client.MixinTileEntityChest",
+    "client.MixinCreativeTabs",
+    "client.MixinGuiIngameForge",
+    "client.MixinMusicTicker",
+	"client.MixinRenderGlobal"
+  ]
+}

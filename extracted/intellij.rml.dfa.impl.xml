@@ -1,0 +1,54 @@
+<idea-plugin visibility="internal">
+  <!-- region Generated dependencies - run `Generate Product Layouts` to regenerate -->
+  <dependencies>
+    <module name="intellij.libraries.kotlin.reflect"/>
+    <module name="intellij.platform.analysis"/>
+    <module name="intellij.platform.analysis.impl"/>
+    <module name="intellij.platform.core"/>
+    <module name="intellij.platform.core.impl"/>
+    <module name="intellij.platform.ide.core"/>
+    <module name="intellij.rml.dfa"/>
+  </dependencies>
+  <!-- endregion -->
+  <extensionPoints>
+    <extensionPoint qualifiedName="com.intellij.rml.dfa.ir.serialization.provider"
+                    interface="com.intellij.rml.dfa.test.IrSerializationProvider" dynamic="true" />
+    <extensionPoint qualifiedName="com.intellij.rml.dfa.impl.DfaDebugExtension"
+                    interface="com.intellij.rml.dfa.impl.DfaDebugExtension" dynamic="true"/>
+  </extensionPoints>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceInterface="com.intellij.rml.dfa.DfaSessionProvider"
+                        serviceImplementation="com.intellij.rml.dfa.impl.DfaSessionProviderImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.transform.PathSensitiveCfgProcessor"
+                        serviceImplementation="com.intellij.rml.dfa.impl.transform.PathSensitiveCfgProcessorImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.utils.graph.GraphAlgorithmsFactory"
+                        serviceImplementation="com.intellij.rml.dfa.impl.utils.graph.GraphAlgorithmsFactoryImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.rml.dsl.lang.StatementBlockBuilderFactory"
+                        serviceImplementation="com.intellij.rml.dfa.impl.rml.dsl.lang.StatementBlockBuilderFactoryImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.ir.IrProjectFactory"
+                        serviceImplementation="com.intellij.rml.dfa.impl.ir.IrProjectFactoryImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.ifds.IFDSFactory"
+                        serviceImplementation="com.intellij.rml.dfa.impl.ifds.IFDSFactoryImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.test.DfaTestUtils"
+                        serviceImplementation="com.intellij.rml.dfa.impl.test.DfaTestUtilsImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.ir.cfg.IrCfgFactory"
+                        serviceImplementation="com.intellij.rml.dfa.impl.ir.cfg.IrCfgFactoryImpl"/>
+    <applicationService serviceInterface="com.intellij.rml.dfa.ide.DfaIntentionActionProvider"
+                        serviceImplementation="com.intellij.rml.dfa.impl.DfaIntentionActionProviderImpl"/>
+    <registryKey key="rml.dfa.context.sensitive" defaultValue="true"
+                 description="Activate context-sensitive analysis"/>
+    <registryKey key="rml.dfa.log" defaultValue="false" restartRequired="false"
+                 description="Enable log from RML dataflow engine"/>
+    <registryKey key="rml.dfa.filter.empty.blocks" defaultValue="true"
+                 description="Filter empty blocks in CFG"/>
+    <registryKey key="rml.dfa.log.to.csv.file" defaultValue="false" restartRequired="false"
+                 description="Save log from RML dataflow engine to CSV file"/>
+    <registryKey key="rml.dfa.track.attribute.sources" defaultValue="false"
+                 description="Track attribute sources"/>
+    <registryKey key="rml.dfa.should.clean.disk.storage" defaultValue="true"
+                 description="Disable for debug purposes"/>
+    <registryKey key="rml.dfa.reverse.debugger.max.call.depth" defaultValue="400"
+                 description="Max call depth of RML reverse debugger"/>
+  </extensions>
+</idea-plugin>

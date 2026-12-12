@@ -1,0 +1,37 @@
+{
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "target": "@env(DEFAULT)",
+  "package": "net.loliland.msw.asm.mixin",
+  "refmap": "mixin.msw.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "common.MixinWorldProvider",
+    "common.DimensionManagerAccessor",
+    "common.NBTBaseAccessor",
+    "common.WorldAccessor"
+  ],
+  "client": [
+    "client.MixinDimensionManagerClient",
+    "client.MixinFMLClientHandler",
+    "client.MixinMinecraft",
+    "client.MixinMusicTicker"
+  ],
+  "server": [
+    "server.common.EntityLivingBaseAccessor",
+    "server.common.MixinCommandGameRule",
+    "server.common.MixinCommandTime",
+    "server.common.MixinDimensionManager",
+    "server.common.MixinEntity",
+    "server.common.MixinEntityPlayerMP",
+    "server.common.MixinMinecraftServer",
+    "server.common.MixinNetHandlerLoginServer",
+    "server.common.MixinSaveHandler",
+    "server.common.MixinServerConfigurationManager",
+    "server.common.MixinStatisticsFile",
+    "server.common.MixinTeleporter"
+  ]
+}

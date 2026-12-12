@@ -1,0 +1,5 @@
+# The file is generated, it contains all entity types declared in the module. The list should be used for validation only.
+fleet.kernel.DbTimestamp.Companion
+fleet.kernel.RetractionRelation.Companion
+fleet.kernel.SharedRetractionRelation.Companion
+fleet.kernel.rete.ReteEntity.Companion

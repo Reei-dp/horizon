@@ -1,0 +1,61 @@
+Signature-Version: 1.0
+Created-By: 11.0.24 (Eclipse Adoptium)
+SHA-256-Digest-Manifest: mmOfAlo+aLqYt27JVyLl2wdclBqaHoDOYV/c1J7o+V0=
+SHA-256-Digest-Manifest-Main-Attributes: vdq6fvDFiCd2OFqyfqC5FAjScCc5NYI
+ IU5PW1aMDdTk=
+
+Name: about.html
+SHA-256-Digest: ncO+WCNUIJ0JLCOl/ot53yopwTqvvtVu0qSgblesdYo=
+
+Name: org/eclipse/equinox/internal/provisional/frameworkadmin/ConfigData
+ .class
+SHA-256-Digest: S2+Q6KK9jp58xFChD1xKz/67AIuFq2gm9W94WZ/1J6g=
+
+Name: org/eclipse/equinox/internal/provisional/frameworkadmin/FrameworkA
+ dminFactory.class
+SHA-256-Digest: /x1OJxNVVX8p2iRCbmJsG8aUiyxPR4XZzDsGnwn02WI=
+
+Name: org/eclipse/equinox/internal/provisional/frameworkadmin/LauncherDa
+ ta.class
+SHA-256-Digest: +1xSrAOStHTHEOJ35L6uY3U8alncZU0JFSBImJ93EOw=
+
+Name: .api_description
+SHA-256-Digest: 02u0wiLGJvfTk0j02X4GAuZNeIpRMYTqYP13NJrdByU=
+
+Name: org/eclipse/equinox/internal/frameworkadmin/utils/Utils.class
+SHA-256-Digest: qGUJeLKnaQFfycF3jJW4J9KekJUl4bRjQxPeEexXXXE=
+
+Name: org/eclipse/equinox/frameworkadmin/BundleInfo.class
+SHA-256-Digest: CfQlcfEZzGcv1Jd6oSCzCN/XFPWU20f65pQYyzgpJKo=
+
+Name: org/eclipse/equinox/internal/provisional/configuratormanipulator/C
+ onfiguratorManipulatorFactory.class
+SHA-256-Digest: 4YCFOQFA+D/GclnNzSXxejBNJJoicIWw3FXAzEe14mw=
+
+Name: org/eclipse/equinox/internal/provisional/frameworkadmin/BundlesSta
+ te.class
+SHA-256-Digest: ko8+3Z5ePiy1KzXkITO0Uc69Fgr7h5PjLUkKijYoDSA=
+
+Name: org/eclipse/equinox/internal/provisional/frameworkadmin/FrameworkA
+ dminRuntimeException.class
+SHA-256-Digest: a4xI4T9Lew093h/GOeVTo8kfZbeTPBuG/q/TXn0mCeQ=
+
+Name: org/eclipse/equinox/internal/provisional/configuratormanipulator/C
+ onfiguratorManipulator.class
+SHA-256-Digest: Tzff5IU+Rxh9JyvLW385iiU7V9j7lGLNtwO3voREfIs=
+
+Name: org/eclipse/equinox/internal/provisional/frameworkadmin/FrameworkA
+ dmin.class
+SHA-256-Digest: 7IGdk0EQRzGpvrctnnUI0NMHfweyLRmOWd8Oy/qSfNs=
+
+Name: plugin.properties
+SHA-256-Digest: 70R0+Aov+BQ89trdMwXd4D2oxWnx+miLINxnl1Y1PgQ=
+
+Name: org/eclipse/equinox/internal/frameworkadmin/utils/SimpleBundlesSta
+ te.class
+SHA-256-Digest: yY0NgXQjfNGSkF9ihioogXqid99NGssjIRboyYgcC8I=
+
+Name: org/eclipse/equinox/internal/provisional/frameworkadmin/Manipulato
+ r.class
+SHA-256-Digest: RCcST+tOX6gNnjP5bPQhLcDmJ3x+sHdGHxdsSwIos3c=
+

@@ -1,0 +1,37 @@
+{
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "target": "@env(DEFAULT)",
+  "package": "loliland.luminous.asm.mixin.early",
+  "refmap": "mixin.luminous.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "MixinStatCollector",
+    "MixinStringTranslate",
+    "MixinChatComponentTranslation",
+    "EntityPlayerMPLanguageAccessor"
+  ],
+  "client": [
+    "MixinI18n",
+    "MixinAchievementPage",
+    "MixinFontManager",
+    "MixinAbstractResourcePack",
+    "MixinFileResourcePack",
+    "MixinDefaultResourcePack",
+    "MixinSimpleReloadableResourceManager",
+    "MixinMinecraft",
+    "MixinFMLClientHandler",
+    "MixinGameSettings",
+    "MixinRenderItem",
+    "MixinItemStack",
+    "MixinTextureAtlasSprite",
+    "MixinMinecraftTimer",
+    "MixinTimer",
+    "MixinGuiScreen",
+    "MixinEffectRenderer"
+  ],
+  "server": []
+}

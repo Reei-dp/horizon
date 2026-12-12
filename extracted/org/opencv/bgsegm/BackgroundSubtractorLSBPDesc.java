@@ -1,0 +1,31 @@
+//
+// This file is auto-generated. Please don't modify it!
+//
+package org.opencv.bgsegm;
+
+
+
+// C++: class BackgroundSubtractorLSBPDesc
+/**
+ * This is for calculation of the LSBP descriptors.
+ */
+public class BackgroundSubtractorLSBPDesc {
+
+    protected final long nativeObj;
+    protected BackgroundSubtractorLSBPDesc(long addr) {
+      nativeObj = addr;
+      long nativeObjCopy = nativeObj;
+ org.opencv.core.Mat.cleaner.register(this, () -> delete(nativeObjCopy));
+    }
+
+    public long getNativeObjAddr() { return nativeObj; }
+
+    // internal usage only
+    public static BackgroundSubtractorLSBPDesc __fromPtr__(long addr) { return new BackgroundSubtractorLSBPDesc(addr); }
+
+
+
+    // native support for java finalize() or cleaner
+    private static native void delete(long nativeObj);
+
+}

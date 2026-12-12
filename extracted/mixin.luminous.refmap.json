@@ -1,0 +1,140 @@
+{
+  "mappings": {
+    "loliland/luminous/asm/mixin/early/MixinItemStack": {
+      "itemDamage": "field_77991_e:I"
+    },
+    "loliland/luminous/asm/mixin/early/MixinStringTranslate": {
+      "tryTranslateKey": "Lnet/minecraft/util/StringTranslate;func_135064_c(Ljava/lang/String;)Ljava/lang/String;",
+      "containsTranslateKey": "Lnet/minecraft/util/StringTranslate;func_94520_b(Ljava/lang/String;)Z"
+    },
+    "loliland/luminous/asm/mixin/early/MixinEffectRenderer": {
+      "addEffect": "Lnet/minecraft/client/particle/EffectRenderer;func_78873_a(Lnet/minecraft/client/particle/EntityFX;)V"
+    },
+    "loliland/luminous/asm/mixin/early/MixinGuiScreen": {
+      "getClipboardString": "Lnet/minecraft/client/gui/GuiScreen;func_146277_j()Ljava/lang/String;",
+      "setClipboardString": "Lnet/minecraft/client/gui/GuiScreen;func_146275_d(Ljava/lang/String;)V"
+    },
+    "loliland/luminous/asm/mixin/early/MixinGameSettings": {
+      "saveOptions": "Lnet/minecraft/client/settings/GameSettings;func_74303_b()V",
+      "<init>*": "Lnet/minecraft/client/settings/GameSettings;<init>(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+      "loadOptions": "Lnet/minecraft/client/settings/GameSettings;func_74300_a()V"
+    },
+    "loliland/luminous/asm/mixin/early/MixinFileResourcePack": {
+      "getResourcePackZipFile": "func_110599_c()Ljava/util/zip/ZipFile;"
+    },
+    "loliland/luminous/asm/mixin/early/MixinSimpleReloadableResourceManager": {
+      "reloadResourcePack": "Lnet/minecraft/client/resources/SimpleReloadableResourceManager;func_110545_a(Lnet/minecraft/client/resources/IResourcePack;)V",
+      "clearResources": "Lnet/minecraft/client/resources/SimpleReloadableResourceManager;func_110543_a()V",
+      "Lnet/minecraft/client/resources/IResourcePack;getResourceDomains()Ljava/util/Set;": "Lnet/minecraft/client/resources/IResourcePack;func_110587_b()Ljava/util/Set;"
+    },
+    "loliland/luminous/asm/mixin/early/MixinTextureAtlasSprite": {
+      "animationMetadata": "field_110982_k:Lnet/minecraft/client/resources/data/AnimationMetadataSection;",
+      "useAnisotropicFiltering": "field_147966_k:Z"
+    },
+    "loliland/luminous/asm/mixin/early/MixinMinecraftTimer": {
+      "timer": "field_71428_T:Lnet/minecraft/util/Timer;"
+    },
+    "loliland/luminous/asm/mixin/early/MixinStatCollector": {
+      "translateToLocalFormatted": "Lnet/minecraft/util/StatCollector;func_74837_a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+      "canTranslate": "Lnet/minecraft/util/StatCollector;func_94522_b(Ljava/lang/String;)Z",
+      "translateToLocal": "Lnet/minecraft/util/StatCollector;func_74838_a(Ljava/lang/String;)Ljava/lang/String;"
+    },
+    "loliland/luminous/asm/mixin/early/MixinI18n": {
+      "format": "Lnet/minecraft/client/resources/I18n;func_135052_a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
+    },
+    "loliland/luminous/asm/mixin/early/MixinRenderItem": {
+      "renderGlint": "Lnet/minecraft/client/renderer/entity/RenderItem;func_77018_a(IIIII)V",
+      "Lnet/minecraft/client/renderer/OpenGlHelper;glBlendFunc(IIII)V": "Lnet/minecraft/client/renderer/OpenGlHelper;func_148821_a(IIII)V",
+      "renderIcon": "Lnet/minecraft/client/renderer/entity/RenderItem;func_94149_a(IILnet/minecraft/util/IIcon;II)V",
+      "renderItemIntoGUI": "Lnet/minecraft/client/renderer/entity/RenderItem;func_77015_a(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/item/ItemStack;II)V",
+      "renderItemAndEffectIntoGUI": "Lnet/minecraft/client/renderer/entity/RenderItem;func_82406_b(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/item/ItemStack;II)V"
+    },
+    "loliland/luminous/asm/mixin/early/EntityPlayerMPLanguageAccessor": {
+      "translator": "field_71148_cg:Ljava/lang/String;"
+    },
+    "loliland/luminous/asm/mixin/early/MixinChatComponentTranslation": {
+      "ensureInitialized": "Lnet/minecraft/util/ChatComponentTranslation;func_150270_g()V",
+      "initializeFromFormat": "Lnet/minecraft/util/ChatComponentTranslation;func_150269_b(Ljava/lang/String;)V",
+      "Lnet/minecraft/util/StatCollector;translateToLocal(Ljava/lang/String;)Ljava/lang/String;": "Lnet/minecraft/util/StatCollector;func_74838_a(Ljava/lang/String;)Ljava/lang/String;"
+    },
+    "loliland/luminous/asm/mixin/early/MixinMinecraft": {
+      "func_147120_f": "Lnet/minecraft/client/Minecraft;func_147120_f()V",
+      "shutdownMinecraftApplet": "Lnet/minecraft/client/Minecraft;func_71405_e()V",
+      "Lnet/minecraft/client/gui/GuiScreen;onGuiClosed()V": "Lnet/minecraft/client/gui/GuiScreen;func_146281_b()V",
+      "displayGuiScreen": "Lnet/minecraft/client/Minecraft;func_147108_a(Lnet/minecraft/client/gui/GuiScreen;)V"
+    },
+    "loliland/luminous/asm/mixin/early/MixinTimer": {
+      "lastHRTime": "field_74276_f:D"
+    }
+  },
+  "data": {
+    "searge": {
+      "loliland/luminous/asm/mixin/early/MixinItemStack": {
+        "itemDamage": "field_77991_e:I"
+      },
+      "loliland/luminous/asm/mixin/early/MixinStringTranslate": {
+        "tryTranslateKey": "Lnet/minecraft/util/StringTranslate;func_135064_c(Ljava/lang/String;)Ljava/lang/String;",
+        "containsTranslateKey": "Lnet/minecraft/util/StringTranslate;func_94520_b(Ljava/lang/String;)Z"
+      },
+      "loliland/luminous/asm/mixin/early/MixinEffectRenderer": {
+        "addEffect": "Lnet/minecraft/client/particle/EffectRenderer;func_78873_a(Lnet/minecraft/client/particle/EntityFX;)V"
+      },
+      "loliland/luminous/asm/mixin/early/MixinGuiScreen": {
+        "getClipboardString": "Lnet/minecraft/client/gui/GuiScreen;func_146277_j()Ljava/lang/String;",
+        "setClipboardString": "Lnet/minecraft/client/gui/GuiScreen;func_146275_d(Ljava/lang/String;)V"
+      },
+      "loliland/luminous/asm/mixin/early/MixinGameSettings": {
+        "saveOptions": "Lnet/minecraft/client/settings/GameSettings;func_74303_b()V",
+        "<init>*": "Lnet/minecraft/client/settings/GameSettings;<init>(Lnet/minecraft/client/Minecraft;Ljava/io/File;)V",
+        "loadOptions": "Lnet/minecraft/client/settings/GameSettings;func_74300_a()V"
+      },
+      "loliland/luminous/asm/mixin/early/MixinFileResourcePack": {
+        "getResourcePackZipFile": "func_110599_c()Ljava/util/zip/ZipFile;"
+      },
+      "loliland/luminous/asm/mixin/early/MixinSimpleReloadableResourceManager": {
+        "reloadResourcePack": "Lnet/minecraft/client/resources/SimpleReloadableResourceManager;func_110545_a(Lnet/minecraft/client/resources/IResourcePack;)V",
+        "clearResources": "Lnet/minecraft/client/resources/SimpleReloadableResourceManager;func_110543_a()V",
+        "Lnet/minecraft/client/resources/IResourcePack;getResourceDomains()Ljava/util/Set;": "Lnet/minecraft/client/resources/IResourcePack;func_110587_b()Ljava/util/Set;"
+      },
+      "loliland/luminous/asm/mixin/early/MixinTextureAtlasSprite": {
+        "animationMetadata": "field_110982_k:Lnet/minecraft/client/resources/data/AnimationMetadataSection;",
+        "useAnisotropicFiltering": "field_147966_k:Z"
+      },
+      "loliland/luminous/asm/mixin/early/MixinMinecraftTimer": {
+        "timer": "field_71428_T:Lnet/minecraft/util/Timer;"
+      },
+      "loliland/luminous/asm/mixin/early/MixinStatCollector": {
+        "translateToLocalFormatted": "Lnet/minecraft/util/StatCollector;func_74837_a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+        "canTranslate": "Lnet/minecraft/util/StatCollector;func_94522_b(Ljava/lang/String;)Z",
+        "translateToLocal": "Lnet/minecraft/util/StatCollector;func_74838_a(Ljava/lang/String;)Ljava/lang/String;"
+      },
+      "loliland/luminous/asm/mixin/early/MixinI18n": {
+        "format": "Lnet/minecraft/client/resources/I18n;func_135052_a(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
+      },
+      "loliland/luminous/asm/mixin/early/MixinRenderItem": {
+        "renderGlint": "Lnet/minecraft/client/renderer/entity/RenderItem;func_77018_a(IIIII)V",
+        "Lnet/minecraft/client/renderer/OpenGlHelper;glBlendFunc(IIII)V": "Lnet/minecraft/client/renderer/OpenGlHelper;func_148821_a(IIII)V",
+        "renderIcon": "Lnet/minecraft/client/renderer/entity/RenderItem;func_94149_a(IILnet/minecraft/util/IIcon;II)V",
+        "renderItemIntoGUI": "Lnet/minecraft/client/renderer/entity/RenderItem;func_77015_a(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/item/ItemStack;II)V",
+        "renderItemAndEffectIntoGUI": "Lnet/minecraft/client/renderer/entity/RenderItem;func_82406_b(Lnet/minecraft/client/gui/FontRenderer;Lnet/minecraft/client/renderer/texture/TextureManager;Lnet/minecraft/item/ItemStack;II)V"
+      },
+      "loliland/luminous/asm/mixin/early/EntityPlayerMPLanguageAccessor": {
+        "translator": "field_71148_cg:Ljava/lang/String;"
+      },
+      "loliland/luminous/asm/mixin/early/MixinChatComponentTranslation": {
+        "ensureInitialized": "Lnet/minecraft/util/ChatComponentTranslation;func_150270_g()V",
+        "initializeFromFormat": "Lnet/minecraft/util/ChatComponentTranslation;func_150269_b(Ljava/lang/String;)V",
+        "Lnet/minecraft/util/StatCollector;translateToLocal(Ljava/lang/String;)Ljava/lang/String;": "Lnet/minecraft/util/StatCollector;func_74838_a(Ljava/lang/String;)Ljava/lang/String;"
+      },
+      "loliland/luminous/asm/mixin/early/MixinMinecraft": {
+        "func_147120_f": "Lnet/minecraft/client/Minecraft;func_147120_f()V",
+        "shutdownMinecraftApplet": "Lnet/minecraft/client/Minecraft;func_71405_e()V",
+        "Lnet/minecraft/client/gui/GuiScreen;onGuiClosed()V": "Lnet/minecraft/client/gui/GuiScreen;func_146281_b()V",
+        "displayGuiScreen": "Lnet/minecraft/client/Minecraft;func_147108_a(Lnet/minecraft/client/gui/GuiScreen;)V"
+      },
+      "loliland/luminous/asm/mixin/early/MixinTimer": {
+        "lastHRTime": "field_74276_f:D"
+      }
+    }
+  }
+}

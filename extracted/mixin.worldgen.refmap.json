@@ -1,0 +1,14 @@
+{
+  "mappings": {
+    "ru/loliland/worldgen/asm/mixin/MixinChunk": {
+      "onChunkUnload()V": "Lnet/minecraft/world/chunk/Chunk;func_76623_d()V"
+    }
+  },
+  "data": {
+    "searge": {
+      "ru/loliland/worldgen/asm/mixin/MixinChunk": {
+        "onChunkUnload()V": "Lnet/minecraft/world/chunk/Chunk;func_76623_d()V"
+      }
+    }
+  }
+}

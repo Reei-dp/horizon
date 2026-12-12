@@ -1,0 +1,22 @@
+{
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "target": "@env(DEFAULT)",
+  "package": "loliland.luminous.asm.mixin.late",
+  "refmap": "mixin.luminous.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "nei.MixinItemInfo",
+    "nei.MixinItemPanel",
+    "nei.MixinItemListUpdateFilter",
+    "nei.MixinSearchField",
+    "nei.MixinBookmarkPanel",
+    "nei.MixinBookmarkGrid",
+    "nei.MixinBookmarkStackMeta",
+    "nei.MixinGuiCraftingRecipe",
+    "nei.MixinGuiUsageRecipe"
+  ]
+}

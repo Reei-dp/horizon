@@ -1,0 +1,16 @@
+{
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "target": "@env(DEFAULT)",
+  "package": "appeng.mixin",
+  "refmap": "mixin.appliedenergistics2.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [],
+  "client": [
+    "client.ForgeHooksMixin"
+  ],
+  "server": []
+}

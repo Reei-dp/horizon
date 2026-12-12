@@ -1,0 +1,18 @@
+{
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "target": "@env(DEFAULT)",
+  "package": "net.loliland.msw.asm.mixin",
+  "refmap": "mixin.msw.refmap.json",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [],
+  "client": [],
+  "server": [
+    "server.ultramine.MixinChunkProviderServer",
+    "server.ultramine.MixinNBTFileDataProvider",
+    "server.ultramine.MixinServerConfigurationManager"
+  ]
+}

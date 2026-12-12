@@ -1,0 +1,60 @@
+{
+  "mappings": {
+    "net/loliland/mctags/mixins/common/block/BlockPortalSizeMixin": {
+      "func_150858_a()I": "Lnet/minecraft/block/BlockPortal$Size;func_150858_a()I",
+      "Lnet/minecraft/init/Blocks;obsidian:Lnet/minecraft/block/Block;": "Lnet/minecraft/init/Blocks;field_150343_Z:Lnet/minecraft/block/Block;",
+      "func_150853_a(IIII)I": "Lnet/minecraft/block/BlockPortal$Size;func_150853_a(IIII)I"
+    },
+    "net/loliland/mctags/mixins/common/worldgen/WorldGenSpikesMixin": {
+      "generate(Lnet/minecraft/world/World;Ljava/util/Random;III)Z": "Lnet/minecraft/world/gen/feature/WorldGenSpikes;func_76484_a(Lnet/minecraft/world/World;Ljava/util/Random;III)Z",
+      "Lnet/minecraft/world/World;setBlock(IIILnet/minecraft/block/Block;II)Z": "Lnet/minecraft/world/World;func_147465_d(IIILnet/minecraft/block/Block;II)Z"
+    },
+    "net/loliland/mctags/mixins/common/entity/EntityWitchMixin": {
+      "Lnet/minecraft/entity/monster/EntityWitch;dropItem(Lnet/minecraft/item/Item;I)Lnet/minecraft/entity/item/EntityItem;": "Lnet/minecraft/entity/monster/EntityWitch;func_145779_a(Lnet/minecraft/item/Item;I)Lnet/minecraft/entity/item/EntityItem;",
+      "dropFewItems(ZI)V": "Lnet/minecraft/entity/monster/EntityWitch;func_70628_a(ZI)V"
+    },
+    "net/loliland/mctags/mixins/common/block/BlockLiquidMixin": {
+      "Lnet/minecraft/world/World;setBlock(IIILnet/minecraft/block/Block;)Z": "Lnet/minecraft/world/World;func_147449_b(IIILnet/minecraft/block/Block;)Z",
+      "func_149805_n(Lnet/minecraft/world/World;III)V": "Lnet/minecraft/block/BlockLiquid;func_149805_n(Lnet/minecraft/world/World;III)V"
+    },
+    "net/loliland/mctags/mixins/common/entity/EntityVillagerMixin": {
+      "func_146089_b(Lnet/minecraft/village/MerchantRecipeList;Lnet/minecraft/item/Item;Ljava/util/Random;F)V": "Lnet/minecraft/entity/passive/EntityVillager;func_146089_b(Lnet/minecraft/village/MerchantRecipeList;Lnet/minecraft/item/Item;Ljava/util/Random;F)V"
+    },
+    "net/loliland/mctags/mixins/common/teleport/TeleporterMixin": {
+      "makePortal(Lnet/minecraft/entity/Entity;)Z": "Lnet/minecraft/world/Teleporter;func_85188_a(Lnet/minecraft/entity/Entity;)Z",
+      "placeInPortal(Lnet/minecraft/entity/Entity;DDDF)V": "Lnet/minecraft/world/Teleporter;func_77185_a(Lnet/minecraft/entity/Entity;DDDF)V",
+      "Lnet/minecraft/world/WorldServer;setBlock(IIILnet/minecraft/block/Block;II)Z": "Lnet/minecraft/world/WorldServer;func_147465_d(IIILnet/minecraft/block/Block;II)Z",
+      "Lnet/minecraft/world/WorldServer;setBlock(IIILnet/minecraft/block/Block;)Z": "Lnet/minecraft/world/WorldServer;func_147449_b(IIILnet/minecraft/block/Block;)Z"
+    }
+  },
+  "data": {
+    "searge": {
+      "net/loliland/mctags/mixins/common/block/BlockPortalSizeMixin": {
+        "func_150858_a()I": "Lnet/minecraft/block/BlockPortal$Size;func_150858_a()I",
+        "Lnet/minecraft/init/Blocks;obsidian:Lnet/minecraft/block/Block;": "Lnet/minecraft/init/Blocks;field_150343_Z:Lnet/minecraft/block/Block;",
+        "func_150853_a(IIII)I": "Lnet/minecraft/block/BlockPortal$Size;func_150853_a(IIII)I"
+      },
+      "net/loliland/mctags/mixins/common/worldgen/WorldGenSpikesMixin": {
+        "generate(Lnet/minecraft/world/World;Ljava/util/Random;III)Z": "Lnet/minecraft/world/gen/feature/WorldGenSpikes;func_76484_a(Lnet/minecraft/world/World;Ljava/util/Random;III)Z",
+        "Lnet/minecraft/world/World;setBlock(IIILnet/minecraft/block/Block;II)Z": "Lnet/minecraft/world/World;func_147465_d(IIILnet/minecraft/block/Block;II)Z"
+      },
+      "net/loliland/mctags/mixins/common/entity/EntityWitchMixin": {
+        "Lnet/minecraft/entity/monster/EntityWitch;dropItem(Lnet/minecraft/item/Item;I)Lnet/minecraft/entity/item/EntityItem;": "Lnet/minecraft/entity/monster/EntityWitch;func_145779_a(Lnet/minecraft/item/Item;I)Lnet/minecraft/entity/item/EntityItem;",
+        "dropFewItems(ZI)V": "Lnet/minecraft/entity/monster/EntityWitch;func_70628_a(ZI)V"
+      },
+      "net/loliland/mctags/mixins/common/block/BlockLiquidMixin": {
+        "Lnet/minecraft/world/World;setBlock(IIILnet/minecraft/block/Block;)Z": "Lnet/minecraft/world/World;func_147449_b(IIILnet/minecraft/block/Block;)Z",
+        "func_149805_n(Lnet/minecraft/world/World;III)V": "Lnet/minecraft/block/BlockLiquid;func_149805_n(Lnet/minecraft/world/World;III)V"
+      },
+      "net/loliland/mctags/mixins/common/entity/EntityVillagerMixin": {
+        "func_146089_b(Lnet/minecraft/village/MerchantRecipeList;Lnet/minecraft/item/Item;Ljava/util/Random;F)V": "Lnet/minecraft/entity/passive/EntityVillager;func_146089_b(Lnet/minecraft/village/MerchantRecipeList;Lnet/minecraft/item/Item;Ljava/util/Random;F)V"
+      },
+      "net/loliland/mctags/mixins/common/teleport/TeleporterMixin": {
+        "makePortal(Lnet/minecraft/entity/Entity;)Z": "Lnet/minecraft/world/Teleporter;func_85188_a(Lnet/minecraft/entity/Entity;)Z",
+        "placeInPortal(Lnet/minecraft/entity/Entity;DDDF)V": "Lnet/minecraft/world/Teleporter;func_77185_a(Lnet/minecraft/entity/Entity;DDDF)V",
+        "Lnet/minecraft/world/WorldServer;setBlock(IIILnet/minecraft/block/Block;II)Z": "Lnet/minecraft/world/WorldServer;func_147465_d(IIILnet/minecraft/block/Block;II)Z",
+        "Lnet/minecraft/world/WorldServer;setBlock(IIILnet/minecraft/block/Block;)Z": "Lnet/minecraft/world/WorldServer;func_147449_b(IIILnet/minecraft/block/Block;)Z"
+      }
+    }
+  }
+}

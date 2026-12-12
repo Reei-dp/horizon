@@ -1,0 +1,140 @@
+{
+  "mappings": {
+    "net/loliland/lolidimensions/mixins/common/MixinBlockPortalSize": {
+      "func_150859_c": "Lnet/minecraft/block/BlockPortal$Size;func_150859_c()V"
+    },
+    "net/loliland/lolidimensions/mixins/client/MixinGuiIngameForge": {
+      "Lnet/minecraftforge/client/GuiIngameForge;renderVignette(FII)V": "Lnet/minecraftforge/client/GuiIngameForge;func_73829_a(FII)V",
+      "Lnet/minecraft/client/renderer/OpenGlHelper;glBlendFunc(IIII)V": "Lnet/minecraft/client/renderer/OpenGlHelper;func_148821_a(IIII)V",
+      "renderGameOverlay": "Lnet/minecraftforge/client/GuiIngameForge;func_73830_a(FZII)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinSkeletonEntity": {
+      "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntitySkeleton;<init>(Lnet/minecraft/world/World;)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityGhast": {
+      "Lnet/minecraft/world/World;getClosestVulnerablePlayerToEntity(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;": "Lnet/minecraft/world/World;func_72856_b(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+      "updateEntityActionState()V": "Lnet/minecraft/entity/monster/EntityGhast;func_70626_be()V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityWitch": {
+      "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntityWitch;<init>(Lnet/minecraft/world/World;)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntitySilverfish": {
+      "findPlayerToAttack()Lnet/minecraft/entity/Entity;": "Lnet/minecraft/entity/monster/EntitySilverfish;func_70782_k()Lnet/minecraft/entity/Entity;"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityZombie": {
+      "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntityZombie;<init>(Lnet/minecraft/world/World;)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntitySlime": {
+      "Lnet/minecraft/world/World;getClosestVulnerablePlayerToEntity(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;": "Lnet/minecraft/world/World;func_72856_b(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+      "updateEntityActionState()V": "Lnet/minecraft/entity/monster/EntitySlime;func_70626_be()V"
+    },
+    "net/loliland/lolidimensions/mixins/common/MixinBlockPortal": {
+      "func_150000_e": "Lnet/minecraft/block/BlockPortal;func_150000_e(Lnet/minecraft/world/World;III)Z"
+    },
+    "net/loliland/lolidimensions/mixins/client/MixinMusicTicker": {
+      "update()V": "Lnet/minecraft/client/audio/MusicTicker;func_73660_a()V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntitySpider": {
+      "findPlayerToAttack()Lnet/minecraft/entity/Entity;": "Lnet/minecraft/entity/monster/EntitySpider;func_70782_k()Lnet/minecraft/entity/Entity;"
+    },
+    "net/loliland/lolidimensions/mixins/common/MixinItemBucket": {
+      "Lnet/minecraft/world/WorldProvider;isHellWorld:Z": "Lnet/minecraft/world/WorldProvider;field_76575_d:Z",
+      "tryPlaceContainedLiquid(Lnet/minecraft/world/World;III)Z": "Lnet/minecraft/item/ItemBucket;func_77875_a(Lnet/minecraft/world/World;III)Z"
+    },
+    "net/loliland/lolidimensions/mixins/common/MixinBlockRailBase": {
+      "func_150052_a": "Lnet/minecraft/block/BlockRailBase;func_150052_a(Lnet/minecraft/world/World;IIIZ)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityCreeper": {
+      "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntityCreeper;<init>(Lnet/minecraft/world/World;)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/MixinBlockIce": {
+      "harvestBlock(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;IIII)V": "Lnet/minecraft/block/BlockIce;func_149636_a(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;IIII)V",
+      "Lnet/minecraft/world/WorldProvider;isHellWorld:Z": "Lnet/minecraft/world/WorldProvider;field_76575_d:Z",
+      "updateTick(Lnet/minecraft/world/World;IIILjava/util/Random;)V": "Lnet/minecraft/block/BlockIce;func_149674_a(Lnet/minecraft/world/World;IIILjava/util/Random;)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityEnderman": {
+      "findPlayerToAttack()Lnet/minecraft/entity/Entity;": "Lnet/minecraft/entity/monster/EntityEnderman;func_70782_k()Lnet/minecraft/entity/Entity;"
+    },
+    "net/loliland/lolidimensions/mixins/client/MixinRenderGlobal": {
+      "renderClouds": "Lnet/minecraft/client/renderer/RenderGlobal;func_72718_b(F)V",
+      "renderSky": "Lnet/minecraft/client/renderer/RenderGlobal;func_72714_a(F)V"
+    },
+    "net/loliland/lolidimensions/mixins/common/MixinBlockDynamicLiquid": {
+      "Lnet/minecraft/world/WorldProvider;isHellWorld:Z": "Lnet/minecraft/world/WorldProvider;field_76575_d:Z",
+      "updateTick(Lnet/minecraft/world/World;IIILjava/util/Random;)V": "Lnet/minecraft/block/BlockDynamicLiquid;func_149674_a(Lnet/minecraft/world/World;IIILjava/util/Random;)V"
+    },
+    "net/loliland/lolidimensions/mixins/client/MixinCreativeTabs": {
+      "displayAllReleventItems": "Lnet/minecraft/creativetab/CreativeTabs;func_78018_a(Ljava/util/List;)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "net/loliland/lolidimensions/mixins/common/MixinBlockPortalSize": {
+        "func_150859_c": "Lnet/minecraft/block/BlockPortal$Size;func_150859_c()V"
+      },
+      "net/loliland/lolidimensions/mixins/client/MixinGuiIngameForge": {
+        "Lnet/minecraftforge/client/GuiIngameForge;renderVignette(FII)V": "Lnet/minecraftforge/client/GuiIngameForge;func_73829_a(FII)V",
+        "Lnet/minecraft/client/renderer/OpenGlHelper;glBlendFunc(IIII)V": "Lnet/minecraft/client/renderer/OpenGlHelper;func_148821_a(IIII)V",
+        "renderGameOverlay": "Lnet/minecraftforge/client/GuiIngameForge;func_73830_a(FZII)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinSkeletonEntity": {
+        "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntitySkeleton;<init>(Lnet/minecraft/world/World;)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityGhast": {
+        "Lnet/minecraft/world/World;getClosestVulnerablePlayerToEntity(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;": "Lnet/minecraft/world/World;func_72856_b(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+        "updateEntityActionState()V": "Lnet/minecraft/entity/monster/EntityGhast;func_70626_be()V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityWitch": {
+        "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntityWitch;<init>(Lnet/minecraft/world/World;)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntitySilverfish": {
+        "findPlayerToAttack()Lnet/minecraft/entity/Entity;": "Lnet/minecraft/entity/monster/EntitySilverfish;func_70782_k()Lnet/minecraft/entity/Entity;"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityZombie": {
+        "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntityZombie;<init>(Lnet/minecraft/world/World;)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntitySlime": {
+        "Lnet/minecraft/world/World;getClosestVulnerablePlayerToEntity(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;": "Lnet/minecraft/world/World;func_72856_b(Lnet/minecraft/entity/Entity;D)Lnet/minecraft/entity/player/EntityPlayer;",
+        "updateEntityActionState()V": "Lnet/minecraft/entity/monster/EntitySlime;func_70626_be()V"
+      },
+      "net/loliland/lolidimensions/mixins/common/MixinBlockPortal": {
+        "func_150000_e": "Lnet/minecraft/block/BlockPortal;func_150000_e(Lnet/minecraft/world/World;III)Z"
+      },
+      "net/loliland/lolidimensions/mixins/client/MixinMusicTicker": {
+        "update()V": "Lnet/minecraft/client/audio/MusicTicker;func_73660_a()V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntitySpider": {
+        "findPlayerToAttack()Lnet/minecraft/entity/Entity;": "Lnet/minecraft/entity/monster/EntitySpider;func_70782_k()Lnet/minecraft/entity/Entity;"
+      },
+      "net/loliland/lolidimensions/mixins/common/MixinItemBucket": {
+        "Lnet/minecraft/world/WorldProvider;isHellWorld:Z": "Lnet/minecraft/world/WorldProvider;field_76575_d:Z",
+        "tryPlaceContainedLiquid(Lnet/minecraft/world/World;III)Z": "Lnet/minecraft/item/ItemBucket;func_77875_a(Lnet/minecraft/world/World;III)Z"
+      },
+      "net/loliland/lolidimensions/mixins/common/MixinBlockRailBase": {
+        "func_150052_a": "Lnet/minecraft/block/BlockRailBase;func_150052_a(Lnet/minecraft/world/World;IIIZ)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityCreeper": {
+        "<init>(Lnet/minecraft/world/World;)V": "Lnet/minecraft/entity/monster/EntityCreeper;<init>(Lnet/minecraft/world/World;)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/MixinBlockIce": {
+        "harvestBlock(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;IIII)V": "Lnet/minecraft/block/BlockIce;func_149636_a(Lnet/minecraft/world/World;Lnet/minecraft/entity/player/EntityPlayer;IIII)V",
+        "Lnet/minecraft/world/WorldProvider;isHellWorld:Z": "Lnet/minecraft/world/WorldProvider;field_76575_d:Z",
+        "updateTick(Lnet/minecraft/world/World;IIILjava/util/Random;)V": "Lnet/minecraft/block/BlockIce;func_149674_a(Lnet/minecraft/world/World;IIILjava/util/Random;)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/hostility/MixinEntityEnderman": {
+        "findPlayerToAttack()Lnet/minecraft/entity/Entity;": "Lnet/minecraft/entity/monster/EntityEnderman;func_70782_k()Lnet/minecraft/entity/Entity;"
+      },
+      "net/loliland/lolidimensions/mixins/client/MixinRenderGlobal": {
+        "renderClouds": "Lnet/minecraft/client/renderer/RenderGlobal;func_72718_b(F)V",
+        "renderSky": "Lnet/minecraft/client/renderer/RenderGlobal;func_72714_a(F)V"
+      },
+      "net/loliland/lolidimensions/mixins/common/MixinBlockDynamicLiquid": {
+        "Lnet/minecraft/world/WorldProvider;isHellWorld:Z": "Lnet/minecraft/world/WorldProvider;field_76575_d:Z",
+        "updateTick(Lnet/minecraft/world/World;IIILjava/util/Random;)V": "Lnet/minecraft/block/BlockDynamicLiquid;func_149674_a(Lnet/minecraft/world/World;IIILjava/util/Random;)V"
+      },
+      "net/loliland/lolidimensions/mixins/client/MixinCreativeTabs": {
+        "displayAllReleventItems": "Lnet/minecraft/creativetab/CreativeTabs;func_78018_a(Ljava/util/List;)V"
+      }
+    }
+  }
+}

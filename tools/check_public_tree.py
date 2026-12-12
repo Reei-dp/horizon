@@ -12,6 +12,9 @@ import sys
 import tempfile
 
 PRIVATE_ROOTS = {".local", "decompiled", "minecraft", "assets", "run", "logs"}
+# A third-party jar tree extracted beside the game for reference; its Java is
+# demo and library source, shipped as-is rather than as game code.
+EXTRACTED_REFERENCE = "extracted"
 PRIVATE_EXTENSIONS = {".jar", ".class", ".jfr", ".hprof", ".java"}
 ORIGINAL_JDK_TOOLS = {
     # Original observer of public Paper API events, with no server implementation code.
@@ -45,6 +48,10 @@ def prohibited(path):
     # Original Horizon mod sources may also be tracked.
     if parsed.suffix == ".java" and path.startswith(("mods/horizon/src/", "mods/horizon-lab/src/")):
         return not ("/dev/horizonlab/" in path)
+    # The extracted reference jar tree (Swing/JavaFX demos, fonts, library
+    # sources) ships its third-party Java as-is; it is not game code.
+    if parsed.parts and parsed.parts[0] == EXTRACTED_REFERENCE:
+        return False
     return (
         bool(parsed.parts and parsed.parts[0] in PRIVATE_ROOTS)
         or parsed.suffix.lower() in PRIVATE_EXTENSIONS

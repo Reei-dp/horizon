@@ -1,0 +1,85 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <!-- This module was also published with a richer model, Gradle metadata,  -->
+  <!-- which should be used instead. Do not delete the following line which  -->
+  <!-- is to indicate to Gradle or any Gradle module metadata file consumer  -->
+  <!-- that they should prefer consuming it instead. -->
+  <!-- do_not_remove: published-with-gradle-metadata -->
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>tools.jackson.jr</groupId>
+    <artifactId>jackson-jr-parent</artifactId>
+    <version>3.1.4</version>
+  </parent>
+  <artifactId>jackson-jr-objects</artifactId>
+  <name>Jackson-jr: Objects (main)</name>
+  <packaging>jar</packaging>
+  <description>Simple data-binding that builds directly on jackson-core (streaming),
+has no other dependencies, and provides additional builder-style content generator
+</description>
+  <url>https://github.com/FasterXML/jackson-jr</url>
+  <properties>
+    <!-- 01-Dec-2015, tatu: OSGi imports, exports should be fine with defaults from parent -->
+    <packageVersion.dir>tools/jackson/jr/ob</packageVersion.dir>
+    <packageVersion.package>${project.groupId}.ob</packageVersion.package>
+    <packageVersion.template.input>${basedir}/src/main/java/${packageVersion.dir}/PackageVersion.java.in</packageVersion.template.input>
+    <packageVersion.template.output>${generatedSourcesDir}/${packageVersion.dir}/PackageVersion.java</packageVersion.template.output>
+
+    <!-- for Reproducible Builds -->
+    <project.build.outputTimestamp>2026-05-29T20:41:44Z</project.build.outputTimestamp>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-annotations</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <configuration>
+          <links combine.children="append">
+            <link>http://fasterxml.github.com/jackson-core/javadoc/3.0</link>
+          </links>
+        </configuration>
+
+      </plugin>
+      <!-- 20-Feb-2024, tatu: Need Groovy compilation for one test
+         -->
+      <plugin>
+        <groupId>org.codehaus.gmaven</groupId>
+        <artifactId>gmaven-plugin</artifactId>
+        <version>1.5</version>
+        <executions>
+          <execution>
+           <goals>
+             <goal>testCompile</goal>
+           </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>com.google.code.maven-replacer-plugin</groupId>
+        <artifactId>replacer</artifactId>
+      </plugin>
+      <!-- 28-Apr-2025, tatu: SBOM generation [JSTEP-14] -->
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.gradlex</groupId>
+        <artifactId>gradle-module-metadata-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

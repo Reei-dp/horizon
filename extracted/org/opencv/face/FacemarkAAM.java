@@ -1,0 +1,22 @@
+//
+// This file is auto-generated. Please don't modify it!
+//
+package org.opencv.face;
+
+
+
+// C++: class FacemarkAAM
+
+public class FacemarkAAM extends FacemarkTrain {
+
+    protected FacemarkAAM(long addr) { super(addr); }
+
+    // internal usage only
+    public static FacemarkAAM __fromPtr__(long addr) { return new FacemarkAAM(addr); }
+
+
+
+    // native support for java finalize() or cleaner
+    private static native void delete(long nativeObj);
+
+}
