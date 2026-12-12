@@ -31,9 +31,9 @@ pub fn acquire(selection: &LaunchArguments) -> Option<Capture> {
         })();
         if let Err(error) = result {
             if is_refusal(&error) {
-                eprintln!("Horizon: {error}");
+                eprintln!("LoliRust: {error}");
             } else {
-                eprintln!("Horizon: cannot acquire launcher cache leases: {error}");
+                eprintln!("LoliRust: cannot acquire launcher cache leases: {error}");
             }
             std::process::exit(78);
         }
@@ -69,7 +69,7 @@ pub fn acquire(selection: &LaunchArguments) -> Option<Capture> {
     match result {
         Ok(capture) => Some(capture),
         Err(error) => {
-            eprintln!("Horizon: {error}");
+            eprintln!("LoliRust: {error}");
             std::process::exit(78);
         }
     }
@@ -322,7 +322,7 @@ mod tests {
         let stderr = String::from_utf8_lossy(&output.stderr);
         let line = stderr
             .lines()
-            .find(|line| line.starts_with("Horizon: "))
+            .find(|line| line.starts_with("LoliRust: "))
             .unwrap_or_else(|| panic!("{stderr}"));
         // The registry it read, and the fix for the usual cause: a launcher too old to
         // register the folder it starts the game from (#21353). A current launcher can meet
@@ -335,7 +335,7 @@ mod tests {
         assert!(
             line.ends_with(
                 "If your launcher isn't the newest, install it from \
-                 https://playhorizon.dev/download, then start Horizon with its Play button."
+                 https://playhorizon.dev/download, then start LoliRust with its Play button."
             ),
             "{stderr}"
         );
@@ -516,7 +516,7 @@ mod tests {
         assert!(is_refusal(&error));
         assert!(
             error.to_string().ends_with(
-                "game is being cleaned up by the launcher. Wait for it to finish, then start Horizon again."
+                "game is being cleaned up by the launcher. Wait for it to finish, then start LoliRust again."
             ),
             "{error}"
         );
@@ -715,7 +715,7 @@ mod tests {
                 Some("https://playhorizon.dev/download")
             ),
             format!(
-                r"C:\Horizon\versions\nightly isn't registered in C:\Horizon{}run-leases. If your launcher isn't the newest, install it from https://playhorizon.dev/download, then start Horizon with its Play button.",
+                r"C:\Horizon\versions\nightly isn't registered in C:\Horizon{}run-leases. If your launcher isn't the newest, install it from https://playhorizon.dev/download, then start LoliRust with its Play button.",
                 std::path::MAIN_SEPARATOR
             )
         );
@@ -723,13 +723,13 @@ mod tests {
         assert_eq!(
             unregistered(folder, Path::new(r"\\?\C:\Horizon"), None),
             format!(
-                r"C:\Horizon\versions\nightly isn't registered in C:\Horizon{}run-leases. If your launcher isn't the newest, update it, then start Horizon with its Play button.",
+                r"C:\Horizon\versions\nightly isn't registered in C:\Horizon{}run-leases. If your launcher isn't the newest, update it, then start LoliRust with its Play button.",
                 std::path::MAIN_SEPARATOR
             )
         );
         assert_eq!(
             busy(Some(Path::new(r"\\?\UNC\server\share\game"))),
-            r"\\server\share\game is being cleaned up by the launcher. Wait for it to finish, then start Horizon again."
+            r"\\server\share\game is being cleaned up by the launcher. Wait for it to finish, then start LoliRust again."
         );
         assert!(is_refusal(&lease_error(crate::runtime_leases::Error::Busy)));
         assert!(!is_refusal(&io::ErrorKind::NotFound.into()));

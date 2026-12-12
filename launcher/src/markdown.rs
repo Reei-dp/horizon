@@ -1,9 +1,8 @@
 //! Release notes: pulldown-cmark events into gpui elements.
-use crate::cull::Cull;
 use crate::theme::Theme;
 use gpui::{
-    div, prelude::*, px, AnyElement, Div, FontStyle, FontWeight, HighlightStyle, ScrollHandle,
-    SharedString, StyledText,
+    div, prelude::*, px, AnyElement, Div, FontStyle, FontWeight, HighlightStyle, SharedString,
+    StyledText,
 };
 use pulldown_cmark::{Event, HeadingLevel, Options, Parser, Tag, TagEnd};
 use std::ops::Range;
@@ -46,17 +45,6 @@ pub struct Notes(Vec<Block>);
 impl Notes {
     pub fn parse(source: &str) -> Notes {
         Notes(parse(source))
-    }
-
-    /// The blocks near `scroll`'s view; `cull` keeps the others' heights as spacers.
-    pub fn column(&self, t: &Theme, cull: &Cull, scroll: &ScrollHandle) -> Div {
-        frame(t).child(cull.column(
-            scroll,
-            self.0.len(),
-            gap(t),
-            |_| false,
-            |i| block(&self.0[i], t),
-        ))
     }
 }
 

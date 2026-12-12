@@ -166,19 +166,6 @@ pub(crate) fn text(step: theme::Step) -> Div {
 }
 
 /// A release's tag as a title: mono, so its digits read at a glance.
-pub(crate) fn version_tag(tag: &str) -> Div {
-    div()
-        .font_family(theme::MONO)
-        .text_size(px(22.))
-        .line_height(px(28.))
-        .font_weight(FontWeight::MEDIUM)
-        .child(
-            horizon_launcher::nightly::label(tag)
-                .or_else(|| build_import::label(tag))
-                .unwrap_or_else(|| tag.trim_start_matches('v').to_string()),
-        )
-}
-
 /// Horizon's mark: two stems, their reflection below, and the horizon across in the accent.
 pub(crate) fn mark(size: f32, t: &Theme) -> Div {
     let u = size / 16.;
@@ -229,14 +216,6 @@ pub(crate) fn keyboard(el: Stateful<Div>, t: &Theme) -> Stateful<Div> {
 /// Play, filling a button that clips what is drawn outside it, beside the button's own menu:
 /// [`keyboard`] with the ring inside its edge in `ink`, the label's colour. Where a
 /// controller's focus starts when nothing has it.
-pub(crate) fn keyboard_home_inside(el: Stateful<Div>, ink: gpui::Hsla) -> Stateful<Div> {
-    keyboard_ring(
-        el,
-        crate::pad_nav::Kind::Home,
-        vec![ring_shadow(ink, 2., true)],
-    )
-}
-
 /// A ring `spread` wide around (or, `inset`, inside) a control's edge. GPUI draws nothing for a
 /// shadow without blur: half a pixel keeps it crisp.
 fn ring_shadow(color: gpui::Hsla, spread: f32, inset: bool) -> gpui::BoxShadow {
@@ -519,37 +498,6 @@ pub(crate) enum PlayPress {
 
 /// Account state uses the same semantic colors as the launcher's other notices. Keep a
 /// distinct icon and the full label so color is never the only way to recognize a state.
-pub(crate) fn account_status_line(
-    status: Option<&account::session::Status>,
-    progress: Option<&str>,
-    t: &Theme,
-) -> Div {
-    use account::session::State;
-    let (icon, color, label) = if let Some(progress) = progress {
-        ("clock", t.muted, progress)
-    } else {
-        let (icon, color) = match status.map(|s| s.state) {
-            Some(State::Ready) => ("check", t.success),
-            Some(State::NeedsRefresh | State::Retry) => ("reload", t.warn),
-            Some(State::SignInRequired) => ("user", t.danger),
-            Some(State::OwnershipRequired) => ("info-box", t.danger),
-            None => ("info-box", t.muted),
-        };
-        (
-            icon,
-            color,
-            status.map_or("Sign-in not checked", |s| s.label()),
-        )
-    };
-    div()
-        .flex()
-        .items_center()
-        .gap(px(6.))
-        .text_color(color)
-        .child(blocks::icon(icon, 14., color))
-        .child(tr(label).to_owned())
-}
-
 /// Polling must handle each sign-in transition once. Replaying a completed sign-in
 /// restarts every account's status worker and leaves the UI perpetually checking.
 pub(crate) fn sign_in_change(
@@ -576,14 +524,6 @@ pub(crate) fn play_press(prepared: bool, owner: Option<bool>, busy: bool) -> Pla
 /// What Play's button says for `press`, so its label is what a click does: "Prepare & play"
 /// when it prepares first, "Sign in to play" when no account here owns the game (it does
 /// nothing then), "Play" otherwise (dimmed while the keychain is still being read).
-pub(crate) fn play_label(press: PlayPress, owner: Option<bool>) -> &'static str {
-    match (press, owner) {
-        (PlayPress::PrepareThenPlay, _) => "Prepare & play",
-        (PlayPress::Nothing, Some(false)) => "Sign in to play",
-        _ => "Play",
-    }
-}
-
 /// Whether a shortcut that starts the game at once (a server's Join, a world's Play, a friend's
 /// code, a pack's Play) starts it now: only when Play would play. Never while a preparation runs:
 /// the game would open on half-written files.
@@ -591,105 +531,7 @@ pub(crate) fn starts_now(prepared: bool, preparing: bool, running: bool) -> bool
     play_press(prepared, None, preparing || running) == PlayPress::Play
 }
 
-/// How the launcher's single running or starting game relates to the instance shown on Home.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum SelectedGameState<'a> {
-    Idle,
-    SelectedRunning { since: Instant },
-    OtherRunning { id: Option<&'a str> },
-    SelectedStarting,
-    OtherStarting { id: Option<&'a str> },
-}
-
-/// Classifies the running or starting game against `selected_id`, so Home's play-time line and
-/// Play/Stop controls only treat the started instance as running or starting (#20630).
-pub(crate) fn selected_game_state<'a>(
-    selected_id: Option<&str>,
-    client_running: bool,
-    client_run: Option<&'a (String, Instant)>,
-    starting_client: bool,
-    starting_instance: Option<&'a str>,
-) -> SelectedGameState<'a> {
-    if client_running {
-        match (selected_id, client_run) {
-            (Some(sel), Some((run_id, since))) if sel == run_id => {
-                SelectedGameState::SelectedRunning { since: *since }
-            }
-            (_, run) => SelectedGameState::OtherRunning {
-                id: run.map(|(id, _)| id.as_str()),
-            },
-        }
-    } else if starting_client {
-        match (selected_id, starting_instance) {
-            (Some(sel), Some(start_id)) if sel == start_id => SelectedGameState::SelectedStarting,
-            (_, start_id) => SelectedGameState::OtherStarting { id: start_id },
-        }
-    } else {
-        SelectedGameState::Idle
-    }
-}
-
-/// Looks up the active instance `id` in `instances`, returning its trimmed non-empty display name
-/// and whether that instance has its own selectable Home view (`Default` or `Own`) where Stop
-/// already lives.
-pub(crate) fn other_game_info<'a>(
-    instances: &'a [instances::Instance],
-    id: Option<&str>,
-) -> (Option<&'a str>, bool) {
-    let Some(instance) = id.and_then(|id| instances.iter().find(|i| i.id == id)) else {
-        return (None, false);
-    };
-    let name = Some(instance.name.trim()).filter(|s| !s.is_empty());
-    let has_home = matches!(
-        instance.kind,
-        instances::Kind::Default | instances::Kind::Own
-    );
-    (name, has_home)
-}
-
-/// Status caption shown on Home's primary button when another instance is running or starting.
-pub(crate) fn other_game_label(phase: crate::frame::RowPhase, name: Option<&str>) -> String {
-    let name = name.map(str::trim).filter(|s| !s.is_empty());
-    match (phase, name) {
-        (crate::frame::RowPhase::Running, Some(instance)) => {
-            trf("{instance} is running", &[("instance", instance)])
-        }
-        (crate::frame::RowPhase::Running, None) => tr("Another instance is running").into(),
-        (crate::frame::RowPhase::Starting, Some(instance)) => {
-            trf("{instance} is starting", &[("instance", instance)])
-        }
-        (crate::frame::RowPhase::Starting, None) => tr("Another instance is starting").into(),
-    }
-}
-
-/// Whether `tag` can start being deleted now: it is installed, no instance plays it (`used_by`),
-/// no install is writing it, and it is not already going. Another version deleting at the same
-/// time does not stop it.
-pub(crate) fn removable(
-    installed: &[String],
-    installing: Option<&str>,
-    removing: &[String],
-    used_by: &[&str],
-    tag: &str,
-) -> bool {
-    used_by.is_empty()
-        && installing != Some(tag)
-        && installed.iter().any(|t| t == tag)
-        && !removing.iter().any(|t| t == tag)
-}
-
-/// The row menu a press on a sidebar row leaves open: that row's, or none when it was already
-/// that row's (the ⋮ and a right click on the row toggle the same way).
-pub(crate) fn row_menu_after_press(
-    open: Option<(String, bool)>,
-    id: &str,
-) -> Option<(String, bool)> {
-    if open.as_ref().is_some_and(|(current, _)| current == id) {
-        return None;
-    }
-    Some((id.to_owned(), false))
-}
-
+/// A control the player cannot press: dimmed, no pointer cursor, no tab stop.
 pub(crate) fn disabled(b: Stateful<Div>) -> Stateful<Div> {
     b.opacity(theme::DISABLED).cursor_default().tab_stop(false)
 }
@@ -721,13 +563,6 @@ pub(crate) fn page_header(title: &str, description: &str, t: &Theme) -> Div {
 /// the call sites as they are.
 /// How an available update is named: a Nightly by its title ("Nightly 2026-10-28 · 0c02067"), a
 /// release by its tag.
-pub(crate) fn update_name(release: &Release) -> &str {
-    match release.nightly {
-        Some(_) => &release.name,
-        None => &release.tag,
-    }
-}
-
 pub(crate) fn index_row(
     _n: usize,
     name: impl IntoElement,
@@ -797,24 +632,6 @@ pub(crate) fn slot_row(
 }
 
 /// Microsoft account actions go below the profile in the fixed-width glass card.
-pub(crate) fn account_row(
-    slot: Option<Div>,
-    name: impl IntoElement,
-    detail: Option<AnyElement>,
-    actions: Div,
-    t: &Theme,
-) -> Div {
-    if glass_ui::flat() {
-        return div()
-            .flex()
-            .flex_col()
-            .min_w_0()
-            .child(slot_row(slot, name, detail, None, t))
-            .child(actions.flex_wrap().px(px(16.)).pb(px(12.)));
-    }
-    slot_row(slot, name, detail, Some(actions.into_any_element()), t)
-}
-
 /// A plate that stands apart from the page: notices, the console, the agents note.
 pub(crate) fn plate(t: &Theme) -> Div {
     blocks::panel(t)
@@ -900,76 +717,5 @@ pub(crate) fn short(path: &std::path::Path) -> String {
     match path.strip_prefix(&home) {
         Ok(rest) if !home.as_os_str().is_empty() => format!("~/{}", rest.display()),
         _ => path.display().to_string(),
-    }
-}
-
-/// A download's error as a player reads it: a lost connection is said plainly, without the
-/// address and the system's error code; any other error stays as it is.
-pub(crate) fn download_error(error: &str) -> String {
-    if error.starts_with("No connection") {
-        tr("Horizon couldn't reach the internet. Check your connection, then try again.")
-            .to_string()
-    } else {
-        error.to_string()
-    }
-}
-
-pub(crate) fn megabytes(bytes: u64) -> String {
-    if bytes < 1_000_000 {
-        return tr("under 1 MB").to_string();
-    }
-    trf(
-        "{count} MB",
-        &[("count", &format!("{:.0}", bytes as f64 / 1_000_000.0))],
-    )
-}
-
-/// A thin bar. A known fraction eases from its previous value; an unknown one shuttles slowly.
-/// Progress: a plate-coloured track filling with the accent; work of unknown length shuttles.
-pub(crate) fn progress_bar(fraction: Option<(f32, f32)>, t: &Theme) -> Div {
-    // Night: a thin accent line on a plate's colour, square like the art. Glass: the mockup's
-    // `Bar`, 4 px and round, in the accent's soft shade on white at 12 %.
-    let n = t.night;
-    let bar = div()
-        .absolute()
-        .top_0()
-        .bottom_0()
-        .bg(plate::alpha(n.accent, 1.))
-        .when(t.glass, |d| {
-            d.rounded_full()
-                .bg(glass_ui::color(glass_ui::look().accent_soft))
-        });
-    let track = div()
-        .relative()
-        .flex_1()
-        .h(px(6.))
-        .bg(plate::alpha(n.card_hi, n.card_hi_alpha))
-        .overflow_hidden()
-        .when(t.glass, |d| {
-            d.h(px(4.))
-                .rounded_full()
-                .bg(glass_ui::white(horizon_theme::glass::fill::ACTIVE))
-        });
-    match fraction {
-        Some((from, to)) => {
-            let (from, to) = (from.clamp(0.02, 1.), to.clamp(0.02, 1.));
-            track.child(bar.left_0().with_animation(
-                ElementId::named_usize("bar", (to * 1000.) as usize),
-                Animation::new(theme::MOVE).with_easing(ease_out_quint()),
-                move |d, p| d.w(relative(from + (to - from) * p)),
-            ))
-        }
-        // Reduced motion holds the shuttle still where it can be seen (GPUI freezes a repeating
-        // animation at its start, off the track).
-        None if motion::still() => track.child(bar.left(relative(0.35)).w(relative(0.3))),
-        None => track.child(
-            bar.w(relative(0.3)).with_animation(
-                "shuttle",
-                Animation::new(Duration::from_millis(1600))
-                    .repeat()
-                    .with_easing(gpui::ease_in_out),
-                |d, p| d.left(relative(-0.3 + 1.3 * p)),
-            ),
-        ),
     }
 }

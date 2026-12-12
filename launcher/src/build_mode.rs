@@ -4,7 +4,7 @@
 //! and the actions.
 use super::*;
 use crate::glass_ui as ui;
-use native_mods::{Profile, Route, Stage};
+use native_mods::{Profile, Stage};
 use native_status::State;
 use std::rc::Rc;
 
@@ -18,18 +18,6 @@ pub(super) struct NativeStateMemo {
 }
 
 impl NativeStateMemo {
-    pub(super) fn preview(state: State, unbuilt: Vec<String>) -> Self {
-        Self {
-            state: Some(state),
-            unbuilt,
-            ..Self::default()
-        }
-    }
-
-    fn mod_unbuilt(&self, id: &str) -> Option<bool> {
-        self.state.map(|_| self.unbuilt.iter().any(|u| u == id))
-    }
-
     fn finish(&mut self, key: &Rc<str>, state: State, unbuilt: Vec<String>) -> bool {
         if !Rc::ptr_eq(&self.key, key) {
             return false;
@@ -40,56 +28,10 @@ impl NativeStateMemo {
     }
 }
 
-/// The running or finished native snapshot; serialize readers to avoid racing cache leases.
-pub(super) struct RouteMemo {
-    key: String,
-    result: Option<Result<native_mods::Routes, String>>,
-}
-
 /// The update check for one instance and newer game, while it runs (`None`) and once it ended.
 pub(super) struct UpdateMemo {
     key: String,
     result: Option<Result<native_mods::UpdateCheck, String>>,
-}
-
-/// What a mod in the list is.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum ModKind {
-    /// Rust compiled into the game.
-    Native,
-    /// A sandboxed `mod.wasm`: never needs a build.
-    Wasm,
-    /// Data and assets only.
-    Content,
-}
-
-impl ModKind {
-    pub(super) fn of(manifest: &horizon_platform::mod_package::manifest::Manifest) -> Self {
-        if manifest.native.is_some() {
-            Self::Native
-        } else if manifest.wasm.is_some() {
-            Self::Wasm
-        } else {
-            Self::Content
-        }
-    }
-
-    /// What the badge means, for its tooltip.
-    pub(super) fn hint(self) -> &'static str {
-        match self {
-            Self::Native => tr("Has its own program code. It runs inside your game and is built on this computer, so it needs your permission first."),
-            Self::Wasm => tr("Has its own program code, run in a protected sandbox. It never needs a build."),
-            Self::Content => tr("Only data and pictures, no program code. It never needs a build."),
-        }
-    }
-
-    pub(super) fn label(self) -> &'static str {
-        match self {
-            Self::Native => tr("Native"),
-            Self::Wasm => tr("WebAssembly"),
-            Self::Content => tr("Content"),
-        }
-    }
 }
 
 /// The colours a card or chip draws with, in either look.
@@ -127,20 +69,6 @@ impl Pal {
                 danger: t.danger,
             }
         }
-    }
-}
-
-/// What a native mod's chip and menu say about how it reaches the game.
-pub(super) struct RouteFacts {
-    glyph: &'static str,
-    color: Hsla,
-    headline: SharedString,
-    reason: String,
-}
-
-impl RouteFacts {
-    pub(super) fn color(&self) -> Hsla {
-        self.color
     }
 }
 
@@ -187,9 +115,6 @@ impl Launcher {
 
     /// The mods the selected instance's native build left out, as the build recorded them.
     pub(super) fn native_left_out(&self) -> Vec<native_mods::LeftOut> {
-        if self.mod_preview.active {
-            return self.mod_preview.left_out.clone();
-        }
         self.selected_instance()
             .and_then(|instance| self.version_of(instance))
             .and_then(|version| self.native_build_of(version))
@@ -235,9 +160,6 @@ impl Launcher {
         pal: Pal,
         cx: &mut Context<Self>,
     ) -> Option<Div> {
-        if let Some(check) = self.mod_preview.update.clone() {
-            return Some(self.update_panel(check, "nightly-2026-11-10", String::new(), pal, cx));
-        }
         if self.native_step.is_some() || self.settings.native_mods_allowed_at.is_none() {
             return None;
         }
@@ -358,9 +280,6 @@ impl Launcher {
         instance: &instances::Instance,
         cx: &mut Context<Self>,
     ) -> Option<State> {
-        if let Some(state) = self.mod_preview.state.filter(|_| self.mod_preview.active) {
-            return Some(state);
-        }
         let version = self.version_of(instance).cloned();
         let home = self.mods.home();
         let profile = Profile::Optimized;
@@ -409,11 +328,6 @@ impl Launcher {
     }
 
     /// Whether native mod `id` of the selected instance waits for a build.
-    pub(super) fn native_mod_unbuilt(&self, id: &str, cx: &mut Context<Self>) -> Option<bool> {
-        self.native_state_of(self.selected_instance()?, cx)?;
-        self.mods.native_state.borrow().as_ref()?.mod_unbuilt(id)
-    }
-
     /// A bordered panel, as the build card and its warning sit on the page.
     pub(super) fn panel(&self) -> Div {
         let t = self.theme;
@@ -596,33 +510,21 @@ impl Launcher {
     /// another try once the connection is back.
     fn refusal_button(&self, error: &str, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
         let t = self.theme;
-        Some(match native_mods::sdk_cache::way_on(error)? {
-            native_mods::sdk_cache::WayOn::OtherBuild => {
-                let instance = self.selected_instance()?.clone();
-                button(
-                    "native-change-version",
-                    tr("Change version"),
-                    Kind::Primary,
-                    &t,
-                )
-                .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                    this.open_instance_sheet(instance.clone(), glass_sheet::SheetTab::Installation);
-                    cx.notify();
-                }))
-            }
-            native_mods::sdk_cache::WayOn::Report => {
+        match native_mods::sdk_cache::way_on(error)? {
+            native_mods::sdk_cache::WayOn::OtherBuild => None,
+            native_mods::sdk_cache::WayOn::Report => Some(
                 button("native-report", tr("Report"), Kind::Primary, &t)
-                    .on_click(|_, _, cx| cx.open_url(&backend::issues_url()))
-            }
-            native_mods::sdk_cache::WayOn::Retry => {
+                    .on_click(|_, _, cx| cx.open_url(&backend::issues_url())),
+            ),
+            native_mods::sdk_cache::WayOn::Retry => Some(
                 button("native-retry", tr("Try again"), Kind::Primary, &t).on_click(cx.listener(
                     |this, _: &ClickEvent, _, cx| {
                         this.build_native();
                         cx.notify();
                     },
-                ))
-            }
-        })
+                )),
+            ),
+        }
     }
 
     /// The button that switches a mod that stopped the build off, as its row's menu does.
@@ -641,7 +543,6 @@ impl Launcher {
                     .map(Err);
             this.native_error = None;
             this.native_failed_mods.clear();
-            this.instance_mods_changed();
             cx.notify();
         }))
     }
@@ -801,420 +702,10 @@ impl Launcher {
             .child(text_in(13., pal.muted).truncate().child(step.to_owned()))
             .children(self.first_build.map(|bytes| {
                 text_in(13., pal.muted).child(trf(
-                    "First time only: Horizon downloads a compiler ({size}) and the mod tools for this game. Later builds take seconds.",
+                    "First time only: LoliRust downloads a compiler ({size}) and the mod tools for this game. Later builds take seconds.",
                     &[("size", &storage::format_bytes(bytes))],
                 ))
             }))
-    }
-
-    /// Each turned-on native mod's route; filesystem and release reads never run while drawing.
-    pub(super) fn native_routes(&self, cx: &mut Context<Self>) -> native_mods::Routes {
-        if self.mod_preview.active {
-            return self.mod_preview.routes.clone();
-        }
-        let home = self.mods.home();
-        let plays = self
-            .selected_instance()
-            .and_then(|instance| self.version_of(instance));
-        let base = native_mods::base_for(plays.map(String::as_str), &self.installed, false);
-        let key = format!(
-            "{}{:?}",
-            native_status::fingerprint(&home, base.as_deref()),
-            self.settings.native_mods_allowed_at
-        );
-        let mut memo = self.mods.native_routes.borrow_mut();
-        if let Some(previous) = memo.as_ref() {
-            let Some(result) = &previous.result else {
-                return native_mods::Routes::default();
-            };
-            if previous.key == key {
-                return result.as_ref().ok().cloned().unwrap_or_default();
-            }
-        }
-        *memo = Some(RouteMemo {
-            key: key.clone(),
-            result: None,
-        });
-        drop(memo);
-        let work = cx.background_executor().spawn(async move {
-            native_mods::routes(&home, base.as_deref()).map_err(String::from)
-        });
-        cx.spawn(async move |this, cx| {
-            let result = work.await;
-            let _ = this.update(cx, |this, cx| {
-                *this.mods.native_routes.borrow_mut() = Some(RouteMemo {
-                    key,
-                    result: Some(result),
-                });
-                cx.notify();
-            });
-        })
-        .detach();
-        native_mods::Routes::default()
-    }
-
-    /// What the chip and menu of native mod `mod_id` say: its glyph and colour, a headline and why.
-    pub(super) fn route_facts(&self, mod_id: &str, cx: &mut Context<Self>) -> Option<RouteFacts> {
-        let pal = Pal::of(&self.theme);
-        let instance = self.selected_instance()?;
-        let state = self.native_state_of(instance, cx)?;
-        let busy = self.native_step.is_some();
-        let building = busy && self.native_for.as_deref() == Some(instance.id.as_str());
-        let routes = self.native_routes(cx);
-        let mine = self.native_for.as_deref() == Some(instance.id.as_str());
-        let stop = self.worlds_stop(mine);
-        let route = routes
-            .mods
-            .iter()
-            .find(|(id, _)| id == mod_id)
-            .map(|(_, r)| r)?;
-        let (glyph, color, headline, reason): (&str, Hsla, SharedString, String) = if building {
-            (
-                "refresh",
-                pal.accent,
-                tr("Building").into(),
-                tr("The build is running. Cancel it from the card above.").to_string(),
-            )
-        } else if busy {
-            (
-                "refresh",
-                pal.muted,
-                tr("Another build is running").into(),
-                tr("This instance's build waits until it finishes.").to_string(),
-            )
-        } else if self
-            .mods
-            .unbuilt
-            .as_ref()
-            .is_some_and(|(of, ids)| of == &instance.id && ids.iter().any(|id| id == mod_id))
-        {
-            // Its fit was only a prediction: the compile said otherwise, until the next build.
-            (
-                "information-circle",
-                pal.warn,
-                native_mods::fit::didnt_build_headline(mod_id).into(),
-                if stop.is_some() {
-                    native_mods::fit::did_not_build_pending(mod_id)
-                } else {
-                    native_mods::fit::did_not_build_last(mod_id)
-                },
-            )
-        } else if state == State::UpToDate {
-            (
-                "tick-02",
-                pal.success,
-                tr("Nothing to build").into(),
-                tr("Your game already has this mod.").to_string(),
-            )
-        } else {
-            match route {
-                Route::Invalid { reason } => ("information-circle", pal.warn, tr("Needs attention").into(), reason.clone()),
-                Route::Prebuilt => (
-                    "flash",
-                    pal.accent,
-                    tr("Needs no build by itself").into(),
-                    tr("This mod uses the game as it ships, so Horizon can start without building when every enabled mod is like this.").to_string(),
-                ),
-                // Made for another build: it fits this one, and the build compiles it as usual.
-                Route::Fits { line } => ("tick-02", pal.success, tr("Fits this game").into(), line.clone()),
-                // It stays installed; the build leaves it out and says so.
-                Route::Unfit {
-                    headline,
-                    line,
-                    actions,
-                    pending_actions,
-                } => (
-                    "information-circle",
-                    pal.warn,
-                    headline.clone().into(),
-                    match stop.filter(|stake| stake.mods.iter().any(|id| id == mod_id)) {
-                        Some(_) => format!("{line}\n{pending_actions}"),
-                        None => format!("{line}\n{actions}"),
-                    },
-                ),
-            }
-        };
-        Some(RouteFacts {
-            glyph,
-            color,
-            headline,
-            reason,
-        })
-    }
-
-    /// The chip that says how `mod_id` reaches the game, with its menu when open.
-    pub(super) fn route_chip(&self, mod_id: &str, cx: &mut Context<Self>) -> Option<AnyElement> {
-        let t = self.theme;
-        let facts = self.route_facts(mod_id, cx)?;
-        let (glyph, color) = (facts.glyph, facts.color);
-        let open = self.mods.route_open.as_deref() == Some(mod_id);
-        let id = mod_id.to_owned();
-        let chip = crate::keyboard(
-            div()
-                .id(SharedString::from(format!("route-{mod_id}")))
-                .flex()
-                .flex_none()
-                .items_center()
-                .justify_center()
-                .size(px(28.))
-                .rounded(px(8.))
-                .bg(color.opacity(if open { 0.24 } else { 0.14 }))
-                .cursor_pointer()
-                .child(ui::icon(glyph, 16., color)),
-            &t,
-        )
-        .on_click(cx.listener({
-            let id = id.clone();
-            move |this, _: &ClickEvent, _, cx| {
-                this.mods.route_open = match this.mods.route_open.as_deref() {
-                    Some(open) if open == id => None,
-                    _ => Some(id.clone()),
-                };
-                cx.notify();
-            }
-        }));
-        let mut wrap = div().relative().flex_none().child(chip);
-        if open {
-            wrap = wrap.child(
-                gpui::deferred(
-                    div().absolute().top(px(34.)).right_0().child(
-                        gpui::anchored()
-                            .anchor(gpui::Anchor::TopRight)
-                            .child(self.route_menu(mod_id, &facts, cx)),
-                    ),
-                )
-                .with_priority(1),
-            );
-        }
-        Some(wrap.into_any_element())
-    }
-
-    /// The menu under a native mod's chip (or its status in the glass look): the headline and
-    /// why, then what can be done about it.
-    pub(super) fn route_menu(
-        &self,
-        mod_id: &str,
-        facts: &RouteFacts,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
-        let t = self.theme;
-        let pal = Pal::of(&t);
-        let (headline, reason) = (facts.headline.clone(), facts.reason.clone());
-        let instance = self.selected_instance().map(|i| i.id.clone());
-        let state = self
-            .selected_instance()
-            .and_then(|i| self.native_state_of(i, cx))
-            .unwrap_or(State::NoMods);
-        let busy = self.native_step.is_some();
-        let mine = self.native_for.is_some() && self.native_for == instance;
-        let stop = self.worlds_stop(mine);
-        let id = mod_id.to_owned();
-        let home = self.mods.home();
-        // A mod the stop names is decided on the panel: turning it off here would skip the
-        // backup that keeps its worlds' content.
-        let named = self.stop_names(mod_id);
-        let off = {
-            let id = id.clone();
-            ui::menu_item(
-                "route-off",
-                trf("Turn off {mod}", &[("mod", mod_id)]).into(),
-                if named {
-                    tr("Choose what to do about your worlds first").to_string()
-                } else {
-                    tr("Keeps the file, leaves it out of the game").to_string()
-                },
-                busy || named,
-                &t,
-            )
-            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                if this.native_step.is_some() || named {
-                    return;
-                }
-                this.mods.message = horizon_launcher::browser::java::set_enabled(&home, &id, false)
-                    .err()
-                    .map(Err);
-                this.mods.route_open = None;
-                this.instance_mods_changed();
-                cx.notify();
-            }))
-        };
-        let worlds_pending = stop.is_some();
-        let build_now = ui::menu_item(
-            "route-build",
-            tr("Build now").into(),
-            if worlds_pending {
-                tr("Choose what to do about your worlds first").to_string()
-            } else {
-                tr("Builds the game with your mods").to_string()
-            },
-            busy || state == State::NoMods || worlds_pending,
-            &t,
-        )
-        .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-            if this.native_step.is_some() || worlds_pending {
-                return;
-            }
-            this.mods.route_open = None;
-            if this.settings.native_mods_allowed_at.is_some() {
-                this.build_native();
-            } else {
-                this.request_native_build_consent();
-            }
-            cx.notify();
-        }));
-        let log = ui::menu_item(
-            "route-log",
-            tr("Show last log").into(),
-            tr("What the last build printed").to_string(),
-            false,
-            &t,
-        )
-        .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-            this.mods.route_open = None;
-            this.native_log_open();
-            cx.notify();
-        }));
-        let backing = if ui::light() {
-            gpui::white().opacity(0.94)
-        } else {
-            ui::color(0x16112b).opacity(0.94)
-        };
-        // Native mods run as real code: until the player allows them, the menu offers the
-        // trust notice (the glass rows have no button of their own for it).
-        let allow = (t.glass && self.settings.native_mods_allowed_at.is_none()).then(|| {
-            let id = id.clone();
-            ui::menu_item(
-                "route-allow",
-                tr("Allow native mods").into(),
-                tr("Native mods have access to your computer.").to_string(),
-                false,
-                &t,
-            )
-            .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                this.mods.route_open = None;
-                this.pending_consent = Some(PendingConsent::Local(id.clone()));
-                cx.notify();
-            }))
-        });
-        let menu = ui::popover(280.)
-            .bg(backing)
-            .id("route-menu")
-            .occlude()
-            .on_mouse_down_out(cx.listener(|this, _: &MouseDownEvent, _, cx| {
-                this.mods.route_open = None;
-                cx.notify();
-            }))
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .gap(px(2.))
-                    .px(px(12.))
-                    .py(px(8.))
-                    .child(
-                        text_in(14., pal.ink)
-                            .font_weight(FontWeight::MEDIUM)
-                            .child(headline),
-                    )
-                    .children(reason.split('\n').map(|paragraph| {
-                        text_in(12., pal.muted)
-                            .pb(px(4.))
-                            .child(paragraph.to_owned())
-                    })),
-            )
-            .child(off)
-            .child(build_now)
-            .child(log)
-            .children(allow);
-        menu
-    }
-
-    /// Declared game internals beside the mod's route.
-    pub(super) fn internals_chip(&self, file: &str, paths: &[String]) -> Option<Stateful<Div>> {
-        if paths.is_empty() {
-            return None;
-        }
-        let pal = Pal::of(&self.theme);
-        let paths = paths.to_vec();
-        let count = paths.len().to_string();
-        let background = self.theme.well;
-        Some(
-            div()
-                .id(SharedString::from(format!("internals-{file}")))
-                .flex()
-                .flex_none()
-                .items_center()
-                .h(px(18.))
-                .px(px(7.))
-                .rounded_full()
-                .bg(pal.faint)
-                .child(
-                    text_in(11., pal.muted)
-                        .child(trf("Uses game internals ({count})", &[("count", &count)])),
-                )
-                .tooltip(move |_, cx| {
-                    cx.new(|_| NoteTooltip {
-                        lines: paths.clone(),
-                        ink: pal.ink,
-                        background,
-                    })
-                    .into()
-                }),
-        )
-    }
-
-    /// `control` with `reason` shown on hover: how a disabled control says why.
-    pub(super) fn with_reason(&self, control: Stateful<Div>, reason: &str) -> Stateful<Div> {
-        let ink = Pal::of(&self.theme).ink;
-        let background = self.theme.well;
-        let reason = reason.to_owned();
-        control.tooltip(move |_, cx| {
-            cx.new(|_| NoteTooltip {
-                lines: vec![reason.clone()],
-                ink,
-                background,
-            })
-            .into()
-        })
-    }
-
-    /// The kind badge beside a mod's name.
-    pub(super) fn kind_badge(&self, kind: ModKind) -> Stateful<Div> {
-        let pal = Pal::of(&self.theme);
-        let badge = div()
-            .id(SharedString::from(format!("kind-{}", kind.label())))
-            .flex()
-            .flex_none()
-            .items_center()
-            .h(px(18.))
-            .px(px(7.))
-            .rounded_full()
-            .bg(pal.faint)
-            .child(text_in(11., pal.muted).child(kind.label()));
-        self.with_reason(badge, kind.hint())
-    }
-}
-
-/// A tooltip of text lines: a mod's declared internals, or why a control is disabled.
-struct NoteTooltip {
-    lines: Vec<String>,
-    ink: Hsla,
-    background: Hsla,
-}
-
-impl Render for NoteTooltip {
-    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        div()
-            .flex()
-            .flex_col()
-            .p(px(8.))
-            .rounded(px(8.))
-            .bg(self.background)
-            .children(
-                self.lines
-                    .iter()
-                    .map(|path| text_in(12., self.ink).child(path.clone())),
-            )
     }
 }
 
@@ -1256,16 +747,5 @@ mod native_state_tests {
         assert!(memo.finish(&current, State::NotBuilt, vec!["mod".into()]));
         assert!(!memo.finish(&old, State::UpToDate, vec![]));
         assert_eq!(memo.state, Some(State::NotBuilt));
-        assert_eq!(memo.mod_unbuilt("mod"), Some(true));
-    }
-
-    #[test]
-    fn a_mod_status_is_pending_until_the_scan_finishes() {
-        let mut memo = NativeStateMemo::default();
-        let key = memo.key.clone();
-        assert_eq!(memo.mod_unbuilt("ready"), None);
-        assert!(memo.finish(&key, State::NotBuilt, vec!["unbuilt".into()]));
-        assert_eq!(memo.mod_unbuilt("ready"), Some(false));
-        assert_eq!(memo.mod_unbuilt("unbuilt"), Some(true));
     }
 }

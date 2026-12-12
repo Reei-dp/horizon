@@ -251,7 +251,7 @@ fn problems_say_what_to_do() {
     assert!(port.message.contains("already used"), "{}", port.message);
     assert!(matches!(port.fix, Some(Fix::UsePort(p)) if p > 25565));
     let files = Problem::explain_with(
-        "horizon-server: no prepared game files. Horizon reads them from",
+        "horizon-server: no prepared game files. LoliRust reads them from",
         "",
         &dir,
     );
@@ -447,7 +447,7 @@ fn only_horizon_server_tasks_are_background_servers() {
         "horizon-server-survival",
         "OneDrive Update",
         "horizon-serverless",
-        "Horizon-Server-x",
+        "LoliRust-Server-x",
     ];
     assert_eq!(
         horizon_tasks(tasks.map(String::from).to_vec()),

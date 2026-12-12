@@ -702,7 +702,7 @@ pub fn kept_note(dir: &Path, ours: Option<&Path>) -> Option<String> {
             .collect::<Vec<_>>()
             .join(", ");
         crate::i18n::trf(
-            "Horizon left these folders in {target} as they were: {folders}",
+            "LoliRust left these folders in {target} as they were: {folders}",
             &[
                 ("target", &dir.display().to_string()),
                 ("folders", &folders),
@@ -969,7 +969,7 @@ fn tool_safe(path: &Path) -> Result<()> {
             .is_some_and(|s| s.is_ascii() && !s.bytes().any(|b| b.is_ascii_whitespace()))
     {
         return Err(crate::i18n::trf(
-            "Windows build tools cannot use the build folder \"{path}\" because its full path contains spaces, other whitespace, or non-ASCII characters. Choose an empty destination whose full path uses English letters, numbers, underscores or hyphens, for example D:\\Horizon_Data. Check every parent folder too.",
+            "Windows build tools cannot use the build folder \"{path}\" because its full path contains spaces, other whitespace, or non-ASCII characters. Choose an empty destination whose full path uses English letters, numbers, underscores or hyphens, for example D:\\LoliRust_Data. Check every parent folder too.",
             &[("path", &path.display().to_string())],
         ));
     }

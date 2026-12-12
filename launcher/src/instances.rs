@@ -369,8 +369,8 @@ impl Instance {
         match &self.java {
             None => Ok(()),
             Some(java) => Err(format!(
-                "{} plays Minecraft {} (Java Edition), not Horizon: Play starts it, without a \
-                 Horizon version.",
+                "{} plays Minecraft {} (Java Edition), not LoliRust: Play starts it, without a \
+                 LoliRust version.",
                 self.name, java.minecraft
             )),
         }
@@ -445,7 +445,7 @@ fn list_in(game_home: &Path, data: &Path) -> Vec<Instance> {
         };
         match forget_missing() {
             Ok(saved) => store = saved,
-            Err(e) => eprintln!("Horizon: instances.json is not saved: {e}"),
+            Err(e) => eprintln!("LoliRust: instances.json is not saved: {e}"),
         }
     }
     list_with_store(game_home, own.unwrap_or_default(), &store)
@@ -511,7 +511,7 @@ fn list_with_packs(
     let mut out = vec![instance_at(
         store,
         DEFAULT.into(),
-        "Horizon".into(),
+        "LoliRust".into(),
         Kind::Default,
         game_home.to_path_buf(),
         game_home.to_path_buf(),
@@ -879,7 +879,7 @@ fn used_versions(
     // A launcher's old selection can still be the only record of which build a world used.
     if !settings.instance_versions_migrated {
         if let Some(tag) = &settings.selected {
-            used.push((tag.clone(), crate::i18n::tr("Horizon").into()));
+            used.push((tag.clone(), crate::i18n::tr("LoliRust").into()));
         }
     }
     Ok(used.into_iter())

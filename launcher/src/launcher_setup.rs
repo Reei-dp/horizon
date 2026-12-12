@@ -3,6 +3,12 @@
 use super::*;
 
 impl Launcher {
+    /// The theme Settings ask for, under the window's own light or dark: the player's look,
+    /// under the launcher theme's sky if they picked one.
+    pub(super) fn settings_theme(&self, window: &Window) -> Theme {
+        crate::theme::from_settings(&self.settings, window.appearance())
+    }
+
     pub(crate) fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let migration_error = instances::absorb_held_selection().err();
         horizon_launcher::game_shader_api::draws_here();
@@ -63,18 +69,8 @@ impl Launcher {
         let mut this = Self {
             theme: crate::theme::from_settings(&settings, window.appearance()),
             page: Page::from_env(),
-            behind: Page::Play,
             switches: 0,
             content_scroll: Scrollbar::default(),
-            nav_strip: nav_strip::NavStrip::default(),
-            settings_pane: gpui::ScrollHandle::new(),
-            settings_query: line_edit::LineEdit::new(String::new(), 80, 40),
-            settings_query_focus: cx.focus_handle(),
-            settings_query_focused: false,
-            whats_new_open: None,
-            settings_marked: 0,
-            version_menu: false,
-            sheet_size: None,
             mods_sticky: sticky::Sticky::default(),
             long_list: cull::Cull::default(),
             opening: (!settings.skip_opening).then(|| {
@@ -92,7 +88,6 @@ impl Launcher {
             // The installer the last Update or close started could not put the new launcher in place.
             self_update: horizon_launcher::update_handoff::take_failure()
                 .map_or(SelfUpdate::Idle, |e| SelfUpdate::Stuck(Some(e))),
-            self_update_hidden: false,
             min_restart_tried: horizon_launcher::update_handoff::min_restarted(),
             update_install: None,
             instance_install: None,
@@ -107,19 +102,7 @@ impl Launcher {
             installing: None,
             removing: Vec::new(),
             disk: Vec::new(),
-            storage_report: None,
-            storage_pending: false,
-            storage_tried: 0,
-            storage_trims: Default::default(),
-            storage_trimming: None,
-            storage_confirm: None,
-            storage_error: None,
-            storage_revoke: None,
-            storage_counting: None,
-            storage_visit: 0,
-            storage_revoke_error: None,
             native_consent_build: None,
-            disk_for: Vec::new(),
             install_error: None,
             importing_build: false,
             import_error: None,
@@ -137,42 +120,14 @@ impl Launcher {
             consent_error: None,
             native_for: None,
             native_built_mods: Vec::new(),
-            rooms: Default::default(),
             native_builds: Default::default(),
             native_log: Default::default(),
-            confirm_remove: None,
-            notes_open: Default::default(),
-            notes: Default::default(),
-            technical_open: Default::default(),
-            picker: glass_home::PickerState::default(),
-            accent_strip: false,
-            look_sliders: Default::default(),
-            hue_area: std::rc::Rc::new(std::cell::Cell::new(None)),
-            hue_dragging: false,
             language_menu: false,
-            account_menu: false,
-            row_menu: Default::default(),
-            rail: Default::default(),
-            sheet_tab: Default::default(),
             look: horizon_theme::glass::Glass::default_look(),
             menu_closed_at: None,
+            profile_form: Default::default(),
             // The first draw takes the launcher theme from Settings.
             restyle: true,
-            background_error: None,
-            location_target: None,
-            location_real_target: horizon_launcher::data_location::linked_data_folder_target(),
-            location_error: location_page::startup_error(),
-            location_note: location_page::startup_note(),
-            args_input: line_edit::LineEdit::new(settings.game_args.clone(), 1024, 38),
-            args_focused: false,
-            args_focus: cx.focus_handle(),
-            proxy_input: line_edit::LineEdit::new(
-                settings.proxy.clone().unwrap_or_default(),
-                256,
-                44,
-            ),
-            proxy_focused: false,
-            proxy_focus: cx.focus_handle(),
             settings,
             settings_save_error: migration_error,
             links: backend::Links::default(),
@@ -187,11 +142,9 @@ impl Launcher {
             client_home: None,
             client_build: None,
             api_notice: Default::default(),
-            crash: None,
+            confirm_remove: None,
             servers: servers_page::Servers::new(),
-            internet: internet::Internet::new(),
             root_focus: cx.focus_handle(),
-            palette: None,
             toast_seen: None,
             accounts: Accounts::load(),
             auth_status: HashMap::new(),
@@ -210,18 +163,14 @@ impl Launcher {
             starting_instance: None,
             pre_launch_stop: None,
             play_when_prepared: None,
-            friend_code: line_edit::LineEdit::new(String::new(), 256, 32),
-            friend_focused: false,
             window_width: 0.,
             window_long_side: 0.,
             scale_factor: 1.,
-            friend_focus: cx.focus_handle(),
             joining: None,
             quick_play: None,
             client_run: None,
             client_vars: Vec::new(),
             collection: collection::Collection::load(),
-            agents: agents_page::AgentsUi::default(),
             playing: None,
             official_players: None,
             tx,
@@ -233,15 +182,6 @@ impl Launcher {
             prepare_started: None,
             prepare_tag: None,
             download_seen: None,
-            home_tab: home_tabs::HomeTab::from_env(),
-            home_menu: Default::default(),
-            folder_hovered: false,
-            list_hover: None,
-            list_menu: None,
-            home_strip: Default::default(),
-            instance_mods: Default::default(),
-            mod_preview: Default::default(),
-            project_icons: Default::default(),
             play_pressed: None,
             play_step: Default::default(),
             bench: perf::Bench::from_env(),
@@ -260,24 +200,12 @@ impl Launcher {
             starting_work: None,
             porting: None,
             mods: mods_page::Mods::new(cx),
-            github: github_mods_page::Github::new(cx),
             instances: instances_page::Instances::default(),
-            worlds: worlds_page::Worlds::default(),
-            multiplayer: multiplayer_page::Multiplayer::default(),
-            screenshots: screenshots_page::Screenshots::default(),
-            shot_blur: Default::default(),
-            pictures: Default::default(),
             game_packs: packs_page::Packs::default(),
             shader_answers: 0,
-            world_packs: datapacks_page::WorldPacks::default(),
-            export: None,
-            launch: None,
-            memory_slider: Default::default(),
             importing: Default::default(),
             console: Default::default(),
             aside: while_playing::Aside::new(window.window_handle()),
-            shortcuts: Default::default(),
-            side_servers: horizon_launcher::servers::list(),
             sky,
             scene,
             rain,
@@ -285,9 +213,6 @@ impl Launcher {
             pushed: None,
             scale: window.scale_factor(),
         };
-        if this.location_error.is_some() || this.location_note.is_some() {
-            this.page = Page::Settings;
-        }
         this.reload_instances();
         if this.bench.is_some() {
             this.perf.keep_local_log(false);
@@ -312,31 +237,6 @@ impl Launcher {
         this.fetch_startup_releases();
         this.mods_auto_update();
         this.fetch_links();
-        if home::getting_ready_preview() {
-            this.preparing = true;
-            this.play_when_prepared = this
-                .selected()
-                .cloned()
-                .zip(this.selected_instance().map(|i| i.id.clone()));
-        }
-        // `HORIZON_LAUNCHER_PAGE=new-instance`: the dialog open on Modded, for screenshots
-        // (`new-instance-horizon`, `new-instance-vanilla`: on those).
-        let kind = match std::env::var("HORIZON_LAUNCHER_PAGE").as_deref() {
-            Ok("new-instance") => Some(new_instance::NewKind::Modded),
-            Ok("new-instance-horizon") => Some(new_instance::NewKind::Horizon),
-            Ok("new-instance-vanilla") => Some(new_instance::NewKind::Vanilla),
-            _ => None,
-        };
-        if let Some(kind) = kind {
-            this.open_instance_dialog(None);
-            this.pick_kind(kind, cx);
-        }
-        if std::env::var("HORIZON_LAUNCHER_PAGE").as_deref() == Ok("edit-instance") {
-            this.sheet_tab = glass_sheet::SheetTab::from_env().unwrap_or_default();
-            this.open_instance_dialog(this.selected_instance().cloned());
-        }
-        // What the game and the launcher kept, if the player allows it and there is a server.
-        this.mod_preview_from_env();
         telemetry::send_in_background();
         telemetry::watch_playing(this.tx.clone());
         telemetry::watch_official(this.tx.clone());
@@ -383,7 +283,7 @@ impl Launcher {
                                         if self.settings.instance_versions_migrated {
                                             "Settings were not saved."
                                         } else {
-                                            "Horizon cannot start until instance settings are saved."
+                                            "LoliRust cannot start until instance settings are saved."
                                         },
                                     )),
                                 )
@@ -419,37 +319,18 @@ impl Launcher {
             self.load_auth_statuses(false);
         }
         self.load_profile_heads();
-        // A Turn off question left open isn't still asked the next time Settings opens.
-        self.storage_revoke = None;
-        // A Turn off error is read on the visit it shows in: leaving Settings settles it.
-        if self.page == Page::Settings && page != Page::Settings {
-            self.storage_revoke_error = None;
-        }
-        self.storage_counting = None;
-        self.storage_visit += 1;
-        // The glass look's Settings is a dialog over the page: opening or closing it keeps the
-        // page under it as it was (its scroll, no fade).
-        let dialog = self.theme.glass
-            && (page == Page::Settings || (self.page == Page::Settings && page == self.behind));
-        if page != Page::Settings {
-            self.behind = page;
-        }
-        if page != self.page && dialog {
-            self.page = page;
-        } else if page != self.page {
+        if page != self.page {
             self.page = page;
             self.switches += 1;
             self.content_scroll = Scrollbar::default();
             self.long_list = cull::Cull::default();
             self.mods_sticky.reset();
-            if page == Page::Mods {
+            if page == Page::Shaders {
                 self.mods.reset_lists();
             }
         }
-        self.picker.open = false;
         self.language_menu = false;
         self.mods.browse.sort_menu = false;
-        self.account_menu = false;
     }
 
     /// The periodic check: as at startup, the release list (which Stable reads) is refreshed with
@@ -476,38 +357,7 @@ impl Launcher {
     }
 
     /// A downloaded launcher update's line in both sidebar styles: when it goes in.
-    pub(crate) fn launcher_ready_note(&self, version: &str) -> String {
-        if horizon_launcher::update_handoff::installs_on_close() {
-            trf(
-                "Launcher {version} installs when you close Horizon",
-                &[("version", version)],
-            )
-        } else {
-            trf("Launcher {version}", &[("version", version)])
-        }
-    }
-
     /// Recovery text shared by both sidebar styles and Settings.
-    pub(crate) fn launcher_update_help(&self, error: Option<&str>) -> String {
-        if let Some(error) = error {
-            return trf("the update failed: {error}", &[("error", error)]);
-        }
-        if backend::package_managed_launcher() {
-            return tr("Update this launcher with your package manager.").to_string();
-        }
-        let folder = dirs::download_dir()
-            .or_else(dirs::home_dir)
-            .unwrap_or_else(|| std::path::PathBuf::from(tr("Downloads")));
-        trf(
-            "Close this launcher, move it to {folder}, and open it there to enable updates.",
-            &[("folder", &folder.display().to_string())],
-        )
-    }
-
-    pub(crate) fn launcher_download_available(&self) -> bool {
-        !backend::package_managed_launcher()
-    }
-
     pub(crate) fn update_launcher(&mut self, release: Release) {
         if !backend::self_update_allowed()
             || matches!(
@@ -538,18 +388,11 @@ impl Launcher {
 
     /// Update: the window closes, the installer puts the new launcher in place and starts it.
     /// When another launcher already put it there, this one only restarts.
-    pub(crate) fn apply_launcher_update(&mut self, cx: &mut App) {
-        self.hand_over_launcher_update(false, cx)
-    }
-
     /// `for_minimum`: the restart for links.json's `min_launcher`, which the launcher it starts
     /// doesn't repeat (`update_handoff::MIN_RESTARTED_ENV`).
     fn hand_over_launcher_update(&mut self, for_minimum: bool, cx: &mut App) {
         match horizon_launcher::update_handoff::start_now(for_minimum) {
-            Ok(true) => {
-                servers_page::keep_running_through_update();
-                shut_down(cx)
-            }
+            Ok(true) => shut_down(cx),
             Ok(false) => self.self_update = SelfUpdate::Failed(backend::restart_with(for_minimum)),
             Err(e) => self.self_update = SelfUpdate::Failed(e),
         }
@@ -603,15 +446,6 @@ impl Launcher {
             .entry(version.to_owned())
             .or_insert_with(|| native_status::Build::read(version))
             .clone()
-    }
-
-    pub(crate) fn fetch_releases(&mut self) {
-        self.releases = Load::Loading;
-        self.notes.clear();
-        let tx = self.tx.clone();
-        std::thread::spawn(move || {
-            let _ = tx.send(Msg::Releases(backend::releases()));
-        });
     }
 
     pub(crate) fn fetch_startup_releases(&mut self) {

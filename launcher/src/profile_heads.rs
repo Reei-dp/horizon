@@ -1,6 +1,6 @@
 //! Profile-head I/O stays on workers; every account surface shares the same pixel-sharp cache.
 use super::*;
-use gpui::{img, RenderImage};
+use gpui::RenderImage;
 use std::{
     cell::RefCell,
     path::PathBuf,
@@ -76,31 +76,6 @@ impl Heads {
             head.images.get_mut().clear();
         }
     }
-
-    pub fn draw(&self, uuid: Option<&str>, size: f32, scale: f32, t: &Theme) -> Div {
-        let image = uuid.and_then(|uuid| self.0.get(uuid)).and_then(|head| {
-            let face = head.face.as_ref()?;
-            Some(
-                head.images
-                    .borrow_mut()
-                    .entry((size.to_bits(), scale.to_bits()))
-                    .or_insert_with(|| art::bake(face, 8, 8, size / 8., scale))
-                    .clone(),
-            )
-        });
-        let d = div()
-            .flex_none()
-            .size(px(size))
-            .overflow_hidden()
-            .bg(t.well)
-            .flex()
-            .items_center()
-            .justify_center();
-        match image {
-            Some(image) => d.child(img(image).size(px(size))),
-            None => d.child(blocks::icon("user", size * 0.6, t.muted)),
-        }
-    }
 }
 
 #[cfg(test)]
@@ -108,7 +83,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn stale_skin_results_are_ignored_and_scaled_images_are_reused() {
+    fn stale_skin_results_are_ignored() {
         let mut heads = Heads::default();
         let current = Some("current-skin".to_string());
         heads.0.insert(
@@ -135,20 +110,5 @@ mod tests {
         );
         heads.loaded("player", &current, Some(vec![[0, 255, 0, 255]; 64]), false);
         assert!(heads.0["player"].retry_at.is_none());
-        let theme = Theme::for_appearance(
-            backend::Appearance::Dark,
-            horizon_launcher::themes::Accent::VIOLET,
-            gpui::WindowAppearance::Dark,
-        );
-        let _ = heads.draw(Some("player"), 32., 2., &theme);
-        let key = (32f32.to_bits(), 2f32.to_bits());
-        let image = heads.0["player"].images.borrow()[&key].clone();
-        assert_eq!(image.size(0).width.0, 64);
-        assert_eq!(image.size(0).height.0, 64);
-        let _ = heads.draw(Some("player"), 32., 2., &theme);
-        assert!(Arc::ptr_eq(
-            &image,
-            &heads.0["player"].images.borrow()[&key]
-        ));
     }
 }

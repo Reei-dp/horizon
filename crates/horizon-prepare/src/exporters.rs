@@ -118,7 +118,11 @@ pub(crate) fn classes(run: &Run) -> Result<PathBuf, String> {
         fs::remove_dir_all(&cached).map_err(|e| e.to_string())?;
     }
     mkdir(&cached)?;
-    let jdk = java::find(run.java_major, &[run.jdk.home()])?;
+    // The exporters are this machine's tools, not the pinned game's runtime: an old game's
+    // java_major (8 for 1.7.10) would compile the parity oracles, which use modern syntax,
+    // at -source 8. Their classes and the old game's both load on a newer JDK.
+    let release = run.java_major.max(17);
+    let jdk = java::find(release, &[run.jdk.home()])?;
     // The two sides compile at once: neither reads the other's classes.
     let sides = [
         ("server", SERVER, &run.server_classpath),
@@ -141,7 +145,7 @@ pub(crate) fn classes(run: &Run) -> Result<PathBuf, String> {
             arg(&classes),
         ];
         args.extend(mains.iter().map(|n| arg(&run.oracle(&format!("{n}.java")))));
-        jdk.javac(run.java_major, &args, &log)?;
+        jdk.javac(release, &args, &log)?;
         let validate = vec![
             "-Xverify:all".into(),
             "-cp".into(),

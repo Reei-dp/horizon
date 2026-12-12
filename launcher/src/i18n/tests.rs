@@ -121,7 +121,10 @@ fn holes(s: &str) -> BTreeSet<&str> {
 #[test]
 fn translations_are_valid_and_coverage_is_reported() {
     let (mut asked, all) = strings();
-    assert!(asked.contains("Language"), "the scan finds tr(\"…\")");
+    assert!(
+        asked.contains("Allow native mods?"),
+        "the scan finds tr(\"…\")"
+    );
     let tables: Vec<_> = Language::ALL
         .into_iter()
         .filter(|language| *language != Language::English)

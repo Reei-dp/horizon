@@ -85,12 +85,8 @@ impl Launcher {
     /// LB and RB: the page before or after this one in the top bar, round from the last to the
     /// first. Over Settings, from the page under it.
     fn pad_page(&mut self, by: i8) {
-        let pages: Vec<Page> = Page::in_top_bar().map(|(page, ..)| page).collect();
-        let here = if self.page == Page::Settings {
-            self.behind
-        } else {
-            self.page
-        };
+        let pages: Vec<Page> = Page::ALL.iter().map(|(page, ..)| *page).collect();
+        let here = self.page;
         let Some(at) = pages.iter().position(|&p| p == here) else {
             return;
         };

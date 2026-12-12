@@ -32,10 +32,6 @@ impl PlayStep {
             self.0 = None;
         }
     }
-
-    pub(crate) fn now(&self) -> Option<&str> {
-        self.0.as_deref()
-    }
 }
 
 #[cfg(test)]
@@ -75,7 +71,7 @@ mod tests {
                 _ => panic!("another message"),
             }
             step.settle(starting);
-            shown.push(step.now().map(str::to_owned));
+            shown.push(step.0.clone());
         }
         assert_eq!(console, steps);
         let some = |s: &str| Some(s.to_owned());

@@ -618,7 +618,7 @@ impl Manifest {
         }
         if m.api != API {
             return Err(format!(
-                "unsupported content API {}; this Horizon reads {API}",
+                "unsupported content API {}; this LoliRust reads {API}",
                 m.api
             ));
         }

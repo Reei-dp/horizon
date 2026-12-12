@@ -1586,6 +1586,19 @@ pub fn verify(lock: &Lock) -> Result<Artifacts, String> {
         return Err("server artifact checksum changed; prepare again with --prepare".into());
     }
     let mut archive = crate::open_zip(&server)?;
+    if archive.index_for_name("META-INF/versions.list").is_none() {
+        // A plain server jar (1.7.10 and older) bundles no inner server: the jar itself is the
+        // server side, and the manifest's libraries are its classpath.
+        jars.insert("server", server);
+        let libraries = client_libraries(lock, &manifest)?;
+        return Ok(Artifacts {
+            manifest,
+            jars,
+            libraries,
+            manifest_from_prism,
+            server_from_client,
+        });
+    }
     let versions = bundle_entries(&mut archive, "META-INF/versions.list")?;
     if versions.len() != 1 || versions[0].1 != id {
         return Err("Unexpected server bundle".into());

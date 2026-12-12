@@ -58,6 +58,31 @@ impl WhilePlaying {
     }
 }
 
+/// The compact launcher's profile: the player, and how the game starts when Play is pressed
+/// (`profile_page`). Saved in `settings.json`.
+#[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Profile {
+    /// The player's name. Empty: the launcher picks one (an account, else the offline name).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub nickname: String,
+    /// The most memory the game may use, in MiB (`-Xmx`); none: the game's default.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client_memory_mb: Option<u32>,
+    /// The server to join, by host and port; both unset: a world or the launcher's own server.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub server_host: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub server_port: Option<u16>,
+    /// The most memory a local server may use, in MiB; none: the server's default.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub server_memory_mb: Option<u32>,
+    /// The game window's size; none: the game's own.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub window_width: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub window_height: Option<u32>,
+}
+
 #[derive(Default, serde::Serialize, serde::Deserialize)]
 pub struct Settings {
     /// Compatibility selection for older launchers and for channels' fallback rules.
@@ -75,6 +100,9 @@ pub struct Settings {
     /// The instance Play starts (`instances`), by id. Unset means Horizon, the game's home.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub instance: Option<String>,
+    /// The player's profile: who plays and how the game starts (`Profile`).
+    #[serde(default)]
+    pub profile: Profile,
     pub minecraft_dir: Option<PathBuf>,
     pub server_dir: Option<PathBuf>,
     /// Unset means on: only a player who turned it off has `false` here. 0.1.1 wrote its
@@ -108,20 +136,14 @@ pub struct Settings {
     /// a theme being one look.
     #[serde(default)]
     pub appearance: Appearance,
-    /// The player has read what the "I'm playing" ping holds (`telemetry::PING`): on the
-    /// first-run question, or on the Play page once if they answered that before it existed.
-    #[serde(default)]
-    pub ping_notice_seen: bool,
     /// The player turned the anonymous "I'm playing" ping off (`telemetry::PING`): the game is
-    /// started with `HORIZON_NO_HEARTBEAT`. On by default, as upstream sends it.
+    /// started with `HORIZON_NO_HEARTBEAT`. On by default, as upstream sends it. Turning a data
+    /// switch on in Settings answers the consent too.
     #[serde(default)]
     pub ping_off: bool,
     /// The look's flourishes, each on or off (`effects`): glow, gradients, the hover shine.
     #[serde(default)]
     pub effects: crate::effects::Effects,
-    /// The player has been through the first-run welcome (theme, accent, effects).
-    #[serde(default)]
-    pub welcomed: bool,
     /// The player without an account that owns the game has read, once, why the launcher needs
     /// one now (the owner gate's screen).
     #[serde(default)]

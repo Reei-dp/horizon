@@ -32,7 +32,7 @@ const CHECKING: usize = 2;
 const PAGE: usize = 20;
 const DEFAULT_SCAN_PAGES: usize = 3;
 const SOURCES: [(SourceId, &str); 2] = [
-    (SourceId::Horizon, "Horizon"),
+    (SourceId::Horizon, "LoliRust"),
     (SourceId::Modrinth, "Modrinth"),
 ];
 
@@ -62,8 +62,6 @@ pub(super) enum Event {
     AutoUpdated(Vec<String>),
     /// A project page's part, an image or a filter's values (`mods_project`).
     Loaded(super::mods_project::Loaded),
-    /// The palette's registry mods for its search of that number.
-    Palette(u64, Vec<Project>),
 }
 
 pub(super) struct UpdateOffer {
@@ -136,14 +134,13 @@ pub(super) enum Checking {
 
 pub(super) enum InstallRequest {
     Browse(Box<Project>),
-    Palette(Box<Project>),
     Installed(SourceId, String),
 }
 
 impl InstallRequest {
     pub(super) fn item(&self) -> (SourceId, &str) {
         match self {
-            Self::Browse(p) | Self::Palette(p) => (p.source, &p.id),
+            Self::Browse(p) => (p.source, &p.id),
             Self::Installed(source, id) => (*source, id),
         }
     }
@@ -204,19 +201,14 @@ pub(super) struct Mods {
     /// (`native_status::unbuilt`), and the `native_status::fingerprint` they were read for: read
     /// again only when that changes.
     pub(super) native_state: std::cell::RefCell<Option<crate::build_mode::NativeStateMemo>>,
-    /// Native routes read by a worker for this instance's files, consent and game version.
-    pub(super) native_routes: std::cell::RefCell<Option<crate::build_mode::RouteMemo>>,
     /// What updating the native mods to a newer installed game would do, read in the background.
     pub(super) native_update: std::cell::RefCell<Option<crate::build_mode::UpdateMemo>>,
     /// The update the player chose to stay off (its memo key): its summary isn't shown again.
     pub(super) update_stayed: std::cell::RefCell<Option<String>>,
     /// Installed wasm declarations, reread only when the instance's files or enable list change.
-    /// The mod whose route menu is open.
-    pub(super) route_open: Option<String>,
     /// The instance and the mods whose compile failed in the last stop: their chips say so until
     /// the next build attempt, whatever the player chose.
     pub(super) unbuilt: Option<(String, Vec<String>)>,
-    native_files: std::cell::RefCell<Option<(String, Vec<native_status::Installed>)>>,
     /// Whether any tracked file asks for a native build, by the same key as `native_files`:
     /// telling an old-format `.hmod` apart reads the archive, never on each draw.
     tracked_native: std::cell::RefCell<Option<(String, bool)>>,
@@ -271,10 +263,6 @@ impl Mods {
     }
 
     /// Whether the Modpacks tab is open (the sidebar marks the pack shown there).
-    pub(super) fn on_modpacks(&self) -> bool {
-        self.kind == PackKind::Modpack
-    }
-
     pub(super) fn new(cx: &mut App) -> Self {
         let (tx, rx) = channel();
         let page = std::env::var("HORIZON_LAUNCHER_PAGE");
@@ -317,12 +305,9 @@ impl Mods {
             busy: None,
             message: None,
             native_state: Default::default(),
-            native_routes: Default::default(),
             native_update: Default::default(),
             update_stayed: Default::default(),
-            route_open: None,
             unbuilt: None,
-            native_files: Default::default(),
             tracked_native: Default::default(),
             updates: HashMap::new(),
             update_check: 0,
@@ -359,11 +344,6 @@ impl Mods {
     fn install_kind(&self, request: &InstallRequest) -> Option<PackKind> {
         match request {
             InstallRequest::Browse(p) if p.kind == self.kind && p.source == self.source() => {
-                Some(p.kind)
-            }
-            InstallRequest::Palette(p)
-                if p.kind == PackKind::Mod && p.source == SourceId::Horizon =>
-            {
                 Some(p.kind)
             }
             InstallRequest::Installed(source, id) => self
@@ -642,7 +622,7 @@ impl Launcher {
     /// Opens the Mods page on its Modpacks tab, with the pack `slug` open when given (the
     /// sidebar's packs and its + button).
     pub(super) fn show_modpack(&mut self, slug: Option<String>) {
-        self.go(Page::Mods);
+        self.go(Page::Shaders);
         if slug.is_some() {
             self.pack_open = slug;
             self.mods.report_list.reset();
@@ -667,11 +647,6 @@ impl Launcher {
             changed = true;
             let m = &mut self.mods;
             match event {
-                Event::Palette(search, found) => {
-                    if let Some(p) = self.palette.as_mut().filter(|p| p.search == search) {
-                        p.mods = found;
-                    }
-                }
                 Event::Found(search, offset, result) if search == m.search => {
                     m.searching = false;
                     m.searched = true;
@@ -810,8 +785,7 @@ impl Launcher {
         }
         self.mods_check(to_check);
         if done {
-            // Home may already have read these lists before the browser installed a pack.
-            self.world_packs.reread();
+            // A pack's lists may already have been read before the browser installed it.
             self.game_packs.stale();
         }
         for l in loaded {
@@ -950,7 +924,7 @@ impl Launcher {
             && native_status::is_native_file(&e.file)
             && self.settings.native_mods_allowed_at.is_none()
         {
-            self.pending_consent = Some(PendingConsent::Toggle(e.clone()));
+            self.pending_consent = Some(PendingConsent::Toggle(Box::new(e.clone())));
             return;
         }
         let revoked = horizon::known_index().and_then(|index| {
@@ -1103,7 +1077,7 @@ impl Launcher {
         let java = self.mods.java.clone();
         let instance = self
             .selected_instance()
-            .map_or_else(|| tr("Horizon").to_owned(), |i| i.name.clone());
+            .map_or_else(|| tr("LoliRust").to_owned(), |i| i.name.clone());
         std::thread::spawn(move || {
             let count = todo.len();
             let (mut done, mut failed) = (Vec::new(), Vec::new());
@@ -1272,7 +1246,7 @@ impl Launcher {
         }
         let id = id.to_owned();
         let known = match request {
-            InstallRequest::Browse(p) | InstallRequest::Palette(p) => Some(*p),
+            InstallRequest::Browse(p) => Some(*p),
             InstallRequest::Installed(..) => None,
         };
         self.mods.message = None;
@@ -1293,7 +1267,7 @@ impl Launcher {
         let java = self.mods.java.clone();
         let instance = self
             .selected_instance()
-            .map_or_else(|| "Horizon".to_string(), |i| i.name.clone());
+            .map_or_else(|| "LoliRust".to_string(), |i| i.name.clone());
         let world = self.mods.selected_world().cloned();
         std::thread::spawn(move || {
             let last = std::cell::Cell::new(-1);
@@ -1663,32 +1637,7 @@ impl Launcher {
         removed
     }
 
-    /// The palette's search (`glass_palette`): up to four of Horizon's registry mods for `text`,
-    /// answered as [`Event::Palette`]. None for a Java instance, which takes Modrinth's files.
-    pub(super) fn palette_mods(&mut self, text: &str, search: u64) {
-        self.mods_load();
-        if self.mods.java.is_some() {
-            return;
-        }
-        let tx = self.mods.tx.clone();
-        let query = Query {
-            limit: 4,
-            ..Query::new(text, PackKind::Mod)
-        };
-        std::thread::spawn(move || {
-            let found = browser::source(SourceId::Horizon)
-                .ok_or_else(|| "not set up".to_string())
-                .and_then(|s| s.search(&query))
-                .unwrap_or_default();
-            let _ = tx.send(Event::Palette(search, found));
-        });
-    }
-
-    /// Whether the selected instance has `p` (the palette's Install or Remove).
-    pub(super) fn mods_has(&self, p: &Project) -> bool {
-        self.mods.entry(p).is_some()
-    }
-
+    /// Whether the selected instance has `p`.
     pub(super) fn mods_page(&mut self, cx: &mut Context<Self>) -> Div {
         let t = self.theme;
         self.mods_load();
@@ -1700,7 +1649,7 @@ impl Launcher {
         }
         let header = page_header(
             "Mods",
-            tr("Browse the Horizon Registry and find resource, shader and data packs on Modrinth."),
+            tr("Browse the LoliRust Registry and find resource, shader and data packs on Modrinth."),
             &t,
         );
         let this = cx.entity().downgrade();
@@ -1762,10 +1711,6 @@ impl Launcher {
                 .child(section_title("Browse modpacks", "search", &t));
         }
         body = body.child(controls);
-        // Native mods from a GitHub link: Horizon instances, on the Mods tab.
-        if self.mods.kind == PackKind::Mod && self.mods.java.is_none() {
-            body = body.child(self.github_panel(cx));
-        }
         body = body.children(registry_sort);
         if let Some(list) = self.mods_installed_list(cx) {
             body = body.child(list);
@@ -1940,17 +1885,6 @@ impl Launcher {
     }
 
     /// Re-read local/GitHub files when the folder changes, not on every frame.
-    fn native_files(&self) -> Vec<native_status::Installed> {
-        let home = self.mods.home();
-        let key = native_status::fingerprint(&home, None);
-        let mut memo = self.mods.native_files.borrow_mut();
-        if memo.as_ref().is_none_or(|(k, _)| *k != key) {
-            *memo = Some((key, native_status::untracked(&home)));
-            self.mods.installed_list.reset();
-        }
-        memo.as_ref().unwrap().1.clone()
-    }
-
     /// Whether a tracked file in `entries` asks for a native build
     /// ([`native_status::tracked_asks_for_build`]), kept until the native folder changes.
     fn tracked_asks_for_build(&self, entries: &[&installed::Entry]) -> bool {
@@ -1980,40 +1914,17 @@ impl Launcher {
     fn mods_installed_list(&mut self, cx: &mut Context<Self>) -> Option<Div> {
         let t = self.theme;
         let kind = self.mods.kind;
-        // Each project's own icon (Modrinth's, asked for once), at the row's size.
-        let ids = self
-            .mods
-            .installed
-            .iter()
-            .filter(|e| e.kind == kind && e.source == SourceId::Modrinth)
-            .map(|e| e.project.clone())
-            .collect();
-        self.ask_project_icons(ids, cx);
-        let icons: Vec<Option<PathBuf>> = self
-            .mods
-            .installed
-            .clone()
-            .iter()
-            .filter(|e| e.kind == kind)
-            .map(|e| self.project_icon(e))
-            .collect();
         let entries: Vec<&installed::Entry> = self
             .mods
             .installed
             .iter()
             .filter(|e| e.kind == kind)
             .collect();
-        let native_entries = if kind == PackKind::Mod && self.mods.java.is_none() {
-            self.native_files()
-        } else {
-            Vec::new()
-        };
-        if entries.is_empty() && native_entries.is_empty() {
+        if entries.is_empty() {
             return None;
         }
         let busy = self.mods.busy.is_some();
-        let native = native_status::asks_for_build(&native_entries)
-            || self.mods.java.is_none() && self.tracked_asks_for_build(&entries);
+        let native = self.mods.java.is_none() && self.tracked_asks_for_build(&entries);
         let left_out = if native {
             self.native_left_out()
         } else {
@@ -2021,9 +1932,6 @@ impl Launcher {
         };
         let instance = self.selected_instance().map(|i| i.name.clone());
         let row = |i: usize| {
-            if i >= entries.len() {
-                return self.native_mod_row(&native_entries[i - entries.len()], busy, cx);
-            }
             let e = entries[i];
             let key = (e.source, e.project.clone());
             let is_native = self.mods.java.is_none() && native_status::is_native_file(&e.file);
@@ -2140,7 +2048,8 @@ impl Launcher {
                         )
                         .on_click(cx.listener(
                             move |this, _: &ClickEvent, _, cx| {
-                                this.pending_consent = Some(PendingConsent::Toggle(entry.clone()));
+                                this.pending_consent =
+                                    Some(PendingConsent::Toggle(Box::new(entry.clone())));
                                 cx.notify();
                             },
                         )),
@@ -2198,12 +2107,7 @@ impl Launcher {
                     &[("checksum", &short_sum(&e.checksum))],
                 )));
             slot_row(
-                Some(blocks::slot(
-                    icons[i].clone().map(gpui::ImageSource::from),
-                    &e.title,
-                    40.,
-                    &t,
-                )),
+                Some(blocks::slot(None, &e.title, 40., &t)),
                 e.title.clone(),
                 Some(detail.into_any_element()),
                 Some(right.into_any_element()),
@@ -2230,7 +2134,7 @@ impl Launcher {
         });
         let list = self.mods.installed_list.column(
             &self.content_scroll.handle,
-            entries.len() + native_entries.len(),
+            entries.len(),
             8.,
             |index| {
                 entries
@@ -2286,7 +2190,7 @@ impl Launcher {
             } else if m.searching || !m.searched {
                 tr("Searching…")
             } else if !m.results.is_empty() {
-                tr("Nothing found that runs in Horizon. Show everything lists the rest.")
+                tr("Nothing found that runs in LoliRust. Show everything lists the rest.")
             } else if let Some(target) = m.java_for(m.kind) {
                 return centered(
                     &trf(
@@ -2296,11 +2200,11 @@ impl Launcher {
                     &t,
                 );
             } else if m.source() == SourceId::Horizon {
-                tr("Nothing in Horizon's registry matches yet.")
+                tr("Nothing in LoliRust's registry matches yet.")
             } else if m.everything || !m.can_show_everything() {
                 tr("Nothing found.")
             } else {
-                tr("Nothing found that runs in Horizon. Show everything lists the rest.")
+                tr("Nothing found that runs in LoliRust. Show everything lists the rest.")
             };
             let out = div().flex().flex_col().child(centered(line, &t));
             return self.mods_more(out, cx);
@@ -2677,28 +2581,6 @@ mod tests {
             );
             mods.submitted = Some(mods.new_query());
             assert!(!mods.filtered_pack_defaults());
-        });
-    }
-
-    #[gpui::test]
-    fn palette_install_is_independent_of_the_active_pack_tab(cx: &mut gpui::TestAppContext) {
-        cx.update(|cx| {
-            let mut mods = Mods::new(cx);
-            mods.set_kind(PackKind::ResourcePack);
-            let registry_mod = Box::new(project(PackKind::Mod, SourceId::Horizon));
-            let browse = InstallRequest::Browse(registry_mod.clone());
-            let palette = InstallRequest::Palette(registry_mod);
-            assert_eq!(mods.source(), SourceId::Modrinth);
-            assert_eq!(mods.install_kind(&browse), None);
-            let kind = mods.install_kind(&palette).unwrap();
-            let (source, _) = palette.item();
-            assert!(can_install_in(kind, source, None));
-
-            let java = Target {
-                minecraft: "1.21.1".into(),
-                loader: Some("fabric".into()),
-            };
-            assert!(!can_install_in(kind, source, Some(&java)));
         });
     }
 

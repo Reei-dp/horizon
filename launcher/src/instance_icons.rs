@@ -1,86 +1,26 @@
-//! What an instance's icon shows (plan R8): its own picture (one the player chose, or its
-//! modpack's icon) first; else the block or colour chosen in its dialog; else its mark: the loader
-//! it plays with, the grass block for plain Minecraft, Horizon's own for Horizon. The letter tile
-//! is the last resort. Each is decoded once per size and kept in `Instances::icons`.
+//! The launcher's marks: the client's own gear-and-cube icon and vanilla's grass block. Each is
+//! decoded once per size and kept in `Instances::icons`.
 use super::*;
 use gpui::RenderImage;
 use horizon_launcher::browser::images;
-use horizon_launcher::instances::{self, Instance, Kind as InstanceKind};
 use std::sync::Arc;
 
-/// The loaders' logos as the launcher mockup on playhorizon.dev shows them, each its project's
-/// own: see THIRD_PARTY_NOTICES.md.
-const FABRIC: &[u8] = include_bytes!("../assets/logos/fabric.png");
-const QUILT: &[u8] = include_bytes!("../assets/logos/quilt.png");
-const NEOFORGE: &[u8] = include_bytes!("../assets/logos/neoforge.png");
-const FORGE: &[u8] = include_bytes!("../assets/logos/forge.png");
 /// Vanilla's mark: our own grass block (`tools/launcher_grass_block.py`), not Mojang's art.
 pub(super) const GRASS: &[u8] = include_bytes!("../assets/logos/grass-block.png");
-/// Horizon's mark (`docs/media/brand/icon.svg`), as the icon theme holds it.
-const MARK: &[u8] = include_bytes!("../../packaging/icons/hicolor/256x256/apps/horizon.png");
-/// The loaders a logo is drawn for.
-const LOADERS: [&str; 4] = ["fabric", "quilt", "forge", "neoforge"];
+/// The client's own mark: the gear-and-cube icon the desktop entry ships.
+const LOLIRUST: &[u8] = include_bytes!("../assets/logos/lolorust.jpg");
 
 impl Launcher {
-    /// The instance's own picture, `size` points square. Whether there is one is asked once:
-    /// `reload_instances` forgets the answer.
-    pub(super) fn instance_picture(
-        &mut self,
-        instance: &Instance,
-        size: f32,
-    ) -> Option<Arc<RenderImage>> {
-        let file = instance.home.join(instances::PICTURE);
-        let key = format!("picture:{}", instance.id);
-        self.icon_image(key, size, true, || {
-            instances::read_capped(&file, instances::MAX_PICTURE_FILE).ok()
-        })
-    }
-
-    /// What an instance shows when nothing was chosen for it.
-    pub(super) fn instance_mark(
-        &mut self,
-        instance: &Instance,
-        size: f32,
-    ) -> Option<Arc<RenderImage>> {
-        let loader = match instance.kind {
-            InstanceKind::Port => {
-                let slug = &instance.id["port:".len()..];
-                let pack = self.packs.iter().find(|p| p.slug == slug);
-                pack.map(|p| p.pack.loader.to_ascii_lowercase())
-            }
-            _ => instance
-                .java
-                .as_ref()
-                .and_then(|j| j.loader.as_ref())
-                .map(|l| l.kind.id().to_string()),
-        };
-        if let Some(loader) = loader.filter(|l| LOADERS.contains(&l.as_str())) {
-            return self.loader_logo(&loader, size);
-        }
-        if instance.java.is_some() {
-            return self.grass_mark(size);
-        }
-        self.icon_image("mark:horizon".into(), size, false, || Some(MARK.to_vec()))
-    }
-
     /// Vanilla's grass block, `size` points square.
     pub(super) fn grass_mark(&mut self, size: f32) -> Option<Arc<RenderImage>> {
         self.icon_image("mark:grass".into(), size, false, || Some(GRASS.to_vec()))
     }
 
-    /// Horizon's own mark, `size` points square: the brand icon, its tile already rounded.
-    pub(super) fn horizon_mark(&mut self, size: f32) -> AnyElement {
-        match self.icon_image("mark:horizon".into(), size, false, || Some(MARK.to_vec())) {
-            Some(image) => centred(image, size, self.scale).into_any_element(),
-            None => div().size(px(size)).flex_none().into_any_element(),
-        }
-    }
-
-    /// A mod loader's logo by its id (`fabric`, `quilt`, `forge`, `neoforge`): None for another
-    /// id.
-    pub(super) fn loader_logo(&mut self, loader: &str, size: f32) -> Option<Arc<RenderImage>> {
-        let png = logo_png(loader)?;
-        self.icon_image(format!("mark:{loader}"), size, false, || Some(png.to_vec()))
+    /// The client's mark, `size` points square.
+    pub(super) fn lolorust_mark(&mut self, size: f32) -> Option<Arc<RenderImage>> {
+        self.icon_image("mark:lolorust".into(), size, false, || {
+            Some(LOLIRUST.to_vec())
+        })
     }
 
     /// The image under `key` at `size` points, made from `bytes` the first time. A missing one is
@@ -117,26 +57,12 @@ fn fitted(bytes: Vec<u8>, size: f32, scale: f32) -> Option<Arc<RenderImage>> {
     Some(art::bake(&texels, w, h, whole / scale, scale))
 }
 
-/// A loader's logo file by its id.
-pub(super) fn logo_png(loader: &str) -> Option<&'static [u8]> {
-    match loader {
-        "fabric" => Some(FABRIC),
-        "quilt" => Some(QUILT),
-        "neoforge" => Some(NEOFORGE),
-        "forge" => Some(FORGE),
-        _ => None,
-    }
-}
+/// The app icon's corners: 22 % of the side (`docs/design-system.md`, "The mark": Windows and
+/// Linux use the full square with 22 % corners).
+const CORNER: f32 = 0.22;
 
-/// An image file's bytes as a picture chosen in the instance dialog: a loader's logo, Minecraft's
-/// grass block.
-pub(super) fn chosen(bytes: Vec<u8>, scale: f32) -> Option<Chosen> {
-    let png = instances::picture(bytes).ok()?;
-    let preview = fitted(png.clone(), 28., scale)?;
-    Some(Chosen { png, preview })
-}
-
-/// An image made by [`fitted`], centred in a `size` points square.
+/// An image made by [`fitted`], centred in a `size` points square and cut to the app icon's
+/// rounded corners, so a mark's square art reads as an icon beside the rail's rounded rows.
 pub(super) fn centred(image: Arc<RenderImage>, size: f32, scale: f32) -> Div {
     let dim = image.size(0);
     div()
@@ -148,60 +74,7 @@ pub(super) fn centred(image: Arc<RenderImage>, size: f32, scale: f32) -> Div {
         .child(
             gpui::img(image)
                 .w(px(dim.width.0 as f32 / scale))
-                .h(px(dim.height.0 as f32 / scale)),
+                .h(px(dim.height.0 as f32 / scale))
+                .rounded(px(size * CORNER)),
         )
-}
-
-/// A picture chosen in the instance dialog, written on Save.
-#[derive(Clone)]
-pub(super) struct Chosen {
-    pub(super) png: Vec<u8>,
-    pub(super) preview: Arc<RenderImage>,
-}
-
-impl Launcher {
-    /// Asks for an image file and makes it the dialog's picture, read and scaled off the UI
-    /// thread.
-    pub(super) fn choose_instance_picture(&mut self, cx: &mut Context<Self>) {
-        let paths = cx.prompt_for_paths(PathPromptOptions {
-            files: true,
-            directories: false,
-            multiple: false,
-            prompt: Some("Choose".into()),
-        });
-        let scale = self.scale;
-        cx.spawn(async move |this, cx| {
-            let Ok(Ok(Some(paths))) = paths.await else {
-                return;
-            };
-            let Some(path) = paths.into_iter().next() else {
-                return;
-            };
-            let made = cx
-                .background_executor()
-                .spawn(async move {
-                    let bytes = instances::read_capped(&path, instances::MAX_PICTURE_FILE)
-                        .ok()
-                        .ok_or_else(|| format!("{}: too big, or unreadable", path.display()))?;
-                    let png = instances::picture(bytes)?;
-                    let preview = fitted(png.clone(), 28., scale).ok_or("Not a picture")?;
-                    Ok::<_, String>(Chosen { png, preview })
-                })
-                .await;
-            let _ = this.update(cx, |this, cx| {
-                if let Some(d) = &mut this.instances.dialog {
-                    match made {
-                        Ok(chosen) => {
-                            d.picture = Some(Some(chosen));
-                            d.logo = None;
-                            d.error = None;
-                        }
-                        Err(e) => d.error = Some(e),
-                    }
-                }
-                cx.notify();
-            });
-        })
-        .detach();
-    }
 }

@@ -16,11 +16,7 @@ pub(super) struct Importing {
     note: Option<Result<String, String>>,
 }
 
-impl Importing {
-    pub(super) fn location_busy(&self) -> bool {
-        self.busy > 0
-    }
-}
+impl Importing {}
 
 impl Launcher {
     pub(super) fn import_dropped(&mut self, files: Vec<PathBuf>, cx: &mut Context<Self>) {
@@ -92,7 +88,7 @@ impl Launcher {
                 this.importing.note = Some(made.map(|i| {
                     this.reload_instances();
                     this.select_instance(&i);
-                    this.go(Page::Play);
+                    this.go(Page::Home);
                     trf(
                         "Made the instance {name} from the shared file.",
                         &[("name", &i.name)],

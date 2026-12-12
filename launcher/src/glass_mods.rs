@@ -34,10 +34,10 @@ impl Launcher {
         {
             // Results come in pages: only a last page gives the real count.
             if m.next_offset.is_some() {
-                return tr("Search Horizon mods").into();
+                return tr("Search LoliRust mods").into();
             }
             trf(
-                "Search {count} Horizon mods",
+                "Search {count} LoliRust mods",
                 &[("count", &m.results.len().to_string())],
             )
             .into()
@@ -47,69 +47,24 @@ impl Launcher {
     }
 
     pub(super) fn glass_mods_page(&mut self, cx: &mut Context<Self>) -> Div {
-        let t = self.theme;
         let instance = self
             .selected_instance()
-            .map_or_else(|| "Horizon".to_owned(), |i| i.name.clone());
+            .map_or_else(|| "LoliRust".to_owned(), |i| i.name.clone());
+        // This client's browser is the Shaders page: one kind, named by the header.
         let head = ui::page_head(
-            tr("Mods"),
-            trf(
-                "Everything you install goes into {instance}. Pick another instance on the left to fill that one.",
-                &[("instance", &instance)],
-            ),
+            tr("Shader packs"),
+            tr("Shader packs installed here dress the game's light."),
         )
         .pt_0()
         .mb_0();
-        let open = self.mods.kind;
-        let active = KINDS.iter().position(|(k, _, _)| *k == open).unwrap_or(0);
-        let items: Vec<_> = KINDS
-            .into_iter()
-            .map(|(kind, label, _)| {
-                small_tab(format!("mods-tab-{label}").into(), kind == open, &t)
-                    .child(tr(label).to_string())
-                    .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                        this.mods_set_kind(kind);
-                        cx.notify();
-                    }))
-            })
-            .collect();
-        let tabs = ui::pill_strip(
-            "mods-kinds",
-            active,
-            32.,
-            0.,
-            div().flex().flex_none().items_center().gap(px(4.)),
-            items,
-        )
-        .flex_none();
-        let wide = self.window_width >= crate::glass_home::SIDE_BY_SIDE;
-        let header = if wide {
-            div()
-                .flex()
-                .flex_row()
-                .items_end()
-                .justify_between()
-                .gap(px(20.))
-                .pt(px(40. - crate::glass::CONTENT_INSET))
-                .mb(px(28.))
-                .child(head.min_w_0())
-                .child(tabs)
-        } else {
-            div()
-                .flex()
-                .flex_col()
-                .items_start()
-                .gap(px(16.))
-                .pt(px(40. - crate::glass::CONTENT_INSET))
-                .mb(px(28.))
-                .child(head.w_full().min_w_0())
-                .child(
-                    tabs.id("mods-kind-tabs")
-                        .w_full()
-                        .overflow_x_scroll()
-                        .on_scroll(|_, _, cx| cx.stop_propagation()),
-                )
-        };
+        let wide = self.window_width >= crate::frame::SIDE_BY_SIDE;
+        let header = div()
+            .flex()
+            .flex_col()
+            .items_start()
+            .pt(px(40. - crate::glass::CONTENT_INSET))
+            .mb(px(28.))
+            .child(head.w_full().min_w_0());
 
         // A project's own page replaces the two cards, as before.
         if let Some(project) = self.mods_project_page(cx) {
@@ -197,9 +152,6 @@ impl Launcher {
         more.extend(self.mods_busy_plate().into_iter().map(card));
         if self.mods.kind == PackKind::Modpack {
             more.push(card(self.imported_packs(cx)));
-        }
-        if self.mods.kind == PackKind::Mod && self.mods.java.is_none() {
-            more.push(card(self.github_panel(cx)));
         }
         more.extend(self.mods_installed_list(cx).map(card));
         div().flex().flex_col().child(header).child(cards).child(
@@ -297,7 +249,7 @@ impl Launcher {
                 .gap(px(8.))
                 .child(ui::icon("information-circle", 14., white(ink::QUIET)))
                 .child(ui::text(13., FontWeight::NORMAL, ink::QUIET).child(trf(
-                    "{count} more mods made for Horizon's earlier mod system are hidden until their authors update them.",
+                    "{count} more mods made for LoliRust's earlier mod system are hidden until their authors update them.",
                     &[("count", &count.to_string())],
                 ))),
         )
@@ -313,7 +265,7 @@ impl Launcher {
             let details = m.error_details;
             let horizon = m.source() == SourceId::Horizon;
             let what = if horizon {
-                tr("Couldn't load Horizon's mod list.")
+                tr("Couldn't load LoliRust's mod list.")
             } else {
                 tr("The search didn't go through.")
             };
@@ -366,7 +318,7 @@ impl Launcher {
             } else if m.searching || !m.searched {
                 tr("Searching…").to_string()
             } else if !m.results.is_empty() {
-                tr("Nothing found that runs in Horizon. Show everything lists the rest.")
+                tr("Nothing found that runs in LoliRust. Show everything lists the rest.")
                     .to_string()
             } else if let Some(target) = m.java_for(m.kind) {
                 trf(
@@ -379,11 +331,11 @@ impl Launcher {
                     &[("query", m.text.text().trim())],
                 )
             } else if m.source() == SourceId::Horizon {
-                tr("Nothing in Horizon's registry matches yet.").to_string()
+                tr("Nothing in LoliRust's registry matches yet.").to_string()
             } else if m.everything || !m.can_show_everything() {
                 tr("Nothing found.").to_string()
             } else {
-                tr("Nothing found that runs in Horizon. Show everything lists the rest.")
+                tr("Nothing found that runs in LoliRust. Show everything lists the rest.")
                     .to_string()
             };
             let line = ui::text(14., FontWeight::NORMAL, 0.6)
@@ -705,7 +657,7 @@ impl Launcher {
                         .font_weight(FontWeight::MEDIUM)
                         .text_color(tone)
                         .child(trf(
-                            "{support} in Horizon",
+                            "{support} in LoliRust",
                             &[("support", tr(support.label()))],
                         )),
                 )
@@ -742,22 +694,13 @@ impl Launcher {
                 .when(registry, |d| {
                     d.child(
                         div().flex().justify_center().mt(px(4.)).child(
-                            ui::link("mods-detail-policy", tr("Horizon's mod policy"), &t)
+                            ui::link("mods-detail-policy", tr("LoliRust's mod policy"), &t)
                                 .on_click(|_, _, cx| cx.open_url(browser::horizon::POLICY)),
                         ),
                     )
                 }),
         )
     }
-}
-
-/// The mockup's `Tabs` at size `sm`: 32 px, 13 px, white at 12 % on the open one.
-/// A tab of the Mods page's small strips: a [`ui::pill_tab`] 32 tall at 13 px.
-fn small_tab(id: SharedString, open: bool, t: &theme::Theme) -> Stateful<Div> {
-    ui::pill_tab(id, open, 32., t)
-        .flex_none()
-        .gap(px(6.))
-        .text_size(px(13.))
 }
 
 /// One project's kind, for a Modrinth result's second word (`Resource pack`).

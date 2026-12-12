@@ -1248,7 +1248,7 @@ pub(crate) fn listed_file(
     crate::dist::small_from(bases, &tag.tag, sums, crate::dist::MAX_SUMS, |b| {
         tag.check_sums(b)
     })?
-    .ok_or_else(|| format!("{} has no {sums} on Horizon's download hosts.", tag.tag))?;
+    .ok_or_else(|| format!("{} has no {sums} on LoliRust's download hosts.", tag.tag))?;
     pinned_file(bases, tag, name)
 }
 
@@ -1306,7 +1306,7 @@ pub fn install(release: &Release, progress: impl Fn(f32)) -> Result<(), String> 
             listed,
             (asset.ok_or_else(no_build)?, fallback),
         )?,
-        None => return Err(format!("{tag} is not a Horizon release.")),
+        None => return Err(format!("{tag} is not a LoliRust release.")),
     };
     install_as(
         tag,
@@ -1535,7 +1535,7 @@ pub fn resources_summary(prepared: bool, sounds: bool, version: &str) -> String 
     use crate::i18n::trf;
     match (prepared, sounds) {
         (false, _) => trf(
-            "Not prepared. Horizon needs the files of your own Minecraft {version}.",
+            "Not prepared. LoliRust needs the files of your own Minecraft {version}.",
             &[("version", version)],
         ),
         (true, true) => trf("Prepared for Minecraft {version}", &[("version", version)]),
@@ -2140,7 +2140,7 @@ fn download_for_owner(
         &mut accounts,
     );
     if let Err(e) = accounts.save_renewed() {
-        log(format!("Horizon: the accounts are not saved: {e}"));
+        log(format!("LoliRust: the accounts are not saved: {e}"));
     }
     download_for(pins, dir, pass, !accounts.accounts.is_empty(), fetch, log)
 }
@@ -2173,7 +2173,7 @@ pub fn java_game(
 ) -> Result<Command, String> {
     let game = instance.java.as_ref().ok_or_else(|| {
         format!(
-            "{} plays Horizon, not Minecraft: Java Edition",
+            "{} plays LoliRust, not Minecraft: Java Edition",
             instance.name
         )
     })?;
@@ -2282,7 +2282,7 @@ fn download_for(
                 sources::Os::Windows => "windows",
             };
             mojang::download_http(pins, dir, os, mojang::JOBS, fetch, &mojang::CANCEL, log).map_err(|e| {
-                format!("\n  • Horizon tried to download {v} from Mojang for {name}, but: {e}")
+                format!("\n  • LoliRust tried to download {v} from Mojang for {name}, but: {e}")
             })
         }
         // An owner by its last answer, who can't be asked now.
@@ -2292,7 +2292,7 @@ fn download_for(
             pass.offline.unwrap_or_default()
         )),
         Err(_) if signed_in => Err(
-            "\n  • No signed-in account owns Minecraft: Java Edition, so Horizon can't download it."
+            "\n  • No signed-in account owns Minecraft: Java Edition, so LoliRust can't download it."
                 .into(),
         ),
         Err(_) => Err(crate::i18n::trf(
@@ -2357,7 +2357,7 @@ fn java(
     let runtime = data_dir().join("minecraft").join("runtime");
     let home = mojang::java_runtime_http(&component, &runtime, mojang::JOBS, &fetch, &mojang::CANCEL, log)
         .map_err(|e| {
-        format!("{missing}\n  • Horizon also tried to download Minecraft's own Java from Mojang, but: {e}")
+        format!("{missing}\n  • LoliRust also tried to download Minecraft's own Java from Mojang, but: {e}")
     })?;
     // On macOS the download's Java home is inside its jre.bundle (#17894).
     let home = prepare::java::runtime_home(&home).unwrap_or(home);
@@ -2512,7 +2512,7 @@ pub fn preparer(
         .ok_or("The version's research-lock.json doesn't pin the Minecraft files")?;
     let minecraft = {
         let own = data_dir().join("minecraft");
-        let mut known = vec![("Horizon's own download", own.clone())];
+        let mut known = vec![("LoliRust's own download", own.clone())];
         known.extend(
             sources::Folders::current()
                 .map(|f| sources::known_folders(sources::Os::current(), &f))
@@ -3086,7 +3086,7 @@ fn start_crash_action_with_env<S: AsRef<str>>(
                 }),
                 Ok(false) => None,
                 Err(e) => {
-                    eprintln!("Horizon launcher: could not switch to {label}: {e}");
+                    eprintln!("LoliRust launcher: could not switch to {label}: {e}");
                     None
                 }
             }
@@ -3136,7 +3136,7 @@ pub fn switch_after_start_crash(
             return;
         }
         if let Err(e) = api_fallback::record_switch(home, "auto", api, build) {
-            eprintln!("Horizon launcher: could not record the switch to {api}: {e}");
+            eprintln!("LoliRust launcher: could not record the switch to {api}: {e}");
         }
     };
     record(run_home);
@@ -3144,7 +3144,7 @@ pub fn switch_after_start_crash(
         match switch_from_auto(game_home, api) {
             Ok(true) => record(game_home),
             Ok(false) => {}
-            Err(e) => eprintln!("Horizon launcher: could not switch the game home to {api}: {e}"),
+            Err(e) => eprintln!("LoliRust launcher: could not switch the game home to {api}: {e}"),
         }
     }
     Ok(true)
@@ -3319,7 +3319,7 @@ pub fn client_command(tag: &str) -> Command {
     if std::env::var_os("PIPEWIRE_PROPS").is_none() {
         cmd.env(
             "PIPEWIRE_PROPS",
-            "{ application.name = \"Horizon\" media.role = \"Game\" }",
+            "{ application.name = \"LoliRust\" media.role = \"Game\" }",
         );
     }
     cmd
@@ -3619,7 +3619,7 @@ pub fn need_prepared(tag: &str) -> Result<(), String> {
 /// Says on stderr which step Play is at, one line each: a terminal run shows where it stops when
 /// it never gets to the game (#12179).
 pub fn play_step(step: &str) {
-    eprintln!("Horizon: Play: {step}…");
+    eprintln!("LoliRust: Play: {step}…");
 }
 
 /// The client's command, once the owner gate lets it start and its resources are prepared. Past
@@ -3668,7 +3668,7 @@ pub fn release_notes(tag: Option<&str>) -> Result<Release, String> {
     match tag {
         Some(tag) => release_selection::by_tag(&releases, tag)
             .cloned()
-            .ok_or_else(|| format!("No Horizon release is tagged {tag}.")),
+            .ok_or_else(|| format!("No LoliRust release is tagged {tag}.")),
         None => releases
             .into_iter()
             .next()
@@ -3888,7 +3888,7 @@ fn install_tag_with(
         latest_installable_update(&releases).ok_or_else(|| crate::refusals::no_build(None))?
     } else {
         release_selection::by_tag(&releases, tag)
-            .ok_or_else(|| format!("No Horizon release is tagged {tag}."))?
+            .ok_or_else(|| format!("No LoliRust release is tagged {tag}."))?
     };
     if release.asset.is_none() {
         return Err(crate::refusals::no_build(Some(&release.tag)));
@@ -4609,7 +4609,7 @@ pub(crate) fn launcher_pinned(
         entry.check_launcher_sums(file, &sums, &text, &snapshot.roles)?;
         Ok([sums, signature])
     })?
-    .ok_or_else(|| format!("{tag} is on none of Horizon's download hosts."))?;
+    .ok_or_else(|| format!("{tag} is on none of LoliRust's download hosts."))?;
     Ok((pinned_file(bases, entry, asset)?, proof))
 }
 
@@ -4627,7 +4627,7 @@ fn offered_launcher<'a>(
     ),
     String,
 > {
-    let not_offered = || format!("{tag} is not a launcher update Horizon's releases list offers.");
+    let not_offered = || format!("{tag} is not a launcher update LoliRust's releases list offers.");
     if launcher_version(tag).is_none() || compare_launcher_versions(tag, own).is_le() {
         return Err(not_offered());
     }
@@ -5009,7 +5009,7 @@ pub fn spawn(job: Job, cmd: Command, tx: Sender<Msg>) -> Result<Running, String>
 }
 
 mod settings;
-pub use settings::{Appearance, Settings, WhilePlaying};
+pub use settings::{Appearance, Profile, Settings, WhilePlaying};
 
 #[cfg(test)]
 #[path = "backend/java_tests.rs"]
@@ -6301,7 +6301,7 @@ pub fn {f}("
             .and_then(|(_, v)| v);
         assert!(props.is_some_and(|v| {
             v.to_string_lossy()
-                .contains("application.name = \"Horizon\"")
+                .contains("application.name = \"LoliRust\"")
         }));
     }
 
@@ -7292,7 +7292,7 @@ pub fn {f}("
         let exe = Path::new("/tmp/.mount_Horizon123/usr/bin/horizon-launcher");
         assert_eq!(appimage_path_in(None, Some(mount), exe), None);
         assert_eq!(
-            appimage_path_in(Some(OsStr::new("Horizon.AppImage")), Some(mount), exe),
+            appimage_path_in(Some(OsStr::new("LoliRust.AppImage")), Some(mount), exe),
             None,
             "a relative path is no $APPIMAGE"
         );

@@ -19,6 +19,37 @@ impl Launcher {
         self.build_native_on(None, false)
     }
 
+    pub(crate) fn request_native_build_consent(&mut self) {
+        self.native_consent_build = None;
+        let home = self.mods.home();
+        // A mod that cannot be read has no digest to consent to: asking would loop (allow
+        // records nothing for it, the next ask names it again), so report it instead, as a
+        // build that reached staging always did.
+        let unreadable = native_status::unreadable_enabled(&home);
+        if !unreadable.is_empty() {
+            self.native_error = Some(
+                trf(
+                    "These native mods can't be read, so they can't be allowed: {mods}. \
+                     Remove or reinstall them, then build again.",
+                    &[("mods", &unreadable.join(", "))],
+                )
+                .to_string(),
+            );
+            return;
+        }
+        // Name the mods never consented to as they now stand; a build refused for having
+        // no permission at all has every enabled mod in that set. None left (a stale call)
+        // names them all, as before.
+        let mut ids = native_status::unconsented_enabled(&self.settings, &home);
+        if ids.is_empty() {
+            ids = native_status::enabled(&home)
+                .into_iter()
+                .map(|(id, _, _)| id)
+                .collect();
+        }
+        self.pending_consent = Some(PendingConsent::Build(ids, home));
+    }
+
     /// [`Self::build_native`] on `base` when given (an update's newer release or Nightly) instead
     /// of the Horizon the instance plays; with `back_up`, the player chose to back up the worlds
     /// saved with mods the build switches off, then build without those mods.
@@ -64,7 +95,7 @@ impl Launcher {
         let plays = self.version_of(&instance).cloned();
         let base = base.or_else(|| native_mods::base_for(plays.as_deref(), &self.installed, false));
         let Some(base) = base else {
-            let error = tr("Install Horizon first.").to_string();
+            let error = tr("Install LoliRust first.").to_string();
             self.native_log_preflight(&error);
             self.native_error = Some(error);
             return;

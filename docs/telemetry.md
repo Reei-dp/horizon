@@ -1,6 +1,6 @@
 # Opt-in data collection
 
-Horizon collects nothing unless the player says yes. The launcher asks once, with four separate switches that are all off until the player turns one on, and the same switches stay in Settings. The game and the launcher obey the same answer. The code is in `crates/horizon-telemetry`.
+Horizon collects nothing unless the player says yes. Four separate switches, all off until the player turns one on, sit in Settings → Data; nothing asks at launch. The game and the launcher obey the same answer. The code is in `crates/horizon-telemetry`.
 
 Two exceptions:
 
@@ -15,7 +15,7 @@ Two exceptions:
 { "version": 2, "answered": 1792060800, "choices": { "performance": true, "crashes": true, "bugs": false, "benchmarks": false }, "install_id": "3f2c…" }
 ```
 
-- `version` is the consent version the player answered (`CONSENT_VERSION`). It goes up when what is collected changes. The launcher then asks again, and until the player answers nothing new is kept or sent.
+- `version` is the consent version the player answered (`CONSENT_VERSION`). It goes up when what is collected changes, and until the player answers anew nothing new is kept or sent.
 - `answered` is when they answered, in seconds since 1970 (UTC).
 - `install_id` is 128 random bits, made the first time the player says yes to anything. It ties their items together so they can be deleted, and nothing else. "Delete my data" asks the server to delete everything under it, then replaces it.
 
@@ -75,7 +75,7 @@ Never sent: account names or UUIDs, world names, server or LAN addresses, chat, 
 
 ## The "I'm playing" ping
 
-Ludovic decided on 2026-10-22 to count every player, with or without consent, and to tell them. The launcher's first-run question and Settings → Data collection show it as an "Always on" row next to the switches. Players who answered the question before the ping existed see the same text once on the Play page. The privacy page on playhorizon.dev says the same.
+Ludovic decided on 2026-10-22 to count every player, with or without consent, and to tell them. Settings → Data shows it as a row next to the switches. The privacy page on playhorizon.dev says the same.
 
 While the game runs (not a dedicated server, a benchmark or a run that quits by itself), a thread of its own (`crates/horizon-heartbeat`, which the official executable plugs into the game) sends `POST /v1/live` once a minute. It also sends one at once when a world is opened to or closed from LAN or friends:
 

@@ -59,28 +59,11 @@ impl Launcher {
         changed
     }
 
-    /// The top bar's line, on a wide window (`hidden … xl:block`).
-    pub(super) fn toast_in_topbar(&self) -> Option<Div> {
-        (self.window_width >= 1280.).then(|| {
-            ui::text(13., FontWeight::NORMAL, 0.7)
-                .flex_1()
-                .min_w_0()
-                .pl(px(16.))
-                .text_right()
-                .truncate()
-                .children(current().map(|l| l.0))
-        })
-    }
-
     /// The toast along the bottom, on a narrower window (`xl:hidden`), and on any window while
-    /// the consent or owner screen covers the top bar: the root draws it above them. The Blocks
-    /// look has no top bar line, so it always floats there, on its own plate.
+    /// the owner screen covers the top bar: the root draws it above it. The Blocks look has no
+    /// top bar line, so it always floats there, on its own plate.
     pub(super) fn toast_float(&self) -> Option<Div> {
         let t = self.theme;
-        let covered = self.asking_consent() || self.asking_owner();
-        if t.glass && self.window_width >= 1280. && !covered {
-            return None;
-        }
         let (said, n) = current()?;
         let (toast, line) = if t.glass {
             let line = ui::text(13., FontWeight::NORMAL, ink::FULL).text_color(white(ink::FULL));

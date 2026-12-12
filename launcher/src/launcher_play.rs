@@ -43,29 +43,6 @@ impl Launcher {
 
     /// Installs `release` for an instance made or edited to play it, after the install running
     /// now if there is one.
-    pub(crate) fn install_for_instance(&mut self, release: Release) {
-        self.queue_install(release, InstallSource::Instance);
-    }
-
-    pub(crate) fn install(&mut self, release: &Release) {
-        if release.asset.is_none()
-            || (self.installing.is_some()
-                && !self.prepare_tag.as_deref().is_some_and(|tag| {
-                    prepare_overlaps_install(tag, &backend::prepared_in(tag), &release.tag)
-                }))
-            || self.removing.contains(&release.tag)
-        {
-            return;
-        }
-        let id = self
-            .selected_instance()
-            .map_or_else(|| instances::DEFAULT.into(), |i| i.id.clone());
-        match instances::manual_install_target(id) {
-            Ok(target) => self.queue_install(release.clone(), InstallSource::Manual(target)),
-            Err(e) => self.install_error = Some((release.tag.clone(), e)),
-        }
-    }
-
     pub(super) fn queue_install(&mut self, release: Release, source: InstallSource) {
         let running = self.installing.as_ref().map(|(tag, _)| tag.as_str());
         enqueue_install(
@@ -84,29 +61,15 @@ impl Launcher {
             .prepare_tag
             .as_deref()
             .map(|tag| (tag, backend::prepared_in(tag)));
-        while let Some(QueuedInstall { release, source }) = take_next_install(
+        if let Some(QueuedInstall { release, source }) = take_next_install(
             &mut self.install_queue,
             &self.removing,
             preparing.as_ref().map(|(tag, base)| (*tag, base.as_str())),
         ) {
             match source {
-                InstallSource::Instance => {
-                    // A different window may already have supplied an instance's queued build.
-                    if backend::is_installed(&release.tag) {
-                        if !self.installed.contains(&release.tag) {
-                            self.installed = backend::installed();
-                        }
-                        self.stable_install
-                            .take_if(|stable| stable.tag == release.tag);
-                        continue;
-                    }
-                    self.instance_install = Some(release.tag.clone());
-                }
                 InstallSource::Update => self.update_install = Some(release.tag.clone()),
-                InstallSource::Manual(target) => self.manual_install_for = Some(target),
             }
             self.start_install(release);
-            break;
         }
     }
 
@@ -149,57 +112,8 @@ impl Launcher {
         });
     }
 
-    /// Deletes an installed version on a background thread: a version is thousands of files and
-    /// the window must keep drawing meanwhile. `Msg::Removed` ends it.
-    pub(crate) fn remove(&mut self, tag: &str) {
-        self.confirm_remove = None;
-        let installing = self.installing.as_ref().map(|(t, _)| t.as_str());
-        if !removable(
-            &self.installed,
-            installing,
-            &self.removing,
-            &self.instances_using(tag),
-            tag,
-        ) {
-            return;
-        }
-        self.install_error = None;
-        self.removing.push(tag.to_string());
-        self.installed.retain(|t| t != tag);
-        self.settings.keep_installed_selection(&self.installed);
-        let (tag, tx) = (tag.to_string(), self.tx.clone());
-        std::thread::spawn(move || {
-            let result = backend::remove_version(&tag);
-            let _ = tx.send(Msg::Removed(tag, result));
-        });
-    }
-
     /// Asks for a game program (or a zip holding one) and installs it as its own version on a
     /// thread: a version is thousands of files. `Msg::Imported` ends it.
-    pub(crate) fn import_build(&mut self, cx: &mut Context<Self>) {
-        if !self.can_import_build() {
-            return;
-        }
-        let paths = cx.prompt_for_paths(PathPromptOptions {
-            files: true,
-            directories: false,
-            multiple: false,
-            prompt: Some(tr("Import").into()),
-        });
-        cx.spawn(async move |this, cx| {
-            let Ok(Ok(Some(mut paths))) = paths.await else {
-                return;
-            };
-            let Some(path) = paths.pop() else {
-                return;
-            };
-            let _ = this.update(cx, |this, cx| {
-                // Another picker's import, or a removal, may have started meanwhile.
-                this.start_build_import(path, cx);
-            });
-        })
-        .detach();
-    }
     /// Whether a build may be imported now. A removal still running could take
     /// the folder of the same program imported again.
     pub(crate) fn can_import_build(&self) -> bool {
@@ -230,12 +144,6 @@ impl Launcher {
 
     /// Prepares the selected version, its Minecraft files from the player's install or, for an
     /// owner who asks, from Mojang.
-    pub(crate) fn prepare(&mut self, from: backend::MinecraftFrom) {
-        if let Some(tag) = self.selected().cloned() {
-            self.prepare_version(tag, from);
-        }
-    }
-
     /// Whether `tag`, and the version whose files it prepares (a native build's base), are still
     /// installed. The window reads the list once and a player may delete `versions` while it is
     /// open: then the list is read again, the selection moves as after a removal, and Home says
@@ -260,38 +168,6 @@ impl Launcher {
     /// Reinstall from the notice of a version that is gone: unless it is back (another launcher or
     /// the command line was only replacing it), then the list is read again and nothing else is
     /// done.
-    pub(crate) fn reinstall(&mut self, release: &Release) {
-        match backend::installed_again(&release.tag) {
-            Some(installed) => {
-                self.installed = installed;
-                self.settings.keep_installed_selection(&self.installed);
-                backend::forget_prepared();
-            }
-            None => self.install_for_instance(release.clone()),
-        }
-    }
-
-    pub(super) fn prepare_and_play(&mut self) {
-        if self.play_blocked_by_migration() {
-            return;
-        }
-        let Some((tag, instance)) = self
-            .selected()
-            .cloned()
-            .zip(self.selected_instance().map(|i| i.id.clone()))
-        else {
-            return;
-        };
-        self.client_error = None;
-        if self.prepare_version(tag.clone(), backend::MinecraftFrom::Install) {
-            self.play_when_prepared = Some((tag, instance));
-        } else if !self.preparing && self.prepare_error.is_none() {
-            self.client_error = Some(
-                tr("Wait for the version's download to finish, then press Play again.").into(),
-            );
-        }
-    }
-
     /// [`Self::prepare`] for `tag` rather than the selected version. False when it didn't start:
     /// another job owns the preparation or its files, or the version is gone.
     pub(crate) fn prepare_version(&mut self, tag: String, from: backend::MinecraftFrom) -> bool {
@@ -410,7 +286,6 @@ impl Launcher {
     /// the command arrives.
     pub(crate) fn start_java(&mut self, instance: instances::Instance, server: Option<String>) {
         self.client_error = None;
-        self.crash = None;
         self.prepare_log.clear();
         self.client_started =
             Some(std::time::SystemTime::now() - std::time::Duration::from_secs(2));
@@ -443,12 +318,6 @@ impl Launcher {
 
     /// Stops the start under way, its pre-launch command with what it started; once that
     /// succeeded, the game still does not start.
-    pub(crate) fn stop_pre_launch(&self) {
-        if let Some(stop) = &self.pre_launch_stop {
-            stop.store(true, Ordering::Relaxed);
-        }
-    }
-
     /// The Stop for a start with `launch`, handed to the start's thread; the window keeps it
     /// ([`Self::pre_launch_stoppable`]) when Windows runs a pre-launch command.
     pub(crate) fn pre_launch_stop_for(
@@ -459,17 +328,6 @@ impl Launcher {
         self.pre_launch_stop = (cfg!(windows) && !launch.pre_launch.trim().is_empty())
             .then(|| std::sync::Arc::clone(&stop));
         stop
-    }
-
-    /// How the running or starting game relates to the currently selected instance.
-    pub(crate) fn selected_game_state(&self) -> SelectedGameState<'_> {
-        selected_game_state(
-            self.selected_instance().map(|i| i.id.as_str()),
-            self.client.is_some(),
-            self.client_run.as_ref(),
-            self.starting_client.is_some(),
-            self.starting_instance.as_deref(),
-        )
     }
 
     /// Whether `tag` can start now ([`starts_now`]): prepared, no preparation under way, no game
@@ -531,20 +389,13 @@ impl Launcher {
 
     /// Whether a server's Join starts the selected instance now: a Java instance too, as Play
     /// would (no game running or starting).
-    pub(crate) fn can_join_selected(&self) -> bool {
-        match self.selected_instance() {
-            Some(i) if i.java.is_some() => self.client.is_none() && self.starting_client.is_none(),
-            _ => self.can_start_selected(),
-        }
-    }
-
     /// If migration could not save a pin, starting Latest could upgrade a held world.
     pub(super) fn play_blocked_by_migration(&mut self) -> bool {
         if self.settings.instance_versions_migrated {
             return false;
         }
         self.settings_save_error.get_or_insert_with(|| {
-            tr("Retry saving the instance settings before playing Horizon.").into()
+            tr("Retry saving the instance settings before playing LoliRust.").into()
         });
         true
     }
@@ -575,7 +426,6 @@ impl Launcher {
         }
         self.starting_work = work;
         self.client_error = None;
-        self.crash = None;
         self.prepare_log.clear();
         // A little earlier than the spawn: file times can be coarse.
         self.client_started =
@@ -707,38 +557,9 @@ impl Launcher {
         }
     }
 
-    pub(crate) fn refresh_account(&mut self, uuid: String) {
-        let Some(generation) = self.begin_auth_job(&uuid) else {
-            return;
-        };
-        let tx = self.tx.clone();
-        std::thread::spawn(move || {
-            let progress = |phase| {
-                let _ = tx.send(Msg::AccountProgress(uuid.clone(), generation, phase));
-            };
-            progress(account::session::Phase::Keychain);
-            if let Ok(status) = account::session::refresh_with_progress(&uuid, &progress) {
-                let _ = tx.send(Msg::AccountStatus(uuid, generation, status));
-            } else {
-                // It may have been removed through the CLI while this window was open.
-                let _ = tx.send(Msg::AccountRemoved(
-                    uuid,
-                    generation,
-                    Ok(Accounts::load().has_owner(account::store())),
-                ));
-            }
-        });
-    }
-
     /// Generic Add account and targeted re-sign-in share the launcher-owned device-code flow.
     pub(crate) fn start_sign_in(&mut self) {
         self.begin_sign_in(None);
-    }
-
-    pub(crate) fn re_sign_in(&mut self, uuid: &str) {
-        if let Some(account) = self.accounts.find(uuid).cloned() {
-            self.begin_sign_in(Some(account));
-        }
     }
 
     pub(crate) fn begin_sign_in(&mut self, target: Option<account::Account>) {
@@ -761,27 +582,6 @@ impl Launcher {
         }
         self.sign_in_state = None;
         self.sign_in_target = None;
-    }
-
-    pub(crate) fn choose_folder(&mut self, cx: &mut Context<Self>) {
-        let paths = cx.prompt_for_paths(PathPromptOptions {
-            files: false,
-            directories: true,
-            multiple: false,
-            prompt: Some("Choose".into()),
-        });
-        cx.spawn(async move |this, cx| {
-            if let Ok(Ok(Some(mut paths))) = paths.await {
-                if let Some(path) = paths.pop() {
-                    let _ = this.update(cx, |this, cx| {
-                        this.settings.minecraft_dir = Some(path);
-                        this.save_settings();
-                        cx.notify();
-                    });
-                }
-            }
-        })
-        .detach();
     }
 }
 
@@ -879,7 +679,7 @@ mod tests {
             enqueue_install(
                 &mut queue,
                 Some("running"),
-                request(tag, InstallSource::Instance),
+                request(tag, InstallSource::Update),
             );
         }
 
@@ -900,8 +700,8 @@ mod tests {
     fn native_prepare_defers_the_build_and_its_base_without_losing_the_update() {
         let mut queue = VecDeque::from([
             request("base", InstallSource::Update),
-            request("native", InstallSource::Instance),
-            request("other", InstallSource::Instance),
+            request("native", InstallSource::Update),
+            request("other", InstallSource::Update),
         ]);
         let preparing = Some(("native", "base"));
         assert_eq!(

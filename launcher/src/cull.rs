@@ -32,13 +32,6 @@ enum Span {
 impl Cull {
     /// A list whose unmeasured rows count as `height` tall (without their gap): rows of a line
     /// or two, so that the scrollbar is about right before they are drawn.
-    pub fn estimated(height: f32) -> Cull {
-        Cull(Rc::new(RefCell::new(Drawn {
-            estimate: Some(height),
-            ..Drawn::default()
-        })))
-    }
-
     /// Invalidate measurements when filtering, ordering or collection identity changes.
     pub fn reset(&self) {
         let mut drawn = self.0.borrow_mut();
@@ -225,7 +218,8 @@ mod tests {
 
     #[test]
     fn short_rows_reserve_their_estimate_until_measured_and_after_a_reset() {
-        let list = Cull::estimated(30.);
+        let list = Cull::default();
+        list.0.borrow_mut().estimate = Some(30.);
         let height = |list: &Cull| -> f32 {
             let spans = list
                 .0

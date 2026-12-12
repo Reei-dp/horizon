@@ -108,35 +108,10 @@ pub fn knob(id: &str, on: bool, knob: Div, left: f32, travel: f32) -> AnyElement
     }
 }
 
-/// How long each later item of a list waits before it comes in ([`enter`]), and the most it waits.
-const STAGGER_MS: u64 = 40;
-const STAGGER_MAX: usize = 8;
-
 /// `el` coming in as a new page does (a fade and a rise, [`PAGE`]), `order` items after the first
 /// of its list, so a list or a column of cards cascades in. `key` names this entrance: it plays
 /// once per key, so put what should replay it (the page switch count, the tab) in the key. Under
 /// reduced motion it is simply there.
-pub fn enter(key: impl Into<ElementId>, order: usize, el: Div) -> AnyElement {
-    if still() {
-        return el.relative().into_any_element();
-    }
-    let delay = STAGGER_MS * order.min(STAGGER_MAX) as u64;
-    let total = PAGE.ms + delay;
-    let start = delay as f32 / total as f32;
-    let animation = Animation::new(std::time::Duration::from_millis(total)).with_easing(move |t| {
-        if t <= start {
-            0.
-        } else {
-            PAGE.ease((t - start) / (1. - start))
-        }
-    });
-    el.relative()
-        .with_animation(key, animation, |d, p| {
-            d.opacity(p).top(px(PAGE_RISE * (1. - p)))
-        })
-        .into_any_element()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

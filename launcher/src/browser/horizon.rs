@@ -383,7 +383,7 @@ pub const POLICY: &str = "https://playhorizon.dev/mods/policy";
 /// Whether the Horizon project made `p` (the mod policy's "Official": author Horizon, source in
 /// the horizon-rust organisation).
 pub fn official(p: &index::Project) -> bool {
-    p.authors == ["Horizon"] && p.source.starts_with("https://github.com/horizon-rust/")
+    p.authors == ["LoliRust"] && p.source.starts_with("https://github.com/horizon-rust/")
 }
 
 /// Whether the registry's project `id` is Horizon's own ([`official`]), by the index already read
@@ -412,17 +412,17 @@ pub fn trust_and_capabilities(
     // Shown to players: in their words, through `tr`; the policy is a link beside them
     // ([`POLICY`]), not a bare address in the text.
     let mut lines = vec![if official(p) {
-        tr("Made by Horizon").to_string()
+        tr("Made by LoliRust").to_string()
     } else {
         trf(
-            "Made by {authors}, not by the Horizon project",
+            "Made by {authors}, not by the LoliRust project",
             &[("authors", &p.authors.join(", "))],
         )
     }];
     lines.push(match &p.key {
-        Some(_) => tr("Signed by its author: Horizon checks it really is theirs").to_string(),
+        Some(_) => tr("Signed by its author: LoliRust checks it really is theirs").to_string(),
         None => tr(
-            "Not signed by its author: Horizon checks the download arrives complete and unchanged",
+            "Not signed by its author: LoliRust checks the download arrives complete and unchanged",
         )
         .to_string(),
     });
@@ -527,7 +527,7 @@ fn project_of(index: &Index, p: &index::Project) -> Option<Project> {
             trf("Taken down: {reason}", &[("reason", &reason)]).to_string()
         }
         Blocked::EarlierSystem => {
-            tr("Made for Horizon's earlier mod system: it can't be installed yet.").to_string()
+            tr("Made for LoliRust's earlier mod system: it can't be installed yet.").to_string()
         }
         Blocked::OtherShaderApi(api) => made_for_other_shader_api(&api),
     });
@@ -580,7 +580,7 @@ fn unsupported_capabilities(capabilities: &index::Capabilities) -> Option<String
     let unknown = capabilities.unknown();
     (!unknown.is_empty()).then(|| {
         trf(
-            "Can't install: it was made for Horizon's earlier mod system ({names})",
+            "Can't install: it was made for LoliRust's earlier mod system ({names})",
             &[("names", &unknown.join(", "))],
         )
     })
@@ -727,10 +727,10 @@ impl Source for Registry {
         let index = index()?;
         let p = index
             .project(id)
-            .ok_or_else(|| format!("{id} isn't in Horizon's registry."))?;
+            .ok_or_else(|| format!("{id} isn't in LoliRust's registry."))?;
         project_of(&index, p).ok_or_else(|| {
             format!(
-                "{} is a {} in Horizon's registry: this launcher can't install those yet.",
+                "{} is a {} in LoliRust's registry: this launcher can't install those yet.",
                 p.name,
                 p.kind.name()
             )
@@ -741,7 +741,7 @@ impl Source for Registry {
         let index = index()?;
         let p = index
             .project(&project.id)
-            .ok_or_else(|| format!("{} isn't in Horizon's registry.", project.title))?;
+            .ok_or_else(|| format!("{} isn't in LoliRust's registry.", project.title))?;
         Ok(p.versions
             .iter()
             .map(|v| version_of(&index, p, v))
@@ -769,7 +769,7 @@ impl Source for Registry {
         let index = index()?;
         let p = index
             .project(&project.id)
-            .ok_or_else(|| format!("{} isn't in Horizon's registry.", project.title))?;
+            .ok_or_else(|| format!("{} isn't in LoliRust's registry.", project.title))?;
         let newest = p.versions.first();
         let mut body = p.description.clone();
         if let Some(v) = newest.filter(|v| !v.capabilities.is_empty()) {
@@ -931,7 +931,7 @@ fn install_from(
     let _game = crate::game_shader_api::for_home(home);
     let p = index
         .project(&project.id)
-        .ok_or_else(|| format!("{} isn't in Horizon's registry.", project.title))?;
+        .ok_or_else(|| format!("{} isn't in LoliRust's registry.", project.title))?;
     // Before the version is picked: by the launcher's own line, a pack made only for the
     // game's line would look like one for another game.
     if p.kind == index::Kind::Shader {
@@ -963,7 +963,12 @@ fn fetch_datapack_from(
     let p = index
         .project(&project.id)
         .filter(|p| p.kind == index::Kind::DataPack)
-        .ok_or_else(|| format!("{} isn't a data pack in Horizon's registry.", project.title))?;
+        .ok_or_else(|| {
+            format!(
+                "{} isn't a data pack in LoliRust's registry.",
+                project.title
+            )
+        })?;
     let v = newest(index, p)?;
     let file = &version_of(index, p, v).files[0];
     let path = fetch(file, folder, files, progress)?;
@@ -1001,7 +1006,7 @@ fn newest<'a>(index: &Index, p: &'a index::Project) -> Result<&'a index::Version
 /// which the installed game doesn't serve.
 pub fn made_for_other_shader_api(api: &str) -> String {
     format!(
-        "Made for shader API {api}: this Horizon serves {}.",
+        "Made for shader API {api}: this LoliRust serves {}.",
         crate::game_shader_api::served().join(", ")
     )
 }
@@ -1010,7 +1015,7 @@ pub fn made_for_other_shader_api(api: &str) -> String {
 /// (`horizon_shader_api::Manifest::parse`).
 fn other_shader_api(api: &str) -> String {
     format!(
-        "needs shader API {api}; this Horizon serves {}",
+        "needs shader API {api}; this LoliRust serves {}",
         crate::game_shader_api::served().join(", ")
     )
 }
@@ -1433,7 +1438,7 @@ pub fn sync_copy(home: &Path) -> Option<String> {
         return None;
     }
     list::sync(home)
-        .inspect_err(|e| eprintln!("Horizon: {e}"))
+        .inspect_err(|e| eprintln!("LoliRust: {e}"))
         .ok()
         .map(|(_, text)| text)
 }

@@ -154,6 +154,13 @@ fn run_launcher() {
                     } else {
                         WindowOptions::default().inactive_frame_interval
                     },
+                    // GPUI's power-saver cap is the same 33 ms, and it applies to a window in
+                    // front: a scroll then shows 30 places a second on a 120 Hz screen however
+                    // little a frame costs (measured: scrolling the Shaders page's list went from
+                    // 37 ms a frame, 27 fps, to 22 ms, 45 fps, with this lifted). It saves the
+                    // launcher nothing either: the scene redraws itself every 31 ms while the
+                    // window is in front, so the cap only ever bites while the player scrolls.
+                    low_power_frame_interval: None,
                     ..Default::default()
                 },
                 |window, cx| cx.new(|cx| crate::window_root::Shell::new(window, cx)),

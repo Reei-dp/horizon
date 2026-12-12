@@ -20,7 +20,7 @@ impl Launcher {
                 changed = true;
             }
             Some(perf::Step::Scroll) => {
-                self.go(Page::Versions);
+                self.go(Page::Shaders);
                 changed = true;
             }
             Some(perf::Step::Quit) => cx.quit(),
@@ -38,8 +38,7 @@ impl Launcher {
                         // Nightlies of one day are ordered by when they came out, known now.
                         self.installed = backend::installed();
                     }
-                    self.releases = r.map_or_else(Load::Failed, Load::Ready);
-                    self.notes.clear();
+                    self.releases = r.map_or_else(|_| Load::Failed, Load::Ready);
                     self.stale_list = stale_list();
                 }
                 Msg::ReleasesFromNetwork(list) => {
@@ -47,7 +46,6 @@ impl Launcher {
                     self.installed = backend::installed();
                     self.stable_failed = None;
                     self.releases = Load::Ready(list);
-                    self.notes.clear();
                     self.stale_list = stale_list();
                 }
                 Msg::StableRetry(next) => {
@@ -59,7 +57,6 @@ impl Launcher {
                 }
                 Msg::Links(links) => {
                     // The official server may have moved: its list entry and its count follow.
-                    self.multiplayer.stale();
                     telemetry::set_official_server(&links.official_server);
                     self.links = links;
                     self.follow_min_launcher(cx);
@@ -296,7 +293,7 @@ impl Launcher {
                     self.start_next_install();
                 }
                 Msg::DiskUse(disk) => self.disk = disk,
-                Msg::Storage(result) => self.storage_arrived(result),
+                Msg::Storage(_) => {}
                 Msg::Imported(result) => {
                     self.importing_build = false;
                     self.installed = backend::installed();
@@ -539,9 +536,6 @@ impl Launcher {
                             account::discard_unread_sessions();
                             self.come_back(cx);
                             // The game saved: last played, sizes and pictures changed.
-                            self.worlds.stale();
-                            self.multiplayer.stale();
-                            self.screenshots.stale();
                             self.game_packs.stale();
                             let vars = std::mem::take(&mut self.client_vars);
                             if let Some((id, started)) = self.client_run.take() {
@@ -577,7 +571,7 @@ impl Launcher {
                                     action
                                 {
                                     let line = format!(
-                                        "Horizon launcher: the {crashed} renderer crashed while starting in {}, so graphicsApi was switched from auto to {api_label}",
+                                        "LoliRust launcher: the {crashed} renderer crashed while starting in {}, so graphicsApi was switched from auto to {api_label}",
                                         home.display()
                                     );
                                     // Windows only, as the record and the notice are.
@@ -591,30 +585,6 @@ impl Launcher {
                                     }
                                 }
                                 self.client_error = Some(format_start_crash_action(action, &home));
-                            } else if error.is_some() || report.is_some() {
-                                let summary = report
-                                    .as_ref()
-                                    .and_then(|p| std::fs::read_to_string(p).ok())
-                                    .and_then(|text| backend::crash_summary(&text))
-                                    .or_else(|| {
-                                        let tail = self
-                                            .prepare_log
-                                            .iter()
-                                            .rev()
-                                            .find(|l| !l.trim().is_empty());
-                                        // A full sentence (a lease refusal) reads on into the line.
-                                        error.as_ref().map(|e| {
-                                            let gap = if e.ends_with('.') { " " } else { ": " };
-                                            tail.map_or(e.clone(), |t| format!("{e}{gap}{t}"))
-                                        })
-                                    })
-                                    .unwrap_or_default();
-                                self.crash = Some(Crash {
-                                    report,
-                                    summary,
-                                    copied: false,
-                                    leases_refused,
-                                });
                             }
                         }
                         Job::Server => {}
@@ -624,9 +594,7 @@ impl Launcher {
         }
         // A start that ended (the game started, or it failed) is on no step.
         self.play_step.settle(self.starting_client.is_some());
-        changed |= self.servers_tick();
         changed |= self.mods_tick(window, cx);
-        changed |= self.github_tick();
         changed |= self.native_log_read(cx);
         changed |= self.toast_tick();
         if let Some(sign_in) = &self.sign_in {
@@ -686,19 +654,6 @@ fn prepare_fix_after(failed: bool, offers_mojang: bool, tag: Option<&str>) -> Op
 /// version that is missing (`pin`) comes first: Play refuses it, so an older error about another
 /// version, with that version's action, would point the player the wrong way. Then the last
 /// preparation's `error` with its `fix`; `gone` words the missing version.
-pub(crate) fn prepare_notice_choice(
-    pin: Option<&str>,
-    error: Option<String>,
-    fix: Option<PrepareFix>,
-    gone: impl Fn(&str) -> String,
-) -> Option<(String, Option<PrepareFix>)> {
-    match (pin, error) {
-        (Some(pin), _) => Some((gone(pin), Some(PrepareFix::Reinstall(pin.to_owned())))),
-        (None, Some(error)) => Some((error, fix)),
-        (None, None) => None,
-    }
-}
-
 /// What Home says when a preparation ended without an error but `tag` still isn't prepared: the
 /// game can't start, and the button alone would only offer the same step again.
 fn not_prepared_after(tag: &str) -> String {
@@ -727,13 +682,13 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
     let home_str = home.display().to_string();
     match action {
         backend::StartCrashAction::Switched { crashed, api_label } => trf(
-            "Horizon's {crashed} renderer crashed while starting on this graphics card, so the \
+            "LoliRust's {crashed} renderer crashed while starting on this graphics card, so the \
              game now uses {api}. Press Play to start it again. Video Settings > Graphics API \
              switches back.",
             &[("crashed", crashed), ("api", api_label)],
         ),
         backend::StartCrashAction::EnvOverride { crashed, var_name } => trf(
-            "Horizon's {crashed} renderer crashed while starting on this graphics card. Settings \
+            "LoliRust's {crashed} renderer crashed while starting on this graphics card. Settings \
              in {home} were left unchanged because environment variable {var_name} is set; unset \
              or change {var_name} before starting again.",
             &[
@@ -753,7 +708,7 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
                 backend::ManualApiSource::HorizonGraphics,
                 Some((fallback_key, fallback_label)),
             ) => trf(
-                "Horizon's {crashed} renderer crashed while starting on this graphics card. \
+                "LoliRust's {crashed} renderer crashed while starting on this graphics card. \
                  {chosen} was kept because it is set in your graphics settings; change \
                  graphicsApi:{fallback_key} in {home}/horizon-graphics.txt to use \
                  {fallback_label}.",
@@ -770,7 +725,7 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
                 backend::ManualApiSource::OptionsTxt,
                 Some((fallback_key @ ("opengl" | "vulkan"), fallback_label)),
             ) => trf(
-                "Horizon's {crashed} renderer crashed while starting on this graphics card. \
+                "LoliRust's {crashed} renderer crashed while starting on this graphics card. \
                  {chosen} was kept because preferredGraphicsBackend is set in {home}/options.txt; \
                  change preferredGraphicsBackend to \"{fallback_key}\" in {home}/options.txt \
                  (or set graphicsApi:{fallback_key} in {home}/horizon-graphics.txt) to use \
@@ -785,7 +740,7 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
             ),
             (true, backend::ManualApiSource::OptionsTxt, Some((fallback_key, fallback_label))) => {
                 trf(
-                    "Horizon's {crashed} renderer crashed while starting on this graphics card. \
+                    "LoliRust's {crashed} renderer crashed while starting on this graphics card. \
                  {chosen} was kept because preferredGraphicsBackend is set in {home}/options.txt; \
                  set graphicsApi:{fallback_key} in {home}/horizon-graphics.txt to use \
                  {fallback_label}.",
@@ -803,7 +758,7 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
                 backend::ManualApiSource::HorizonGraphics,
                 Some((fallback_key, fallback_label)),
             ) => trf(
-                "Horizon's {crashed} fallback renderer crashed while starting on this graphics \
+                "LoliRust's {crashed} fallback renderer crashed while starting on this graphics \
                  card ({chosen} is set in {home}/horizon-graphics.txt and could not start). Set \
                  graphicsApi:{fallback_key} in {home}/horizon-graphics.txt to use \
                  {fallback_label}.",
@@ -817,7 +772,7 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
             ),
             (false, backend::ManualApiSource::OptionsTxt, Some((fallback_key, fallback_label))) => {
                 trf(
-                    "Horizon's {crashed} fallback renderer crashed while starting on this graphics \
+                    "LoliRust's {crashed} fallback renderer crashed while starting on this graphics \
                  card ({chosen} is set in {home}/options.txt and could not start). Set \
                  graphicsApi:{fallback_key} in {home}/horizon-graphics.txt to use \
                  {fallback_label}.",
@@ -831,7 +786,7 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
                 )
             }
             (true, _, None) => trf(
-                "Horizon's {crashed} renderer crashed while starting on this graphics card. \
+                "LoliRust's {crashed} renderer crashed while starting on this graphics card. \
                  {chosen} was kept in {home}; no other working graphics API is available in your \
                  settings.",
                 &[
@@ -841,7 +796,7 @@ fn format_start_crash_action(action: backend::StartCrashAction, home: &std::path
                 ],
             ),
             (false, _, None) => trf(
-                "Horizon's {crashed} fallback renderer crashed while starting on this graphics \
+                "LoliRust's {crashed} fallback renderer crashed while starting on this graphics \
                  card ({chosen} is set in {home} and could not start).",
                 &[
                     ("crashed", crashed),
@@ -865,27 +820,6 @@ mod tests {
         );
         assert_eq!(prepare_fix_after(true, false, Some("v-a")), None);
         assert_eq!(prepare_fix_after(false, true, Some("v-a")), None);
-    }
-
-    /// Prepare failed for A, then an instance pinned to the missing B was selected: B's notice
-    /// and Reinstall, never A's Mojang retry.
-    #[test]
-    fn a_missing_pin_outranks_an_older_prepare_error() {
-        let gone = |tag: &str| format!("{tag} is gone");
-        let a_failed = || Some("A's files are incomplete".to_string());
-        let a_fix = || Some(PrepareFix::Mojang("v-a".into()));
-        assert_eq!(
-            prepare_notice_choice(Some("v-b"), a_failed(), a_fix(), gone),
-            Some((
-                "v-b is gone".into(),
-                Some(PrepareFix::Reinstall("v-b".into()))
-            ))
-        );
-        assert_eq!(
-            prepare_notice_choice(None, a_failed(), a_fix(), gone),
-            Some(("A's files are incomplete".into(), a_fix()))
-        );
-        assert_eq!(prepare_notice_choice(None, None, None, gone), None);
     }
 
     #[test]

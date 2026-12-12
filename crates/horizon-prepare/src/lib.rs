@@ -247,7 +247,13 @@ fn write_if_changed(target: &Path, data: &[u8]) -> Result<(), String> {
     Ok(())
 }
 
+/// Copies one file. A missing source is a no-op: an obfuscated version's skipped exporter
+/// lanes leave their outputs absent until each oracle is ported, and the bake then finishes
+/// with the assets and the jar's own data alone.
 fn copy(from: &Path, to: &Path) -> Result<(), String> {
+    if !from.exists() {
+        return Ok(());
+    }
     write(to, &read(from)?)
 }
 
@@ -318,6 +324,21 @@ pub(crate) fn open_zip(path: &Path) -> Result<Jar, String> {
         len,
     };
     zip::ZipArchive::new(file).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// Whether the jar ships obfuscated names: 1.7.10 and older keep their classes at the jar's
+/// root under two-to-four-letter names (`baj.class`), while the mojang-mapped jars (1.14 and
+/// newer) name every class `net/minecraft/...`. The obfuscated jars give the parity oracles no
+/// names to compile against, so an older version's exporters wait for each oracle's port.
+pub(crate) fn obfuscated(jar: &Path) -> Result<bool, String> {
+    let archive = open_zip(jar)?;
+    let found = archive.file_names().flatten().any(|name| {
+        !name.contains('/')
+            && name.ends_with(".class")
+            && name.trim_end_matches(".class").len() <= 4
+    });
+    drop(archive);
+    Ok(found)
 }
 
 /// A file read with positioned reads: clones share the handle but not the position.
@@ -441,6 +462,9 @@ struct Run<'a> {
     client_classpath: String,
     /// No server jar was found: the client jar is the server side (Prism keeps none).
     server_from_client: bool,
+    /// The pinned client jar is obfuscated: the exporters' oracles do not compile against it
+    /// until each is ported (`obfuscated`), so their lanes skip.
+    obfuscated: bool,
     /// The compiled exporter classes, or why they didn't compile: one attempt for all lanes.
     bundles: Mutex<Option<Result<PathBuf, String>>>,
     /// The exporter JVMs, which run at the same time: the server's, the client's, and on a
@@ -491,7 +515,14 @@ impl Run<'_> {
     }
 
     fn file_hash(&self, name: &str) -> Result<Value, String> {
-        Ok(Value::Str(digest(&self.resources.join(name), "sha256")?))
+        let path = self.resources.join(name);
+        // A skipped lane's output stays absent until its oracle is ported; the stamp records
+        // the absence instead of failing, so a re-run reuses the same absent stamp.
+        Ok(Value::Str(if path.exists() {
+            digest(&path, "sha256")?
+        } else {
+            "absent".to_string()
+        }))
     }
 
     /// Every file exists and has the hash the previous manifest recorded under `key`.
@@ -585,6 +616,14 @@ impl Run<'_> {
         args: &[String],
         log: &Path,
     ) -> Result<(), String> {
+        if self.obfuscated {
+            (self.log)(&format!(
+                "Skipping {what} ({}): the pinned jar is obfuscated; \
+                 the oracle compiles once it is ported",
+                mains.join(", ")
+            ));
+            return Ok(());
+        }
         (self.log)(&format!("Exporting {what} ({})", mains.join(", ")));
         let fail = |e: String| format!("{e} while exporting {what}; see {}", log.display());
         // Compiled first, so the time is this step's (the JVM's start included).
@@ -719,6 +758,7 @@ fn prepare_impl(
                 server_classpath: classpath_join(&found.jars["server"], &found.libraries),
                 client_classpath: classpath_join(&found.jars["client"], &client_libraries),
                 server_from_client: found.server_from_client,
+                obfuscated: obfuscated(&found.jars["client"])?,
                 bundles: Mutex::new(None),
                 workers: [Mutex::new(None), Mutex::new(None), Mutex::new(None)],
                 previous,
@@ -1252,14 +1292,14 @@ fn steps(
             took(started)
         ));
         worldgen_bundles(run)?;
+        // 1.7.10 and older ship no version.json: their jar carries no data pack version, so
+        // the resources record none and the game's own DATA_VERSION stays the reference.
+        let data_version = version
+            .get("world_version")
+            .cloned()
+            .unwrap_or(Value::Int("0".to_string()));
         Ok(vec![
-            (
-                "data_version",
-                version
-                    .get("world_version")
-                    .cloned()
-                    .ok_or("version.json has no world_version")?,
-            ),
+            ("data_version", data_version),
             ("resource_files", Value::Int(count.to_string())),
         ])
     });
@@ -1363,7 +1403,11 @@ fn extract_client_resources(
     mut indexed: Option<&mut sounds::Assets>,
 ) -> Result<(Value, usize), String> {
     let mut client = open_zip(jar)?;
-    let version = pyjson::loads(&zip_text(&mut client, "version.json")?)?;
+    // 1.7.10 and older ship no version.json: their jar carries no data pack version.
+    let version = match zip_text(&mut client, "version.json") {
+        Ok(text) => pyjson::loads(&text)?,
+        Err(_) => Value::Object(Vec::new()),
+    };
     let mut count = 0;
     // Members whose files could be one on a case-insensitive file system, in the jar's order:
     // one thread writes them all, so the last one wins as it did.
@@ -1435,13 +1479,18 @@ fn install_datagen_reports(root: &Path, reports: &Path) -> Result<(), String> {
         copy(&reports.join(name), &root.join(name))?;
     }
     let mut components = Value::Object(Vec::new());
-    for file in json_files(&reports.join("minecraft/components/item"))? {
-        let stem = file.file_stem().unwrap().to_string_lossy().into_owned();
-        let report = read_json(&file)?;
-        let component = report
-            .get("components")
-            .ok_or_else(|| format!("{} has no components", file.display()))?;
-        components.insert(&format!("minecraft:{stem}"), component.clone());
+    // An older version's datagen oracles do not compile against its obfuscated jar: the
+    // reports stay absent until each is ported, and the items and biome reports stay empty.
+    let item_reports = reports.join("minecraft/components/item");
+    if item_reports.is_dir() {
+        for file in json_files(&item_reports)? {
+            let stem = file.file_stem().unwrap().to_string_lossy().into_owned();
+            let report = read_json(&file)?;
+            let component = report
+                .get("components")
+                .ok_or_else(|| format!("{} has no components", file.display()))?;
+            components.insert(&format!("minecraft:{stem}"), component.clone());
+        }
     }
     write_text(
         &root.join("items.json"),
@@ -1449,8 +1498,11 @@ fn install_datagen_reports(root: &Path, reports: &Path) -> Result<(), String> {
     )?;
     let biome_parameters = root.join("biome-parameters");
     mkdir(&biome_parameters)?;
-    for file in json_files(&reports.join("biome_parameters/minecraft"))? {
-        copy(&file, &biome_parameters.join(file.file_name().unwrap()))?;
+    let biome_reports = reports.join("biome_parameters/minecraft");
+    if biome_reports.is_dir() {
+        for file in json_files(&biome_reports)? {
+            copy(&file, &biome_parameters.join(file.file_name().unwrap()))?;
+        }
     }
     Ok(())
 }
@@ -1511,6 +1563,12 @@ fn worldgen_bundles(run: &Run) -> Result<(), String> {
     // Structure templates: gzip NBT files under structure/<namespace>/<path>.nbt.
     let prefix = "data/minecraft/structure/";
     let (server, client) = (open_zip(&run.server)?, open_zip(&run.client)?);
+    // 1.7.10 and older carry no `data/` in their jars: their worldgen is code, so the bundle
+    // waits for the port like the exporters' oracles.
+    if !zip_names(&server)?.iter().any(|name| name.starts_with("data/minecraft/")) {
+        (run.log)("No worldgen data in the pinned jar: the bundle waits for the port");
+        return Ok(());
+    }
     // zip_names gives each name once.
     let templates: Vec<String> = zip_names(&server)?
         .into_iter()
@@ -1545,6 +1603,11 @@ fn worldgen_bundles(run: &Run) -> Result<(), String> {
 fn worldgen_blocks(run: &Run, worker: usize) -> Result<(), String> {
     let local = &run.local;
     let blocks = run.resources.join("worldgen").join("blocks");
+    // An obfuscated version's block behaviour and structure exports wait for their oracles'
+    // ports; the generator's block files follow them.
+    if run.obfuscated {
+        return Ok(());
+    }
     // Block behavior used by feature placement checks (survival, support, collision).
     // These come from the Java exporters of the simple-block parity run, or a direct export.
     let all_present = |dir: &Path| BLOCK_BEHAVIOR_FILES.iter().all(|n| dir.join(n).exists());
@@ -1613,7 +1676,14 @@ fn stamp_matches(stamp: &Path, inputs: &Value, outputs: &[PathBuf]) -> bool {
 }
 
 fn stamp_outputs(outputs: &[PathBuf]) -> Result<Value, String> {
-    let hashes = pool::map(outputs, |path| digest(path, "sha256"))?;
+    // A skipped lane's outputs stay absent until its oracle is ported (see Run::file_hash).
+    let hashes = pool::map(outputs, |path| {
+        Ok(if path.exists() {
+            digest(path, "sha256")?
+        } else {
+            "absent".to_string()
+        })
+    })?;
     Ok(Value::Object(
         outputs
             .iter()
@@ -1638,6 +1708,11 @@ fn worldgen_tables(run: &Run) -> Result<(), String> {
     let root = &run.resources;
     let local = &run.local;
     let out = root.join("worldgen");
+    // An obfuscated version's block state facts wait for their oracle's port, and the
+    // generator's tables follow them.
+    if !root.join("facts.json").is_file() {
+        return Ok(());
+    }
     let facts = read_json(&root.join("facts.json"))?;
     let short = || "A block state in facts.json is short".to_string();
     let flags = facts
@@ -1699,6 +1774,10 @@ fn export_block_behavior(run: &Run, worker: usize, export: &Path) -> Result<(), 
         &["export".into(), arg(export)],
         &export.join("export.log"),
     )?;
+    // An obfuscated version's lane wrote no definitions; the behaviour files follow them.
+    if !export.join("survival-classes.json").is_file() {
+        return Ok(());
+    }
     let rules = survival::bind_definitions(
         &read_json(&export.join("survival-classes.json"))?,
         &read_json(&export.join("survival-placement-classes.json"))?,

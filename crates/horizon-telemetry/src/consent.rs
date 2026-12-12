@@ -89,7 +89,8 @@ impl Consent {
         crate::write_atomic(&Self::path(home), &json)
     }
 
-    /// Whether the launcher should ask: never answered, or what is collected has changed since.
+    /// Whether no answer stands: never answered, or what is collected has changed since. Read
+    /// as every switch off until the player answers anew (Settings' switches, or the CLI).
     pub fn needs_asking(&self) -> bool {
         self.version < CONSENT_VERSION
     }

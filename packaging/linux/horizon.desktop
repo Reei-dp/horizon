@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Horizon
+Name=LoliRust
 Comment=Minecraft: Java Edition 26.3, rewritten in Rust
 Exec=horizon-client
-Icon=horizon
+Icon=lolorust
 Terminal=false
 Categories=Game;
 StartupWMClass=horizon

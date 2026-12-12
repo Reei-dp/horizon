@@ -73,7 +73,7 @@ pub(super) fn by_name(
             digest(asset).or_else(|why| fallback.map_or(Err(why), digest))
         },
     )?
-    .ok_or_else(|| format!("{tag} has no {SUMS} on Horizon's download hosts."))?;
+    .ok_or_else(|| format!("{tag} has no {SUMS} on LoliRust's download hosts."))?;
     Ok(Pinned {
         bases: bases.to_vec(),
         tag: tag.to_owned(),
